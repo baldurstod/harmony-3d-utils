@@ -1,3 +1,4 @@
+import { ShortcutHandler } from "harmony-browser-utils";
 import { createElement, createShadowRoot, hide, show } from "harmony-ui";
 
 export enum MoveHandle {
@@ -7,9 +8,57 @@ export enum MoveHandle {
 	Left = 8,
 }
 
+export type CropToolButton = {
+	content: HTMLElement;
+	action: string;
+}
+
+export type CropToolParams = {
+	buttons?: CropToolButton[];
+	/**
+	 * Enable default action when the escape button is pressed. Default to true.
+	 */
+	enableEscape?: boolean;
+	/**
+	 * Enable default action when the enter button is pressed. Default to true.
+	 */
+	enableEnter?: boolean;
+}
+
+export type CropToolEvents =
+	'toolbarclick'
+	| 'cropend'
+	| 'cancel'
+	| 'enter'
+	;
+
+export type CropToolToolbarEvent = {
+	/**
+	 * The action of the clicked button.
+	 */
+	action: string;
+} & CropToolSizeEvent;
+
+export type CropToolSizeEvent = {
+	left: number;
+	right: number;
+	width: number;
+	top: number;
+	bottom: number;
+	height: number;
+};
+
+// Same as CustomEventInit with required detail
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export interface CropToolEventInit<T = any> extends EventInit {
+	detail: T;
+}
+
 export class CropTool {
+	readonly #eventTarget = new EventTarget();
 	#htmlElement?: HTMLElement;
 	#htmlCrop?: HTMLElement;
+	#htmlToolbar?: HTMLElement;
 	#canvas?: HTMLCanvasElement;
 	#resizeObserver: ResizeObserver;
 	#left = 0;
@@ -21,27 +70,58 @@ export class CropTool {
 	#endDragPos: [number, number] = [0, 0];
 	#borderSize = 5;
 	#moveHandle: number = 0;
+	#params: CropToolParams;
+	#canvasRect = new DOMRect();
+	#escapeHandler = () => {
+		if (this.#params.enableEscape === false) {
+			return;
+		}
+		this.hide();
+		this.#dispatchSizeEvent('cancel');
+	};
+	#enterHandler = () => {
+		if (this.#params.enableEnter === false) {
+			return;
+		}
+		this.hide();
+		this.#dispatchSizeEvent('enter');
+	};
 
-	constructor() {
-		const callback: ResizeObserverCallback = (entries) => {
-			entries.forEach((entry) => {
-				if (!this.#canvas || !this.#htmlElement) {
-					return;
-				}
-				const rect = this.#canvas!.getBoundingClientRect();
-				const centerH = (rect.left + rect.right) / 2;
-				const centerV = (rect.top + rect.bottom) / 2;
+	static {
+		ShortcutHandler.addShortcut('window', 'croptool.escape', 'Escape');
+		ShortcutHandler.addShortcut('window', 'croptool.enter', 'Enter');
+	}
 
-
-				this.#htmlElement.style.left = `${rect.left}px`;
-				this.#htmlElement.style.top = `${rect.top}px`;
-				this.#htmlElement.style.width = `${rect.width}px`;
-				this.#htmlElement.style.height = `${rect.height}px`;
-
-				this.#updatePos();
-			});
+	constructor(params: CropToolParams = {}) {
+		this.#params = params;
+		const callback: ResizeObserverCallback = () => {
+			this.#updateCanvasSize();
 		};
 		this.#resizeObserver = new ResizeObserver(callback);
+		ShortcutHandler.addEventListener('croptool.escape', this.#escapeHandler);
+		ShortcutHandler.addEventListener('croptool.enter', this.#enterHandler);
+	}
+
+	delete() {
+		ShortcutHandler.removeEventListener('croptool.escape', this.#escapeHandler);
+		ShortcutHandler.removeEventListener('croptool.enter', this.#enterHandler);
+		if (this.#canvas) {
+			this.#resizeObserver.unobserve(this.#canvas);
+		}
+	}
+
+	#updateCanvasSize(): void {
+		if (!this.#canvas || !this.#htmlElement) {
+			return;
+		}
+		this.#canvasRect = this.#canvas!.getBoundingClientRect();
+
+		this.#htmlElement.style.left = `${this.#canvasRect.left}px`;
+		this.#htmlElement.style.top = `${this.#canvasRect.top}px`;
+		this.#htmlElement.style.width = `${this.#canvasRect.width}px`;
+		this.#htmlElement.style.height = `${this.#canvasRect.height}px`;
+
+		this.#updatePos();
 	}
 
 	setCanvas(canvas: HTMLCanvasElement): void {
@@ -50,6 +130,7 @@ export class CropTool {
 		}
 		this.#canvas = canvas;
 		this.#resizeObserver.observe(this.#canvas);
+		this.#updateCanvasSize();
 	}
 
 	#initHTML(): void {
@@ -59,20 +140,13 @@ export class CropTool {
 
 		this.#htmlElement = createShadowRoot('div', {
 			parent: document.body,
+			hidden: true,
 			child: this.#htmlCrop = createElement('div', {
 				style: 'position:absolute;top:0;left:0;opacity:0.5;border: 5px dashed;box-sizing: border-box;',
 			}),
 			draggable: true,
 			style: 'position:absolute;top:0;left:0;z-index: 100000;pointer-events:all;',
 			$dragstart: (event) => {
-
-				/*
-				if (this.#moveHandle !== 0) {
-					event.preventDefault();
-					return;
-				}
-				*/
-
 				// Hide the dragged copy
 				hide(this.#htmlCrop);
 				requestAnimationFrame(() => show(this.#htmlCrop));
@@ -85,36 +159,45 @@ export class CropTool {
 				this.#htmlCrop!.style.width = '0px';
 				this.#htmlCrop!.style.height = '0px';
 			},
-			$dragover: (event) => {
-				event.preventDefault();
-				if (!this.#dragging) {
-					return;
-				}
-
-				this.#setEndDragPos(event.clientX, event.clientY);
-
-				const minX = Math.min(this.#startDragPos[0], this.#endDragPos[0]);
-				const minY = Math.min(this.#startDragPos[1], this.#endDragPos[1]);
-
-				const maxX = Math.max(this.#startDragPos[0], this.#endDragPos[0]);
-				const maxY = Math.max(this.#startDragPos[1], this.#endDragPos[1]);
-
-				this.#left = minX;
-				this.#top = minY;
-				this.#width = maxX - minX;
-				this.#height = maxY - minY;
-				this.#updatePos();
-			},
-			$dragend: () => {
+			$dragover: event => this.#handleDrag(event),
+			$dragend: event => {
+				this.#handleDrag(event);
 				this.#dragging = false;
+				this.#dispatchSizeEvent('cropend');
+				/*
+				this.#dispatchEvent('cropend', {
+					detail: {
+						left: this.#left,
+						right: this.#left + this.#width,
+						width: this.#width,
+						top: this.#top,
+						bottom: this.#top + this.#height,
+						height: this.#height,
+					}
+				});
+				*/
 			},
 			$mousemove: event => this.#handleMouseMove(event),
 		}).host as HTMLElement;
 	}
 
+	#dispatchSizeEvent(type: 'cropend' | 'cancel' | 'enter'): void {
+		this.#dispatchEvent(type, {
+			detail: {
+				left: this.#left,
+				right: this.#left + this.#width,
+				width: this.#width,
+				top: this.#top,
+				bottom: this.#top + this.#height,
+				height: this.#height,
+			} as CropToolSizeEvent,
+		});
+	}
+
 	display(): void {
 		this.#initHTML();
 		show(this.#htmlElement);
+		this.#updateCanvasSize();
 	}
 
 	hide(): void {
@@ -179,27 +262,51 @@ export class CropTool {
 
 		let handle = 0;
 
-		if (Math.abs(event.clientX - this.#left) < 10) {
+
+		this.#canvasRect.left
+
+		if (Math.abs(event.clientX - this.#left - this.#canvasRect.left) < 10) {
 			this.#htmlElement!.style.cursor = 'col-resize';
 			handle += MoveHandle.Left;
 		}
 
-		if (Math.abs(event.clientX - (this.#left + this.#width)) < 10) {
+		if (Math.abs(event.clientX - (this.#left + this.#width) - this.#canvasRect.left) < 10) {
 			this.#htmlElement!.style.cursor = 'col-resize';
 			handle += MoveHandle.Right;
 		}
 
-		if (Math.abs(event.clientY - this.#top) < 10) {
+		if (Math.abs(event.clientY - this.#top - this.#canvasRect.top) < 10) {
 			this.#htmlElement!.style.cursor = 'row-resize';
 			handle += MoveHandle.Top;
 		}
 
-		if (Math.abs(event.clientY - (this.#top + this.#height)) < 10) {
+		if (Math.abs(event.clientY - (this.#top + this.#height) - this.#canvasRect.top) < 10) {
 			this.#htmlElement!.style.cursor = 'row-resize';
 			handle += MoveHandle.Bottom;
 		}
 
 		this.#moveHandle = handle;
+	}
+
+	#handleDrag(event: DragEvent): void {
+		event.preventDefault();
+		if (!this.#dragging) {
+			return;
+		}
+
+		this.#setEndDragPos(event.clientX, event.clientY);
+
+		const minX = Math.min(this.#startDragPos[0], this.#endDragPos[0]);
+		const minY = Math.min(this.#startDragPos[1], this.#endDragPos[1]);
+
+		const maxX = Math.max(this.#startDragPos[0], this.#endDragPos[0]);
+		const maxY = Math.max(this.#startDragPos[1], this.#endDragPos[1]);
+
+		this.#left = minX - (this.#canvasRect.left ?? 0);
+		this.#top = minY - (this.#canvasRect.top ?? 0);
+		this.#width = maxX - minX;
+		this.#height = maxY - minY;
+		this.#updatePos();
 	}
 
 	#updatePos(): void {
@@ -208,5 +315,23 @@ export class CropTool {
 
 		this.#htmlCrop!.style.width = `${this.#width + 2 * this.#borderSize}px`;
 		this.#htmlCrop!.style.height = `${this.#height + 2 * this.#borderSize}px`;
+	}
+
+	addEventListener(type: 'toolbarclick', callback: (evt: CustomEvent<CropToolToolbarEvent>) => void, options?: AddEventListenerOptions | boolean): void;
+	addEventListener(type: 'cropend', callback: (evt: CustomEvent<CropToolSizeEvent>) => void, options?: AddEventListenerOptions | boolean): void;
+	addEventListener(type: 'cancel', callback: (evt: CustomEvent<CropToolSizeEvent>) => void, options?: AddEventListenerOptions | boolean): void;
+	addEventListener(type: 'enter', callback: (evt: CustomEvent<CropToolSizeEvent>) => void, options?: AddEventListenerOptions | boolean): void;
+	addEventListener(type: CropToolEvents, callback: (evt: CustomEvent) => void, options?: AddEventListenerOptions | boolean): void {
+		this.#eventTarget.addEventListener(type, callback as (evt: Event) => void, options);
+	}
+
+	#dispatchEvent(type: 'toolbarclick', options: CropToolEventInit<CropToolToolbarEvent>): boolean;
+	#dispatchEvent(type: 'cropend' | 'cancel' | 'enter', options: CropToolEventInit<CropToolSizeEvent>): boolean;
+	#dispatchEvent<T>(type: CropToolEvents, options?: CustomEventInit<T>): boolean {
+		return this.#eventTarget.dispatchEvent(new CustomEvent<T>(type, options));
+	}
+
+	removeEventListener(type: CropToolEvents, callback: EventListenerOrEventListenerObject | null, options?: EventListenerOptions | boolean): void {
+		this.#eventTarget.removeEventListener(type, callback, options);
 	}
 }
