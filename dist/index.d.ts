@@ -28,6 +28,14 @@ export declare type CombinePaintResult = {
     materialOverride: string;
 };
 
+export declare class CropTool {
+    #private;
+    constructor();
+    setCanvas(canvas: HTMLCanvasElement): void;
+    display(): void;
+    hide(): void;
+}
+
 export declare function defineRepository(): void;
 
 export declare function defineRepositoryEntry(): void;
@@ -61,6 +69,13 @@ export declare class HTMLTimelineElement extends HTMLElement {
     constructor();
     setTimeline(timeline?: Timeline): void;
     setTimeOffset(offset: number): void;
+}
+
+export declare enum MoveHandle {
+    Top = 1,
+    Right = 2,
+    Bottom = 4,
+    Left = 8
 }
 
 export declare function registerPyodideModule(name: string, module: any): Promise<void>;

@@ -1,47 +1,3 @@
-const checkOutlineSVG = '<svg xmlns="http://www.w3.org/2000/svg"  height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="m 381,-240 424,-424 -57,-56 -368,367 -169,-170 -57,57 z m 0,113 -339,-339 169,-170 170,170 366,-367 172,168 z"/><path fill="#ffffff" d="m 381,-240 424,-424 -57,-56 -368,367 -169,-170 -57,57 z m 366,-593 c -498,-84.66667 -249,-42.33333 0,0 z"/></svg>';
-
-const closeSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>';
-
-const contentCopySVG = '<svg height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"/></svg>';
-
-const dragPanSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M480-80 310-250l57-57 73 73v-206H235l73 72-58 58L80-480l169-169 57 57-72 72h206v-206l-73 73-57-57 170-170 170 170-57 57-73-73v206h205l-73-72 58-58 170 170-170 170-57-57 73-73H520v205l72-73 58 58L480-80Z"/></svg>';
-
-const folderOpenSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h240l80 80h320q33 0 56.5 23.5T880-640H447l-80-80H160v480l96-320h684L837-217q-8 26-29.5 41.5T760-160H160Zm84-80h516l72-240H316l-72 240Zm0 0 72-240-72 240Zm-84-400v-80 80Z"/></svg>';
-
-const infoSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>';
-
-const lockSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"/></svg>';
-
-const lockOpenRightSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M240-160h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM240-160v-400 400Zm0 80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h280v-80q0-83 58.5-141.5T720-920q83 0 141.5 58.5T920-720h-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80h120q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Z"/></svg>';
-
-const panZoomSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M120-120v-240h80v104l124-124 56 56-124 124h104v80H120Zm516-460-56-56 124-124H600v-80h240v240h-80v-104L636-580Z"/></svg>';
-
-const pauseSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M560-200v-560h160v560H560Zm-320 0v-560h160v560H240Z"/></svg>';
-
-const playSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M320-200v-560l440 280-440 280Z"/></svg>';
-
-const repeatSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentcolor"><path d="M280-80 120-240l160-160 56 58-62 62h406v-160h80v240H274l62 62-56 58Zm-80-440v-240h486l-62-62 56-58 160 160-160 160-56-58 62-62H280v160h-80Z"/></svg>';
-
-const repeatOnSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentcolor"><path d="M120-40q-33 0-56.5-23.5T40-120v-720q0-33 23.5-56.5T120-920h720q33 0 56.5 23.5T920-840v720q0 33-23.5 56.5T840-40H120Zm160-40 56-58-62-62h486v-240h-80v160H274l62-62-56-58-160 160L280-80Zm-80-440h80v-160h406l-62 62 56 58 160-160-160-160-56 58 62 62H200v240Z"/></svg>';
-
-const resetWrenchSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentcolor"><path d="m653-208-88 88-85-85 88-88q-4-11-6-23t-2-24q0-58 41-99t99-41q18 0 35 4.5t32 12.5l-95 95 56 56 95-94q8 15 12.5 31.5T840-340q0 58-41 99t-99 41q-13 0-24.5-2t-22.5-6Zm178-352h-83q-26-88-99-144t-169-56q-117 0-198.5 81.5T200-480q0 72 32.5 132t87.5 98v-110h80v240H160v-80h94q-62-50-98-122.5T120-480q0-75 28.5-140.5t77-114q48.5-48.5 114-77T480-840q129 0 226.5 79.5T831-560Z"/></svg>';
-
-const restartSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M440-122q-121-15-200.5-105.5T160-440q0-66 26-126.5T260-672l57 57q-38 34-57.5 79T240-440q0 88 56 155.5T440-202v80Zm80 0v-80q87-16 143.5-83T720-440q0-100-70-170t-170-70h-3l44 44-56 56-140-140 140-140 56 56-44 44h3q134 0 227 93t93 227q0 121-79.5 211.5T520-122Z"/></svg>';
-
-const rotateSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M482-160q-134 0-228-93t-94-227v-7l-64 64-56-56 160-160 160 160-56 56-64-64v7q0 100 70.5 170T482-240q26 0 51-6t49-18l60 60q-38 22-78 33t-82 11Zm278-161L600-481l56-56 64 64v-7q0-100-70.5-170T478-720q-26 0-51 6t-49 18l-60-60q38-22 78-33t82-11q134 0 228 93t94 227v7l64-64 56 56-160 160Z"/></svg>';
-
-const runSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"  fill="currentColor"><path d="M520-40v-240l-84-80-40 176-276-56 16-80 192 40 64-324-72 28v136h-80v-188l158-68q35-15 51.5-19.5T480-720q21 0 39 11t29 29l40 64q26 42 70.5 69T760-520v80q-66 0-123.5-27.5T540-540l-24 120 84 80v300h-80Zm20-700q-33 0-56.5-23.5T460-820q0-33 23.5-56.5T540-900q33 0 56.5 23.5T620-820q0 33-23.5 56.5T540-740Z"/></svg>';
-
-const visibilityOffSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="currentColor"><path d="M0 0h24v24H0zm0 0h24v24H0zm0 0h24v24H0zm0 0h24v24H0z" fill="none"/><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>';
-
-const visibilityOnSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"/><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>';
-
-const walkSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="m280-40 112-564-72 28v136h-80v-188l202-86q14-6 29.5-7t29.5 4q14 5 26.5 14t20.5 23l40 64q26 42 70.5 69T760-520v80q-70 0-125-29t-94-74l-25 123 84 80v300h-80v-260l-84-64-72 324h-84Zm260-700q-33 0-56.5-23.5T460-820q0-33 23.5-56.5T540-900q33 0 56.5 23.5T620-820q0 33-23.5 56.5T540-740Z"/></svg>';
-
-const zoomInSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Zm-40-60v-80h-80v-80h80v-80h80v80h80v80h-80v80h-80Z"/></svg>';
-
-const zoomOutSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400ZM280-540v-80h200v80H280Z"/></svg>';
-
 function rgbToHsl(r, g, b) {
     const max = Math.max(r, g, b), min = Math.min(r, g, b);
     let h = 0, s;
@@ -640,7 +596,51 @@ function setTimeoutPromise$1(timeout, signal) {
     });
 }
 
-var panelCSS = ":host {\n\tdisplay: flex;\n\tflex: 1;\n\tflex-direction: column;\n\t/*flex: 0 0 auto;*/\n\tbox-sizing: border-box;\n\tpointer-events: all;\n\tposition: relative;\n\tbox-sizing: border-box;\n\n\tmax-width: 100%;\n\tmax-height: 100%;\n\n\t--header-bg-color: var(--harmony-panel-header-bg-color, var(--main-bg-color-dark, black));\n\t--content-bg-color: var(--harmony-panel-content-bg-color, var(--main-bg-color-dark, black));\n\t--border-color: var(--harmony-panel-border-color, var(--text-primary, white));\n\n\t--resize-bar-size: 0.5rem;\n\t--layout: column;\n}\n\n/* Prevent child panel header to appear for tabs layout */\n@container style(--layout: tabs) {\n\t:host {\n\t\t--display-header: none;\n\t}\n}\n\n@container style(--layout: column) {\n\t:host {\n\t\t--display-header: initial;\n\t}\n}\n\n@container style(--layout: row) {\n\t:host {\n\t\t--display-header: initial;\n\t}\n}\n\n:host(.collapsed) {\n\tflex: 0 0 auto;\n}\n\n.harmony-panel-row,\n:host(.harmony-panel-row) {\n\t--layout: row;\n}\n\n.harmony-panel-row>harmony-panel {\n\theight: 100%;\n}\n\n.harmony-panel-column,\n:host(.harmony-panel-column) {\n\t--layout: column;\n}\n\n.harmony-panel-tabs,\n:host(.harmony-panel-tabs) {\n\t--layout: tabs;\n}\n\n.harmony-panel-column>harmony-panel {\n\twidth: 100%;\n}\n\n.harmony-panel-splitter {\n\tdisplay: none;\n\tflex: 0 0 10px;\n\tbackground-color: red;\n}\n\n.header {\n\tcursor: pointer;\n\tfont-size: 1.5em;\n\tpadding: 0.25rem;\n\toverflow: hidden;\n\tflex: 0 0 2rem;\n\tbackground-color: var(--header-bg-color);\n\tdisplay: var(--display-header, flex);\n\talign-items: center;\n\tdisplay: flex;\n\talign-items: center;\n}\n\n.header-title {\n\tflex: 1;\n}\n\n.header-close {\n\tdisplay: flex;\n}\n\n.header.hidden {\n\tdisplay: var(--harmony-panel-display-headers, none);\n}\n\n.content {\n\twidth: 100%;\n\tbox-sizing: border-box;\n\tbackground-color: var(--content-bg-color);\n\tflex: 1;\n\toverflow: hidden;\n\tdisplay: flex;\n\tposition: relative;\n\tflex-direction: var(--layout, column);\n}\n\n.header.target {\n\tbackground: blue;\n}\n\n.content.target {\n\tbackground: blue;\n}\n\n[collapsible='1']>.title::after,\n:host(.collapsible)>.title::after {\n\tcontent: \"-\";\n\tright: 0.25rem;\n\tposition: absolute;\n}\n\n[collapsed='1']>.title::after,\n:host(.collapsed)>.title::after {\n\tcontent: \"+\";\n}\n\n.panel-resize {\n\tpointer-events: none;\n\tdisplay: none;\n\ttop: 0;\n\tleft: 0;\n\twidth: 100%;\n\theight: 100%;\n\tposition: absolute;\n}\n\n.panel-resize>* {\n\tpointer-events: all;\n\tposition: absolute;\n}\n\n.panel-resize>.side {\n\tinset: calc(var(--resize-bar-size) * 0.5);\n}\n\n.panel-resize>.corner {\n\theight: var(--resize-bar-size);\n\twidth: var(--resize-bar-size);\n}\n\n.panel-resize>.top,\n.panel-resize>.bottom {\n\theight: var(--resize-bar-size);\n\twidth: auto;\n\tcursor: ns-resize;\n}\n\n.panel-resize>.right,\n.panel-resize>.left {\n\twidth: var(--resize-bar-size);\n\theight: auto;\n\tcursor: ew-resize;\n}\n\n.panel-resize>.top {\n\ttop: calc(var(--resize-bar-size) * -0.5);\n\tbottom: unset;\n}\n\n.panel-resize>.bottom {\n\ttop: unset;\n\tbottom: calc(var(--resize-bar-size) * -0.5);\n}\n\n.panel-resize>.left {\n\tleft: calc(var(--resize-bar-size) * -0.5);\n\tright: unset;\n}\n\n.panel-resize>.right {\n\tleft: unset;\n\tright: calc(var(--resize-bar-size) * -0.5);\n}\n\n.panel-resize>.top_right {\n\ttop: calc(var(--resize-bar-size) * -0.5);\n\tright: calc(var(--resize-bar-size) * -0.5);\n\tcursor: ne-resize;\n}\n\n.panel-resize>.bottom_right {\n\tbottom: calc(var(--resize-bar-size) * -0.5);\n\tright: calc(var(--resize-bar-size) * -0.5);\n\tcursor: se-resize;\n}\n\n.panel-resize>.top_left {\n\ttop: calc(var(--resize-bar-size) * -0.5);\n\tleft: calc(var(--resize-bar-size) * -0.5);\n\tcursor: nw-resize;\n}\n\n.panel-resize>.bottom_left {\n\tbottom: calc(var(--resize-bar-size) * -0.5);\n\tleft: calc(var(--resize-bar-size) * -0.5);\n\tcursor: sw-resize;\n}\n\n:host(.floating) {\n\tz-index: 10000;\n\tborder: 0.1rem solid var(--border-color);\n}\n\n:host(.floating) .panel-resize {\n\tdisplay: initial;\n}\n";
+const checkOutlineSVG = '<svg xmlns="http://www.w3.org/2000/svg"  height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="m 381,-240 424,-424 -57,-56 -368,367 -169,-170 -57,57 z m 0,113 -339,-339 169,-170 170,170 366,-367 172,168 z"/><path fill="#ffffff" d="m 381,-240 424,-424 -57,-56 -368,367 -169,-170 -57,57 z m 366,-593 c -498,-84.66667 -249,-42.33333 0,0 z"/></svg>';
+
+const closeSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>';
+
+const contentCopySVG = '<svg height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"/></svg>';
+
+const dragPanSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M480-80 310-250l57-57 73 73v-206H235l73 72-58 58L80-480l169-169 57 57-72 72h206v-206l-73 73-57-57 170-170 170 170-57 57-73-73v206h205l-73-72 58-58 170 170-170 170-57-57 73-73H520v205l72-73 58 58L480-80Z"/></svg>';
+
+const folderOpenSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h240l80 80h320q33 0 56.5 23.5T880-640H447l-80-80H160v480l96-320h684L837-217q-8 26-29.5 41.5T760-160H160Zm84-80h516l72-240H316l-72 240Zm0 0 72-240-72 240Zm-84-400v-80 80Z"/></svg>';
+
+const infoSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>';
+
+const lockSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"/></svg>';
+
+const lockOpenRightSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M240-160h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM240-160v-400 400Zm0 80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h280v-80q0-83 58.5-141.5T720-920q83 0 141.5 58.5T920-720h-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80h120q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Z"/></svg>';
+
+const panZoomSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M120-120v-240h80v104l124-124 56 56-124 124h104v80H120Zm516-460-56-56 124-124H600v-80h240v240h-80v-104L636-580Z"/></svg>';
+
+const pauseSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M560-200v-560h160v560H560Zm-320 0v-560h160v560H240Z"/></svg>';
+
+const playSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M320-200v-560l440 280-440 280Z"/></svg>';
+
+const repeatSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentcolor"><path d="M280-80 120-240l160-160 56 58-62 62h406v-160h80v240H274l62 62-56 58Zm-80-440v-240h486l-62-62 56-58 160 160-160 160-56-58 62-62H280v160h-80Z"/></svg>';
+
+const repeatOnSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentcolor"><path d="M120-40q-33 0-56.5-23.5T40-120v-720q0-33 23.5-56.5T120-920h720q33 0 56.5 23.5T920-840v720q0 33-23.5 56.5T840-40H120Zm160-40 56-58-62-62h486v-240h-80v160H274l62-62-56-58-160 160L280-80Zm-80-440h80v-160h406l-62 62 56 58 160-160-160-160-56 58 62 62H200v240Z"/></svg>';
+
+const resetWrenchSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentcolor"><path d="m653-208-88 88-85-85 88-88q-4-11-6-23t-2-24q0-58 41-99t99-41q18 0 35 4.5t32 12.5l-95 95 56 56 95-94q8 15 12.5 31.5T840-340q0 58-41 99t-99 41q-13 0-24.5-2t-22.5-6Zm178-352h-83q-26-88-99-144t-169-56q-117 0-198.5 81.5T200-480q0 72 32.5 132t87.5 98v-110h80v240H160v-80h94q-62-50-98-122.5T120-480q0-75 28.5-140.5t77-114q48.5-48.5 114-77T480-840q129 0 226.5 79.5T831-560Z"/></svg>';
+
+const restartSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M440-122q-121-15-200.5-105.5T160-440q0-66 26-126.5T260-672l57 57q-38 34-57.5 79T240-440q0 88 56 155.5T440-202v80Zm80 0v-80q87-16 143.5-83T720-440q0-100-70-170t-170-70h-3l44 44-56 56-140-140 140-140 56 56-44 44h3q134 0 227 93t93 227q0 121-79.5 211.5T520-122Z"/></svg>';
+
+const rotateSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M482-160q-134 0-228-93t-94-227v-7l-64 64-56-56 160-160 160 160-56 56-64-64v7q0 100 70.5 170T482-240q26 0 51-6t49-18l60 60q-38 22-78 33t-82 11Zm278-161L600-481l56-56 64 64v-7q0-100-70.5-170T478-720q-26 0-51 6t-49 18l-60-60q38-22 78-33t82-11q134 0 228 93t94 227v7l64-64 56 56-160 160Z"/></svg>';
+
+const runSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"  fill="currentColor"><path d="M520-40v-240l-84-80-40 176-276-56 16-80 192 40 64-324-72 28v136h-80v-188l158-68q35-15 51.5-19.5T480-720q21 0 39 11t29 29l40 64q26 42 70.5 69T760-520v80q-66 0-123.5-27.5T540-540l-24 120 84 80v300h-80Zm20-700q-33 0-56.5-23.5T460-820q0-33 23.5-56.5T540-900q33 0 56.5 23.5T620-820q0 33-23.5 56.5T540-740Z"/></svg>';
+
+const visibilityOffSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="currentColor"><path d="M0 0h24v24H0zm0 0h24v24H0zm0 0h24v24H0zm0 0h24v24H0z" fill="none"/><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>';
+
+const visibilityOnSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"/><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>';
+
+const walkSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="m280-40 112-564-72 28v136h-80v-188l202-86q14-6 29.5-7t29.5 4q14 5 26.5 14t20.5 23l40 64q26 42 70.5 69T760-520v80q-70 0-125-29t-94-74l-25 123 84 80v300h-80v-260l-84-64-72 324h-84Zm260-700q-33 0-56.5-23.5T460-820q0-33 23.5-56.5T540-900q33 0 56.5 23.5T620-820q0 33-23.5 56.5T540-740Z"/></svg>';
+
+const zoomInSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Zm-40-60v-80h-80v-80h80v-80h80v80h80v80h-80v80h-80Z"/></svg>';
+
+const zoomOutSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400ZM280-540v-80h200v80H280Z"/></svg>';
+
+var inputCSS = ":host {\n\tdisplay: flex;\n\tflex-direction: column;\n\tgap: 0.2rem;\n\tpadding: 0.2rem;\n\t--fs: var(--font-size, 1.5rem);\n\tfont-size: var(--fs);\n}\n\nlabel {\n\tdisplay: flex;\n\tgap: 0.2rem;\n\tjustify-content: space-between;\n\talign-items: center;\n}\n\n.info-box {\n\tborder: 0.1rem solid;\n\tpadding: 0.5rem;\n\tcolor: rgb(var(--r), var(--g), var(--b));\n\tbackground-color: rgb(var(--r), var(--g), var(--b), 0.25);\n}\n\n.info-box.info {\n\t--r: 0;\n\t--g: 133;\n\t--b: 250;\n}\n\n.info-box.warning {\n\t--r: 250;\n\t--g: 165;\n\t--b: 0;\n}\n\n.info-box.error {\n\t--r: 255;\n\t--g: 0;\n\t--b: 0;\n}\n\ninput {\n\tflex: 1;\n\tfont-size: var(--fs);\n}\n";
 
 async function documentStyle(cssText) {
     return await shadowRootStyle(document, cssText);
@@ -670,6 +670,10 @@ var I18nEvents;
 })(I18nEvents || (I18nEvents = {}));
 const targets = ['innerHTML', 'innerText', 'placeholder', 'title', 'label'];
 const I18nElements = new Map();
+function AddAndProcessI18nElement(element, descriptor) {
+    AddI18nElement(element, descriptor);
+    I18n.updateElement2(element);
+}
 function AddI18nElement(element, descriptor) {
     if (typeof descriptor == 'string') {
         descriptor = { innerText: descriptor };
@@ -881,6 +885,9 @@ class I18n {
         this.#processList(htmlElement, 'i18n', 'data-i18n', 'innerHTML');
         this.#processJSON(htmlElement);
     }
+    static updateElement2(element) {
+        this.#processElement2(element);
+    }
     /**
      * @deprecated use setLang() instead
      */
@@ -919,16 +926,79 @@ class I18n {
     static formatString(s, values) {
         let str = this.getString(s);
         for (const key in values) {
-            const valueRegExp = new RegExp("\\${" + key + "\\}", "gi");
-            const translationRegExp = new RegExp("\\#{" + key + "\\}", "gi");
+            const valueRegExp = new RegExp("\\$\\{" + key + "\\}", "gi");
             if (str.match(valueRegExp)) {
                 str = str.replace(valueRegExp, String(values[key]));
             }
+            const translationRegExp = new RegExp("\\#\\{" + key + "\\}", "gi");
             if (str.match(translationRegExp)) {
                 str = str.replace(translationRegExp, this.getString(String(values[key])));
             }
         }
         return str;
+    }
+    static formatHTMLElement(s, values) {
+        let str = this.getString(s);
+        const element = document.createElement('span');
+        // First, do the translation values
+        for (const key in values) {
+            const translationRegExp = new RegExp("\\#\\{" + key + "\\}", "gi");
+            if (str.match(translationRegExp)) {
+                str = str.replace(translationRegExp, this.getString(String(values[key])));
+            }
+        }
+        let nodes = [str];
+        function insertHtml(nodes, regExp, element) {
+            const newNodes = [];
+            for (const node of nodes) {
+                if (typeof node !== 'string') {
+                    newNodes.push(node);
+                    continue;
+                }
+                const matches = node.match(regExp);
+                if (matches) {
+                    const split = node.split(matches[0]);
+                    for (const s of split) {
+                        if (s !== '') {
+                            newNodes.push(s);
+                        }
+                        if (typeof element === 'string') {
+                            newNodes.push(element);
+                        }
+                        else {
+                            // Clone the node cause it could appear several times
+                            newNodes.push(element.cloneNode(true));
+                        }
+                    }
+                    // We added one to many copy of the element; remove it
+                    newNodes.pop();
+                }
+                else {
+                    newNodes.push(node);
+                }
+            }
+            return newNodes;
+        }
+        for (const key of ['br']) {
+            const htmlRegExp = new RegExp("\\$<" + key + ">", "gi");
+            nodes = insertHtml(nodes, htmlRegExp, document.createElement(key));
+        }
+        for (const key in values) {
+            const value = values[key];
+            const valueRegExp = new RegExp("\\$\\{" + key + "\\}", "gi");
+            if (value instanceof HTMLElement) {
+                // Deal with HTMLElement
+                nodes = insertHtml(nodes, valueRegExp, value);
+            }
+            else {
+                // Other types
+                if (str.match(valueRegExp)) {
+                    str = str.replace(valueRegExp, String(values[key]));
+                }
+            }
+        }
+        element.append(...nodes);
+        return element;
     }
     /**
      * @deprecated use getAuthors() instead
@@ -950,68 +1020,18 @@ class I18n {
     }
 }
 
-var helpCSS = ":host {\n\tposition: absolute;\n\theight: 100%;\n\twidth: 100%;\n\ttop: 0;\n\tleft: 0;\n\tpointer-events: none;\n\tz-index: 10000;\n\tfont-size: var(--harmony-help-font-size, 2rem);\n}\n\ndiv {\n\tposition: fixed;\n\tleft: 20%;\n\ttop: 5%;\n\tmax-height: 30%;\n\twidth: 60%;\n\ttext-align: center;\n\tbackground-color: #772222;\n\tborder-radius: 1rem;\n\toverflow: auto;\n\tz-index: 10;\n\tfont-family: tf2build, Verdana, sans-serif;\n\tpadding: 1rem;\n\tbox-sizing: border-box;\n}\n\n.help.html {\n\ttext-align: unset;\n\tmax-height: 90%;\n}\n";
-
-class Help {
-    static #html;
-    static #shadowRoot;
-    static #elements = new Map();
-    static {
-        const onLoad = () => {
-            document.body.addEventListener('keydown', (event) => this.#handleKeyDown(event));
-            document.body.addEventListener('keyup', (event) => this.#handleKeyUp(event));
-            this.#shadowRoot = createShadowRoot('div', {
-                parent: document.body,
-                hidden: true,
-                childs: [
-                    this.#html = createElement('div', {
-                        class: 'help',
-                        hidden: true,
-                    }),
-                ],
-            });
-            void shadowRootStyle(this.#shadowRoot, helpCSS);
-            removeEventListener('load', onLoad);
-        };
-        addEventListener('load', onLoad);
+const objects = new Map();
+function isRegistered(name) {
+    return objects.has(name.toLowerCase());
+}
+function registerObject(name, o) {
+    if (objects.has(name.toLowerCase())) {
+        console.error(`${name.toLowerCase()} is already registered`);
     }
-    static #handleKeyDown(event) {
-        if (event.key == 'F1' && !event.repeat) {
-            event.preventDefault();
-            show(this.#shadowRoot);
-        }
-    }
-    static #handleKeyUp(event) {
-        if (event.key == 'F1') {
-            hide(this.#shadowRoot);
-        }
-    }
-    static #handleMouseOver(element) {
-        const i18n = this.#elements.get(element);
-        if (i18n) {
-            this.#html.classList.remove('html');
-            if (i18n && typeof i18n !== 'string' && i18n.innerHTML) {
-                this.#html.classList.add('html');
-            }
-            updateElement(this.#html, {
-                i18n: i18n,
-            });
-            show(this.#html);
-        }
-        else {
-            hide(this.#html);
-        }
-    }
-    static #handleMouseOut() {
-        hide(this.#html);
-    }
-    static addElement(element, i18n) {
-        if (!this.#elements.has(element)) {
-            element.addEventListener('mouseover', () => Help.#handleMouseOver(element));
-            element.addEventListener('mouseout', () => Help.#handleMouseOut());
-        }
-        this.#elements.set(element, i18n);
-    }
+    objects.set(name.toLowerCase(), o);
+}
+function getObject(name) {
+    return objects.get(name.toLowerCase());
 }
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
@@ -1069,14 +1089,17 @@ function updateShadowRoot(shadowRoot, options) {
     return shadowRoot;
 }
 function append$1(element, child) {
-    if (child === null || child === undefined) {
+    if (child === null || child === undefined || child === false) {
         return;
     }
     if (child instanceof ShadowRoot) {
         element.append(child.host);
     }
-    else {
+    else if (child instanceof Element || typeof child === 'string') {
         element.append(child);
+    }
+    else {
+        element.append(child.parent);
     }
 }
 function createElementOptions(element, options, shadowRoot) {
@@ -1096,7 +1119,7 @@ function createElementOptions(element, options, shadowRoot) {
                     element.id = optionValue;
                     break;
                 case 'class':
-                    element.classList.add(...optionValue.split(' ').filter((n) => n));
+                    element.classList.add(...(optionValue ?? '').split(' ').filter((n) => n));
                     break;
                 case 'i18n':
                     if (element.setTitleI18n) {
@@ -1182,7 +1205,7 @@ function createElementOptions(element, options, shadowRoot) {
                     element.checked = optionValue;
                     break;
                 case 'help':
-                    Help.addElement(element, optionValue);
+                    getObject('Help')?.addElement(element, optionValue);
                     break;
                 case 'elementCreated':
                     break;
@@ -1300,7 +1323,117 @@ function addRemoveClass(element, clas, add) {
     }
 }
 
+class HarmonyInput extends MyEventTarget {
+    htmlElement;
+    #shadowRoot;
+    #htmlLabel;
+    #htmlInput;
+    #htmlInfo;
+    #disabled = false;
+    #active = false;
+    constructor(params = {}) {
+        super();
+        this.htmlElement = params.container ?? createElement('div');
+        this.setParams(params);
+    }
+    setParams(params) {
+        this.#initHTML();
+    }
+    #initHTML() {
+        if (this.#shadowRoot) {
+            return;
+        }
+        this.#shadowRoot = this.htmlElement.attachShadow({ mode: 'closed' });
+        I18n.observeElement(this.#shadowRoot);
+        void shadowRootStyle(this.#shadowRoot, inputCSS);
+        createElement('label', {
+            parent: this.#shadowRoot,
+            childs: [
+                this.#htmlLabel = createElement('span'),
+                this.#htmlInput = createElement('input', {
+                //$click: (event: Event) => { event.stopPropagation(); this.close() },
+                }),
+            ],
+        });
+        this.#htmlInfo = createElement('div', {
+            parent: this.#shadowRoot,
+            hidden: true,
+            class: 'info-box',
+        });
+    }
+    setLabel(label) {
+        this.#initHTML();
+        this.#htmlLabel.innerText = label;
+    }
+    setTitleI18n(i18n) {
+        this.#initHTML();
+        if (typeof i18n === 'string') {
+            updateElement(this.#htmlLabel, {
+                i18n,
+            });
+        }
+        else {
+            errorOnce('unhandled type ' + typeof i18n + i18n);
+        }
+    }
+    setDisabled(disabled) {
+        this.#initHTML();
+        this.#disabled = disabled;
+        this.#htmlInput.disabled = disabled;
+        addRemoveClass(this.#htmlInput, 'disabled', this.#disabled);
+    }
+    getDisabled() {
+        return this.#disabled;
+    }
+    scrollIntoView() {
+        this.#initHTML();
+        this.#htmlInput.scrollIntoView();
+    }
+    setInfo(info) {
+        this.setInfoBox(info, 'info');
+    }
+    setWarning(info) {
+        this.setInfoBox(info, 'warning');
+    }
+    setError(info) {
+        this.setInfoBox(info, 'error');
+    }
+    setInfoBox(info, level = 'info') {
+        this.#initHTML();
+        for (const level of ['info', 'warning', 'error']) {
+            this.#htmlInfo.classList.remove(level);
+        }
+        this.#htmlInfo.classList.add(level);
+        AddAndProcessI18nElement(this.#htmlInfo, info);
+        if (!info) {
+            hide(this.#htmlInfo);
+        }
+        else {
+            show(this.#htmlInfo);
+        }
+    }
+    getValue() {
+        this.#initHTML();
+        return this.#htmlInput.value;
+    }
+    setValue(value) {
+        this.#initHTML();
+        this.#htmlInput.value = value;
+    }
+    addEventListener(type, listener, options) {
+        this.#initHTML();
+        this.#htmlInput?.addEventListener(type, listener, options);
+    }
+}
+
+var panelCSS = ":host {\n\tdisplay: flex;\n\tflex: 1;\n\tflex-direction: column;\n\t/*flex: 0 0 auto;*/\n\tbox-sizing: border-box;\n\tpointer-events: all;\n\tposition: relative;\n\tbox-sizing: border-box;\n\n\tmax-width: 100%;\n\tmax-height: 100%;\n\n\t--header-bg-color: var(--harmony-panel-header-bg-color, var(--main-bg-color-dark, black));\n\t--content-bg-color: var(--harmony-panel-content-bg-color, var(--main-bg-color-dark, black));\n\t--border-color: var(--harmony-panel-border-color, var(--text-primary, white));\n\n\t--resize-bar-size: 0.5rem;\n\t--layout: column;\n}\n\n/* Prevent child panel header to appear for tabs layout */\n@container style(--layout: tabs) {\n\t:host {\n\t\t--display-header: none;\n\t}\n}\n\n@container style(--layout: column) {\n\t:host {\n\t\t--display-header: initial;\n\t}\n}\n\n@container style(--layout: row) {\n\t:host {\n\t\t--display-header: initial;\n\t}\n}\n\n:host(.collapsed) {\n\tflex: 0 0 auto;\n}\n\n.harmony-panel-row,\n:host(.harmony-panel-row) {\n\t--layout: row;\n}\n\n.harmony-panel-row>harmony-panel {\n\theight: 100%;\n}\n\n.harmony-panel-column,\n:host(.harmony-panel-column) {\n\t--layout: column;\n}\n\n.harmony-panel-tabs,\n:host(.harmony-panel-tabs) {\n\t--layout: tabs;\n}\n\n.harmony-panel-column>harmony-panel {\n\twidth: 100%;\n}\n\n.harmony-panel-splitter {\n\tdisplay: none;\n\tflex: 0 0 10px;\n\tbackground-color: red;\n}\n\n.header {\n\tcursor: pointer;\n\tfont-size: 1.5em;\n\tpadding: 0.25rem;\n\toverflow: hidden;\n\tflex: 0 0 2rem;\n\tbackground-color: var(--header-bg-color);\n\tdisplay: var(--display-header, flex);\n\talign-items: center;\n\tdisplay: flex;\n\talign-items: center;\n}\n\n.header-title {\n\tflex: 1;\n}\n\n.header-close {\n\tdisplay: flex;\n}\n\n.header.hidden {\n\tdisplay: var(--harmony-panel-display-headers, none);\n}\n\n.content {\n\twidth: 100%;\n\tbox-sizing: border-box;\n\tbackground-color: var(--content-bg-color);\n\tflex: 1;\n\toverflow: hidden;\n\tdisplay: flex;\n\tposition: relative;\n\tflex-direction: var(--layout, column);\n}\n\n.header.target {\n\tbackground: blue;\n}\n\n.content.target {\n\tbackground: blue;\n}\n\n[collapsible='1']>.title::after,\n:host(.collapsible)>.title::after {\n\tcontent: \"-\";\n\tright: 0.25rem;\n\tposition: absolute;\n}\n\n[collapsed='1']>.title::after,\n:host(.collapsed)>.title::after {\n\tcontent: \"+\";\n}\n\n.panel-resize {\n\tpointer-events: none;\n\tdisplay: none;\n\ttop: 0;\n\tleft: 0;\n\twidth: 100%;\n\theight: 100%;\n\tposition: absolute;\n}\n\n.panel-resize>* {\n\tpointer-events: all;\n\tposition: absolute;\n}\n\n.panel-resize>.side {\n\tinset: calc(var(--resize-bar-size) * 0.5);\n}\n\n.panel-resize>.corner {\n\theight: var(--resize-bar-size);\n\twidth: var(--resize-bar-size);\n}\n\n.panel-resize>.top,\n.panel-resize>.bottom {\n\theight: var(--resize-bar-size);\n\twidth: auto;\n\tcursor: ns-resize;\n}\n\n.panel-resize>.right,\n.panel-resize>.left {\n\twidth: var(--resize-bar-size);\n\theight: auto;\n\tcursor: ew-resize;\n}\n\n.panel-resize>.top {\n\ttop: calc(var(--resize-bar-size) * -0.5);\n\tbottom: unset;\n}\n\n.panel-resize>.bottom {\n\ttop: unset;\n\tbottom: calc(var(--resize-bar-size) * -0.5);\n}\n\n.panel-resize>.left {\n\tleft: calc(var(--resize-bar-size) * -0.5);\n\tright: unset;\n}\n\n.panel-resize>.right {\n\tleft: unset;\n\tright: calc(var(--resize-bar-size) * -0.5);\n}\n\n.panel-resize>.top_right {\n\ttop: calc(var(--resize-bar-size) * -0.5);\n\tright: calc(var(--resize-bar-size) * -0.5);\n\tcursor: ne-resize;\n}\n\n.panel-resize>.bottom_right {\n\tbottom: calc(var(--resize-bar-size) * -0.5);\n\tright: calc(var(--resize-bar-size) * -0.5);\n\tcursor: se-resize;\n}\n\n.panel-resize>.top_left {\n\ttop: calc(var(--resize-bar-size) * -0.5);\n\tleft: calc(var(--resize-bar-size) * -0.5);\n\tcursor: nw-resize;\n}\n\n.panel-resize>.bottom_left {\n\tbottom: calc(var(--resize-bar-size) * -0.5);\n\tleft: calc(var(--resize-bar-size) * -0.5);\n\tcursor: sw-resize;\n}\n\n:host(.floating) {\n\tz-index: 10000;\n\tborder: 0.1rem solid var(--border-color);\n}\n\n:host(.floating) .panel-resize {\n\tdisplay: initial;\n}\n\n:host(.floating.collapsed) {\n\tmin-width: 10rem;\n\tmin-height: 0rem;\n}\n";
+
 var tabCSS$1 = ":host {\n\tdisplay: inline-block;\n\tbackground-color: var(--main-bg-color-bright);\n\t/*padding: 10px;*/\n\tborder: 0.1rem solid var(--harmony-ui-text-primary);\n\tborder-top: 0px;\n\tposition: relative;\n\tcolor: var(--harmony-ui-text-primary);\n\tcursor: pointer;\n\tuser-select: none;\n\tpointer-events: all;\n\tflex: 0 0;\n\ttext-align: center;\n\twhite-space: nowrap;\n\tdisplay: flex;\n\talign-items: center;\n}\n\ndiv {\n\tpadding: 0.2rem;\n}\n";
+
+function cloneEvent(event) {
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-explicit-any
+    return new event.constructor(event.type, event);
+}
 
 class HarmonyTab extends MyEventTarget {
     htmlElement = createElement('div', {
@@ -1376,6 +1509,7 @@ class HarmonyTab extends MyEventTarget {
         show(this.#htmlTitle);
     }
     setDisabled(disabled) {
+        this.#initHTML();
         this.#disabled = disabled ? true : false;
         addRemoveClass(this.#htmlHeader, 'disabled', this.#disabled);
     }
@@ -1594,8 +1728,12 @@ class HarmonyPanel {
     #headerVisible = false;
     #isDraggable = true;
     #floating = false;
-    #floatingWidth;
-    #floatingHeight;
+    #floatingRect = {
+        x: { type: 'px', value: 0 },
+        y: { type: 'px', value: 0 },
+        width: { type: 'px', value: 0 },
+        height: { type: 'px', value: 0 },
+    };
     #childPanels = new Set;
     #title;
     #titleI18n;
@@ -2076,6 +2214,7 @@ class HarmonyPanel {
         else {
             this.expand();
         }
+        this.#updateSize();
     }
     displayHeader(visible) {
         this.#headerVisible = visible;
@@ -2095,7 +2234,7 @@ class HarmonyPanel {
     setTitle(title) {
         this.#title = title;
         const header = this.getHeader();
-        header.innerText = title;
+        this.#htmlHeaderTitle.innerText = title;
         show(header);
         /*
         if (title) {
@@ -2202,12 +2341,17 @@ class HarmonyPanel {
         }
         const rect = this.htmlElement.getBoundingClientRect();
         this.setFloating();
-        this.#floatingWidth = this.#floatingWidth ?? rect.width;
-        this.#floatingHeight = this.#floatingHeight ?? rect.height;
+        this.#floatingRect.width = {
+            type: 'px',
+            value: rect.width,
+        };
+        this.#floatingRect.height = {
+            type: 'px',
+            value: rect.height,
+        };
         this.htmlElement.style.left = `${rect.x}px`;
         this.htmlElement.style.top = `${rect.y}px`;
-        this.htmlElement.style.width = `${this.#floatingWidth}px`;
-        this.htmlElement.style.height = `${this.#floatingHeight}px`;
+        this.#updateSize();
         this.htmlElement.style.position = 'absolute';
         _a$1$1.#deltaX = rect.x - _a$1$1.#startClientX;
         _a$1$1.#deltaY = rect.y - _a$1$1.#startClientY;
@@ -2223,6 +2367,11 @@ class HarmonyPanel {
         this.htmlElement.style.top = `${(100 - height) / 2}%`;
         this.htmlElement.style.width = `${width}%`;
         this.htmlElement.style.height = `${height}%`;
+        this.#floatingRect.width.type = '%';
+        this.#floatingRect.width.value = width;
+        this.#floatingRect.height.type = '%';
+        this.#floatingRect.height.value = height;
+        this.#updateSize();
         this.htmlElement.style.position = 'absolute';
     }
     setDocked(parentPanel) {
@@ -2233,10 +2382,26 @@ class HarmonyPanel {
         // Reset styles used during drag
         this.htmlElement.style.left = '';
         this.htmlElement.style.top = '';
-        this.htmlElement.style.width = '';
-        this.htmlElement.style.height = '';
+        this.#updateSize();
         this.htmlElement.style.position = '';
         this.htmlElement.style.flex = '';
+    }
+    #updateSize() {
+        if (this.#floating) {
+            if (this.#collapsed) {
+                this.htmlElement.style.width = '';
+                this.htmlElement.style.height = '';
+            }
+            else {
+                this.htmlElement.style.width = `${this.#floatingRect.width.value}${this.#floatingRect.width.type}`;
+                this.htmlElement.style.height = `${this.#floatingRect.height.value}${this.#floatingRect.height.type}`;
+            }
+        }
+        else {
+            // Docked
+            this.htmlElement.style.width = '';
+            this.htmlElement.style.height = '';
+        }
     }
     #drag(event) {
         if (!_a$1$1.#dragging) {
@@ -2285,12 +2450,13 @@ class HarmonyPanel {
                 deltaHeight += deltaY;
                 break;
         }
-        this.#floatingWidth = rect.width + deltaWidth;
-        this.#floatingHeight = rect.height + deltaHeight;
+        this.#floatingRect.width.type = 'px';
+        this.#floatingRect.width.value = rect.width + deltaWidth;
+        this.#floatingRect.height.type = 'px';
+        this.#floatingRect.height.value = rect.height + deltaHeight;
         this.htmlElement.style.left = `${rect.x + deltaLeft}px`;
         this.htmlElement.style.top = `${rect.y + deltaTop}px`;
-        this.htmlElement.style.width = `${this.#floatingWidth}px`;
-        this.htmlElement.style.height = `${this.#floatingHeight}px`;
+        this.#updateSize();
     }
     #stopResize() {
         _a$1$1.#dragging = false;
@@ -4840,11 +5006,6 @@ function defineHarmonyCopy(suffix = '') {
 
 var fileInputCSS = "label {\n\tcursor: pointer;\n\tdisplay: flex;\n\tuser-select: none;\n}\n\nlabel>span {\n\tmargin: auto;\n}\n\n.tooltip {\n\tposition: relative;\n}\n\n.text {\n\tflex: 1;\n\tfont-size: 2rem;\n}\n\n.icon,\n.info {\n\tzoom: 2;\n}\n";
 
-function cloneEvent(event) {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-explicit-any
-    return new event.constructor(event.type, event);
-}
-
 var tooltipCSS = ":host {\n\tdisplay: grid;\n\tposition: absolute;\n\twidth: 100%;\n\theight: 100%;\n\ttop: 0;\n\tanchor-name: --anchor-el;\n}\n\n:host(:hover) {\n\t--harmony-tooltip-hover: 1;\n}\n\n.tooltip {\n\t--bottom-tip: conic-gradient(from -30deg at bottom, rgba(0, 0, 0, 0), #000 1deg 60deg, rgba(0, 0, 0, 0) 61deg) bottom / 100% 50% no-repeat;\n\t--top-tip: conic-gradient(from 150deg at top, rgba(0, 0, 0, 0), #000 1deg 60deg, rgba(0, 0, 0, 0) 61deg) top / 100% 50% no-repeat;\n\t--right-tip: conic-gradient(from -120deg at right, rgba(0, 0, 0, 0), #000 1deg 60deg, rgba(0, 0, 0, 0) 61deg) right / 50% 100% no-repeat;\n\t--left-tip: conic-gradient(from 60deg at left, rgba(0, 0, 0, 0), #000 1deg 60deg, rgba(0, 0, 0, 0) 61deg) left / 50% 100% no-repeat;\n\n\t--p-inline: 1.5ch;\n\t--p-block: .75ch;\n\t--triangle-size: 0.5rem;\n\t--bg: hsl(0 0% 20%);\n\n\n\n\tpointer-events: none;\n\tuser-select: none;\n\topacity: var(--harmony-tooltip-hover, 0);\n\tposition: fixed;\n\tposition-anchor: --anchor-el;\n\t/*top: anchor(bottom);*/\n\t/*justify-self: anchor-center;*/\n\tjustify-self: var(--justify);\n\tbottom: var(--bottom);\n\tleft: var(--left);\n\tright: var(--right);\n\ttop: var(--top);\n\n\tmax-width: 10rem;\n\tbackground-color: var(--bg);\n\tcolor: #fff;\n\ttext-align: center;\n\tborder-radius: 6px;\n\tpadding: 0.3rem 0.3rem;\n\tz-index: 1;\n\ttransition: opacity 0.3s;\n}\n\n.tooltip::after {\n\tcontent: \"\";\n\tbackground: var(--bg);\n\tposition: absolute;\n\tz-index: -1;\n\tinset: 0;\n\tmask: var(--tip);\n\tinset-block-start: var(--inset-block-start-tip, 0);\n\tinset-block-end: var(--inset-block-end-tip, 0);\n\tborder-block-start: var(--border-block-start-tip, 0);\n\tborder-block-end: var(--border-block-end-tip, 0);\n\tinset-inline-start: var(--inset-inline-start-tip, 0);\n\tinset-inline-end: var(--inset-inline-end-tip, 0);\n\tborder-inline-start: var(--border-inline-start-tip, 0);\n\tborder-inline-end: var(--border-inline-end-tip, 0);\n}\n\n.tooltip:is([data-position=\"top\"], :not([data-position])) {\n\t--bottom: anchor(top);\n\t--justify: anchor-center;\n\t--tip: var(--bottom-tip);\n\t--inset-block-end-tip: calc(var(--triangle-size) * -1);\n\t--border-block-end-tip: var(--triangle-size) solid transparent;\n}\n\n.tooltip[data-position=\"left\"] {\n\t--right: anchor(left);\n\t--tip: var(--right-tip);\n\t--inset-inline-end-tip: calc(var(--triangle-size) * -1);\n\t--border-inline-end-tip: var(--triangle-size) solid transparent;\n}\n\n.tooltip[data-position=\"right\"] {\n\t--left: anchor(right);\n\t--tip: var(--left-tip);\n\t--inset-inline-start-tip: calc(var(--triangle-size) * -1);\n\t--border-inline-start-tip: var(--triangle-size) solid transparent;\n}\n\n.tooltip[data-position=\"bottom\"] {\n\t--top: anchor(bottom);\n\t--justify: anchor-center;\n\t--tip: var(--top-tip);\n\t--inset-block-start-tip: calc(var(--triangle-size) * -1);\n\t--border-block-start-tip: var(--triangle-size) solid transparent;\n}\n";
 
 class HTMLHarmonyTooltipElement extends HTMLElement {
@@ -5365,6 +5526,14 @@ class HTMLHarmonyInfoBoxElement extends HTMLElement {
             this.#shadowRoot.append(this.#htmlContent);
         }
     }
+    append(...nodes) {
+        // eslint-disable-next-line prefer-rest-params
+        this.#htmlContent.append(...nodes);
+    }
+    prepend(...nodes) {
+        // eslint-disable-next-line prefer-rest-params
+        this.#htmlContent.prepend(...nodes);
+    }
     #processChilds() {
         //This is a 2 steps process cause we may change DOM
         const list = [];
@@ -5399,6 +5568,65 @@ class HTMLHarmonyInfoBoxElement extends HTMLElement {
 function defineHarmonyInfoBox(suffix = '') {
     defineElement('harmony-info-box' + suffix, HTMLHarmonyInfoBoxElement);
     injectGlobalCss();
+}
+
+class HTMLHarmonyInputElement extends HTMLElement {
+    #input = new HarmonyInput({ container: this });
+    addEventListener(type, listener, options) {
+        this.#input.addEventListener(type, listener, options);
+    }
+    get value() {
+        return this.#input.getValue();
+    }
+    set value(value) {
+        this.#input.setValue(value);
+    }
+    get disabled() {
+        return this.#input.getDisabled();
+    }
+    set disabled(value) {
+        this.#input.setDisabled(value);
+    }
+    setInfo(info) {
+        this.#input.setInfo(info);
+    }
+    setWarning(warning) {
+        this.#input.setWarning(warning);
+    }
+    setError(error) {
+        this.#input.setError(error);
+    }
+    setInfoBox(info, level = 'info') {
+        this.#input.setInfoBox(info, level);
+    }
+    setTitleI18n(i18n) {
+        this.#input.setTitleI18n(i18n);
+    }
+    attributeChangedCallback(name, oldValue, newValue) {
+        switch (name) {
+            case 'label':
+                this.#input.setLabel(newValue);
+                break;
+            case 'i18n':
+                this.#input.setTitleI18n(newValue);
+                break;
+            case 'info':
+                this.#input.setInfo(newValue);
+                break;
+            case 'warning':
+                this.#input.setWarning(newValue);
+                break;
+            case 'error':
+                this.#input.setError(newValue);
+                break;
+        }
+    }
+    static get observedAttributes() {
+        return ['label', 'i18n', 'info', 'warning', 'error'];
+    }
+}
+function defineHarmonyInput(suffix = '') {
+    defineElement('harmony-input' + suffix, HTMLHarmonyInputElement);
 }
 
 var labelPropertyCSS = ":host {\n\tdisplay: flex;\n\tgap: var(--harmony-label-property-gap, 0.5);\n}\n";
@@ -7379,27 +7607,33 @@ function defineHarmonyTabGroup(suffix = '') {
     injectGlobalCss();
 }
 
-var toggleButtonCSS = ":host {\n\tcursor: pointer;\n\tdisplay: inline-block;\n\tposition: relative;\n\tdisplay: flex;\n\talign-items: center;\n}\n\n.label {\n\tfont-size: 1.5rem;\n}\n\non,\noff {\n\theight: 100%;\n\twidth: 100%;\n\tbackground-size: 100% auto;\n\tbox-sizing: border-box;\n}\n";
+var toggleButtonCSS = ":host {\n\tcursor: pointer;\n\tdisplay: inline-block;\n\tposition: relative;\n}\n\n.content {\n\tdisplay: flex;\n\talign-items: center;\n}\n\n.disabled {\n\tcursor: default;\n\tcolor: var(--harmony-ui-text-inactive);\n}\n\n.label {\n\tfont-size: 1.5rem;\n}\n\non,\noff {\n\theight: 100%;\n\twidth: 100%;\n\tbackground-size: 100% auto;\n\tbox-sizing: border-box;\n}\n";
 
 class HTMLHarmonyToggleButtonElement extends HTMLElement {
     #state = false;
     #shadowRoot;
     #htmlLabel;
+    #htmlContent;
     #htmlSlotOn;
     #htmlSlotOff;
+    #disabled = false;
     constructor() {
         super();
         this.#shadowRoot = this.attachShadow({ mode: 'closed' });
-        this.#htmlLabel = createElement('div', {
+        this.#htmlContent = createElement('div', {
             parent: this.#shadowRoot,
+            class: 'content',
+        });
+        this.#htmlLabel = createElement('div', {
+            parent: this.#htmlContent,
             class: 'label',
         });
         this.#htmlSlotOn = createElement('slot', {
-            parent: this.#shadowRoot,
+            parent: this.#htmlContent,
             name: 'on',
         });
         this.#htmlSlotOff = createElement('slot', {
-            parent: this.#shadowRoot,
+            parent: this.#htmlContent,
             name: 'off',
         });
         I18n.observeElement(this.#shadowRoot);
@@ -7409,6 +7643,13 @@ class HTMLHarmonyToggleButtonElement extends HTMLElement {
             event.stopPropagation();
         });
         this.#initObserver();
+    }
+    set disabled(disabled) {
+        this.#disabled = disabled ? true : false;
+        addRemoveClass(this.#htmlContent, 'disabled', this.#disabled);
+    }
+    get disabled() {
+        return this.#disabled;
     }
     connectedCallback() {
         this.#refresh();
@@ -7430,6 +7671,9 @@ class HTMLHarmonyToggleButtonElement extends HTMLElement {
                     this.#htmlLabel.innerText = newValue;
                 }
                 this.#htmlLabel?.classList.add('i18n');
+                break;
+            case 'disabled':
+                this.disabled = toBool(newValue);
                 break;
         }
     }
@@ -7462,7 +7706,9 @@ class HTMLHarmonyToggleButtonElement extends HTMLElement {
         }
     }
     #click() {
-        this.state = !this.#state;
+        if (!this.#disabled) {
+            this.state = !this.#state;
+        }
     }
     #initObserver() {
         const config = { childList: true, subtree: true };
@@ -7482,12 +7728,110 @@ class HTMLHarmonyToggleButtonElement extends HTMLElement {
         this.#shadowRoot.adoptedStyleSheets.push(styleSheet);
     }
     static get observedAttributes() {
-        return ['state', 'data-label', 'data-i18n'];
+        return ['state', 'data-label', 'data-i18n', 'disabled'];
     }
 }
 function defineHarmonyToggleButton(suffix = '') {
     defineElement('harmony-toggle-button' + suffix, HTMLHarmonyToggleButtonElement);
     injectGlobalCss();
+}
+
+var helpCSS = ":host {\n\tposition: fixed;\n\theight: 100%;\n\twidth: 100%;\n\ttop: 0;\n\tleft: 0;\n\tpointer-events: none;\n\tz-index: 10000;\n\tfont-size: var(--harmony-help-font-size, 2rem);\n\t--help-background-color: var(--harmony-help-background-color, #772222);\n\t--help-border-color: var(--harmony-help-border-color, #FFF);\n\t--help-border-size: var(--harmony-help-border-size, 0.5rem);\n\t--help-border: var(--harmony-help-border, var(--help-border-size) solid var(--help-border-color));\n}\n\ndiv {\n\tposition: fixed;\n\tmax-height: 30%;\n\twidth: 100%;\n\ttext-align: center;\n\tbackground-color: var(--help-background-color);\n\toverflow: auto;\n\tz-index: 10;\n\tfont-family: tf2build, Verdana, sans-serif;\n\tpadding: 1rem;\n\tbox-sizing: border-box;\n\tborder-top: var(--help-border);\n\tborder-bottom: var(--help-border);\n}\n\n\n.help.html {\n\ttext-align: unset;\n}\n";
+
+class Help {
+    static #html;
+    static #shadowRoot;
+    static #elements = new Map();
+    static #initialized = false;
+    static #init() {
+        if (this.#initialized) {
+            return;
+        }
+        this.#initialized = true;
+        const onLoad = () => {
+            document.body.addEventListener('keydown', (event) => this.#handleKeyDown(event));
+            document.body.addEventListener('keyup', (event) => this.#handleKeyUp(event));
+            this.#shadowRoot = createShadowRoot('div', {
+                parent: document.body,
+                hidden: true,
+                childs: [
+                    this.#html = createElement('div', {
+                        class: 'help',
+                        hidden: true,
+                    }),
+                ],
+            });
+            void shadowRootStyle(this.#shadowRoot, helpCSS);
+            removeEventListener('load', onLoad);
+            document.body.addEventListener('mousemove', (event) => {
+                const p = (event.clientY / document.documentElement.clientHeight) * 100;
+                this.#html.style.top = '';
+                if (p < 50) {
+                    this.#html.style.top = `${event.clientY + 50}px`;
+                    this.#html.style.bottom = '';
+                }
+                else {
+                    this.#html.style.bottom = `${document.documentElement.clientHeight - event.clientY + 50}px`;
+                    this.#html.style.top = '';
+                }
+            });
+        };
+        if (document.body) {
+            // document.body exist, call the function
+            onLoad();
+        }
+        else {
+            // wait for load to finish
+            addEventListener('load', onLoad);
+        }
+    }
+    static #handleKeyDown(event) {
+        if (event.key == 'F1' && !event.repeat) {
+            event.preventDefault();
+            show(this.#shadowRoot);
+        }
+    }
+    static #handleKeyUp(event) {
+        if (event.key == 'F1') {
+            hide(this.#shadowRoot);
+        }
+    }
+    static #handleMouseOver(element, event) {
+        const i18n = this.#elements.get(element);
+        if (i18n) {
+            this.#html.classList.remove('html');
+            if (i18n && typeof i18n !== 'string' && i18n.innerHTML) {
+                this.#html.classList.add('html');
+            }
+            // Delete the previous value first
+            updateElement(this.#html, {
+                i18n: null,
+            });
+            updateElement(this.#html, {
+                i18n: i18n,
+            });
+            show(this.#html);
+        }
+        else {
+            hide(this.#html);
+        }
+    }
+    static #handleMouseOut() {
+        hide(this.#html);
+    }
+    static addElement(element, i18n) {
+        this.#init();
+        if (!this.#elements.has(element)) {
+            element.addEventListener('mouseover', (event) => this.#handleMouseOver(element, event));
+            element.addEventListener('mouseout', () => this.#handleMouseOut());
+        }
+        this.#elements.set(element, i18n);
+    }
+}
+function enableHelp() {
+    if (!isRegistered('Help')) {
+        registerObject('Help', Help);
+    }
 }
 
 /**
@@ -7500,8 +7844,30 @@ function promptI18n$1(messageI18n, defaultValue) {
     return prompt(I18n.getString(messageI18n), defaultValue);
 }
 
+function createTextInput(options) {
+    let input;
+    const parent = createElement('label', {
+        class: options.class,
+        childs: [
+            createElement('span', {
+                i18n: options.label,
+            }),
+            input = createElement('input', {
+                i18n: {
+                    placeholder: options.placeholder,
+                },
+                value: options.defaultValue ?? '',
+                $input: options.$input,
+                $change: options.$change,
+            }),
+        ]
+    });
+    return { parent, input };
+}
+
 var index$3 = /*#__PURE__*/Object.freeze({
     __proto__: null,
+    AddAndProcessI18nElement: AddAndProcessI18nElement,
     AddI18nElement: AddI18nElement,
     HTMLHarmony2dManipulatorElement: HTMLHarmony2dManipulatorElement,
     HTMLHarmonyAccordionElement: HTMLHarmonyAccordionElement,
@@ -7512,6 +7878,7 @@ var index$3 = /*#__PURE__*/Object.freeze({
     HTMLHarmonyFilterElement: HTMLHarmonyFilterElement,
     HTMLHarmonyInfoBoxElement: HTMLHarmonyInfoBoxElement,
     get HTMLHarmonyInfoBoxElementType () { return HTMLHarmonyInfoBoxElementType; },
+    HTMLHarmonyInputElement: HTMLHarmonyInputElement,
     HTMLHarmonyItemElement: HTMLHarmonyItemElement,
     HTMLHarmonyLabelPropertyElement: HTMLHarmonyLabelPropertyElement,
     HTMLHarmonyMenuElement: HTMLHarmonyMenuElement,
@@ -7529,10 +7896,12 @@ var index$3 = /*#__PURE__*/Object.freeze({
     HTMLHarmonyTooltipElement: HTMLHarmonyTooltipElement,
     HTMLHarmonyTreeElement: HTMLHarmonyTreeElement,
     get HarmonyFilterListType () { return HarmonyFilterListType; },
+    HarmonyInput: HarmonyInput,
     HarmonyPanel: HarmonyPanel,
     HarmonyTab: HarmonyTab,
     HarmonyTabGroup: HarmonyTabGroup,
     HarmonyTree: HarmonyTree,
+    Help: Help,
     I18n: I18n,
     I18nElements: I18nElements,
     get I18nEvents () { return I18nEvents; },
@@ -7551,6 +7920,7 @@ var index$3 = /*#__PURE__*/Object.freeze({
     createElementNS: createElementNS,
     createShadowRoot: createShadowRoot,
     createShadowRootNS: createShadowRootNS,
+    createTextInput: createTextInput,
     defineElement: defineElement,
     defineHarmony2dManipulator: defineHarmony2dManipulator,
     defineHarmonyAccordion: defineHarmonyAccordion,
@@ -7560,6 +7930,7 @@ var index$3 = /*#__PURE__*/Object.freeze({
     defineHarmonyFileInput: defineHarmonyFileInput,
     defineHarmonyFilter: defineHarmonyFilter,
     defineHarmonyInfoBox: defineHarmonyInfoBox,
+    defineHarmonyInput: defineHarmonyInput,
     defineHarmonyItem: defineHarmonyItem,
     defineHarmonyLabelProperty: defineHarmonyLabelProperty,
     defineHarmonyMenu: defineHarmonyMenu,
@@ -7579,6 +7950,7 @@ var index$3 = /*#__PURE__*/Object.freeze({
     display: display,
     documentStyle: documentStyle,
     documentStyleSync: documentStyleSync,
+    enableHelp: enableHelp,
     getCustomElementRegistry: getCustomElementRegistry,
     hide: hide,
     isVisible: isVisible,
@@ -7593,6 +7965,188 @@ var index$3 = /*#__PURE__*/Object.freeze({
     updateShadowRoot: updateShadowRoot,
     visible: visible$1
 });
+
+var MoveHandle;
+(function (MoveHandle) {
+    MoveHandle[MoveHandle["Top"] = 1] = "Top";
+    MoveHandle[MoveHandle["Right"] = 2] = "Right";
+    MoveHandle[MoveHandle["Bottom"] = 4] = "Bottom";
+    MoveHandle[MoveHandle["Left"] = 8] = "Left";
+})(MoveHandle || (MoveHandle = {}));
+class CropTool {
+    #htmlElement;
+    #htmlCrop;
+    #canvas;
+    #resizeObserver;
+    #left = 0;
+    #top = 0;
+    #width = 0;
+    #height = 0;
+    #dragging = false;
+    #startDragPos = [0, 0];
+    #endDragPos = [0, 0];
+    #borderSize = 5;
+    #moveHandle = 0;
+    constructor() {
+        const callback = (entries) => {
+            entries.forEach((entry) => {
+                if (!this.#canvas || !this.#htmlElement) {
+                    return;
+                }
+                const rect = this.#canvas.getBoundingClientRect();
+                (rect.left + rect.right) / 2;
+                (rect.top + rect.bottom) / 2;
+                this.#htmlElement.style.left = `${rect.left}px`;
+                this.#htmlElement.style.top = `${rect.top}px`;
+                this.#htmlElement.style.width = `${rect.width}px`;
+                this.#htmlElement.style.height = `${rect.height}px`;
+                this.#updatePos();
+            });
+        };
+        this.#resizeObserver = new ResizeObserver(callback);
+    }
+    setCanvas(canvas) {
+        if (this.#canvas) {
+            this.#resizeObserver.unobserve(this.#canvas);
+        }
+        this.#canvas = canvas;
+        this.#resizeObserver.observe(this.#canvas);
+    }
+    #initHTML() {
+        if (this.#htmlElement) {
+            return;
+        }
+        this.#htmlElement = createShadowRoot('div', {
+            parent: document.body,
+            child: this.#htmlCrop = createElement('div', {
+                style: 'position:absolute;top:0;left:0;opacity:0.5;border: 5px dashed;box-sizing: border-box;',
+            }),
+            draggable: true,
+            style: 'position:absolute;top:0;left:0;z-index: 100000;pointer-events:all;',
+            $dragstart: (event) => {
+                /*
+                if (this.#moveHandle !== 0) {
+                    event.preventDefault();
+                    return;
+                }
+                */
+                // Hide the dragged copy
+                hide(this.#htmlCrop);
+                requestAnimationFrame(() => show(this.#htmlCrop));
+                this.#dragging = true;
+                this.#setStartDragPos(event.clientX, event.clientY);
+                this.#htmlCrop.style.left = `${event.clientX}px`;
+                this.#htmlCrop.style.top = `${event.clientY}px`;
+                this.#htmlCrop.style.width = '0px';
+                this.#htmlCrop.style.height = '0px';
+            },
+            $dragover: (event) => {
+                event.preventDefault();
+                if (!this.#dragging) {
+                    return;
+                }
+                this.#setEndDragPos(event.clientX, event.clientY);
+                const minX = Math.min(this.#startDragPos[0], this.#endDragPos[0]);
+                const minY = Math.min(this.#startDragPos[1], this.#endDragPos[1]);
+                const maxX = Math.max(this.#startDragPos[0], this.#endDragPos[0]);
+                const maxY = Math.max(this.#startDragPos[1], this.#endDragPos[1]);
+                this.#left = minX;
+                this.#top = minY;
+                this.#width = maxX - minX;
+                this.#height = maxY - minY;
+                this.#updatePos();
+            },
+            $dragend: () => {
+                this.#dragging = false;
+            },
+            $mousemove: event => this.#handleMouseMove(event),
+        }).host;
+    }
+    display() {
+        this.#initHTML();
+        show(this.#htmlElement);
+    }
+    hide() {
+        hide(this.#htmlElement);
+    }
+    #setStartDragPos(x, y) {
+        if (this.#moveHandle === 0) {
+            // No handle selected
+            this.#startDragPos[0] = x;
+            this.#startDragPos[1] = y;
+        }
+        else {
+            // Handle selected: drag accordingly
+            const startX = this.#startDragPos[0];
+            const endX = this.#endDragPos[0];
+            const startY = this.#startDragPos[1];
+            const endY = this.#endDragPos[1];
+            if ((this.#moveHandle & MoveHandle.Top) === MoveHandle.Top) {
+                this.#startDragPos[1] = Math.max(startY, endY);
+                this.#endDragPos[1] = Math.min(startY, endY);
+            }
+            if ((this.#moveHandle & MoveHandle.Bottom) === MoveHandle.Bottom) {
+                this.#startDragPos[1] = Math.min(startY, endY);
+                this.#endDragPos[1] = Math.max(startY, endY);
+            }
+            if ((this.#moveHandle & MoveHandle.Left) === MoveHandle.Left) {
+                this.#startDragPos[0] = Math.max(startX, endX);
+                this.#endDragPos[0] = Math.min(startX, endX);
+            }
+            if ((this.#moveHandle & MoveHandle.Right) === MoveHandle.Right) {
+                this.#startDragPos[0] = Math.min(startX, endX);
+                this.#endDragPos[0] = Math.max(startX, endX);
+            }
+        }
+    }
+    #setEndDragPos(x, y) {
+        if (this.#moveHandle === 0) {
+            this.#endDragPos[0] = x;
+            this.#endDragPos[1] = y;
+        }
+        else {
+            // Move the tool depending on the selected handle
+            if (((this.#moveHandle & MoveHandle.Top) === MoveHandle.Top)
+                || ((this.#moveHandle & MoveHandle.Bottom) === MoveHandle.Bottom)) {
+                this.#endDragPos[1] = y;
+            }
+            if (((this.#moveHandle & MoveHandle.Right) === MoveHandle.Right)
+                || ((this.#moveHandle & MoveHandle.Left) === MoveHandle.Left)) {
+                this.#endDragPos[0] = x;
+            }
+        }
+    }
+    #handleMouseMove(event) {
+        if (this.#dragging) {
+            return;
+        }
+        this.#htmlElement.style.cursor = '';
+        let handle = 0;
+        if (Math.abs(event.clientX - this.#left) < 10) {
+            this.#htmlElement.style.cursor = 'col-resize';
+            handle += MoveHandle.Left;
+        }
+        if (Math.abs(event.clientX - (this.#left + this.#width)) < 10) {
+            this.#htmlElement.style.cursor = 'col-resize';
+            handle += MoveHandle.Right;
+        }
+        if (Math.abs(event.clientY - this.#top) < 10) {
+            this.#htmlElement.style.cursor = 'row-resize';
+            handle += MoveHandle.Top;
+        }
+        if (Math.abs(event.clientY - (this.#top + this.#height)) < 10) {
+            this.#htmlElement.style.cursor = 'row-resize';
+            handle += MoveHandle.Bottom;
+        }
+        this.#moveHandle = handle;
+    }
+    #updatePos() {
+        this.#htmlCrop.style.left = `${this.#left - this.#borderSize}px`;
+        this.#htmlCrop.style.top = `${this.#top - this.#borderSize}px`;
+        this.#htmlCrop.style.width = `${this.#width + 2 * this.#borderSize}px`;
+        this.#htmlCrop.style.height = `${this.#height + 2 * this.#borderSize}px`;
+    }
+}
 
 /**
  * Common utilities
@@ -124871,4 +125425,4 @@ function defineRepository() {
     }
 }
 
-export { ACE_EDITOR_URI$1 as ACE_EDITOR_URI, index$2 as GlMatrix, HTMLRepositoryElement, HTMLRepositoryEntryElement, HTMLTimelineElement, index$1 as Harmony3D, index$3 as HarmonyUi, RepositoryDisplayMode, ScriptEditor, Stage, TextureCombiner, TextureCombinerEventTarget, WarpaintEditor, WeaponManager, WeaponManagerEvents, defineRepository, defineRepositoryEntry, defineTimelineElement, registerPyodideModule };
+export { ACE_EDITOR_URI$1 as ACE_EDITOR_URI, CropTool, index$2 as GlMatrix, HTMLRepositoryElement, HTMLRepositoryEntryElement, HTMLTimelineElement, index$1 as Harmony3D, index$3 as HarmonyUi, MoveHandle, RepositoryDisplayMode, ScriptEditor, Stage, TextureCombiner, TextureCombinerEventTarget, WarpaintEditor, WeaponManager, WeaponManagerEvents, defineRepository, defineRepositoryEntry, defineTimelineElement, registerPyodideModule };
