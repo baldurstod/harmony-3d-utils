@@ -43,7 +43,7 @@ export declare class CropTool {
 }
 
 export declare type CropToolButton = {
-    content: HTMLElement;
+    content: HTMLOrSVGImageElement;
     action: string;
 };
 

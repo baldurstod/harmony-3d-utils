@@ -1114,7 +1114,6 @@ function append$1(element, child) {
 }
 function createElementOptions(element, options, shadowRoot) {
     if (options) {
-        let mustHide = false;
         for (const optionName in options) {
             const optionValue = options[optionName];
             if (optionName.startsWith('$')) {
@@ -1169,8 +1168,7 @@ function createElementOptions(element, options, shadowRoot) {
                     break;
                 case 'hidden':
                     if (optionValue) {
-                        //hide(element);
-                        mustHide = true;
+                        hide(element);
                     }
                     break;
                 case 'innerHTML':
@@ -1225,9 +1223,6 @@ function createElementOptions(element, options, shadowRoot) {
                     element.setAttribute(optionName, optionValue);
                     break;
             }
-        }
-        if (mustHide) {
-            hide(element);
         }
         options.elementCreated?.(element, shadowRoot);
     }
@@ -7880,6 +7875,11 @@ function createTextInput(options) {
     return { parent, input };
 }
 
+function txtToSVGImageElement(svgContent) {
+    const doc = new DOMParser().parseFromString(svgContent, 'image/svg+xml');
+    return doc.querySelector('svg');
+}
+
 var index$3 = /*#__PURE__*/Object.freeze({
     __proto__: null,
     AddAndProcessI18nElement: AddAndProcessI18nElement,
@@ -7976,6 +7976,7 @@ var index$3 = /*#__PURE__*/Object.freeze({
     styleInject: styleInject,
     svgNamespace: svgNamespace,
     toggle: toggle,
+    txtToSVGImageElement: txtToSVGImageElement,
     updateElement: updateElement,
     updateShadowRoot: updateShadowRoot,
     visible: visible$1
@@ -17017,6 +17018,8 @@ async function loadScripts(scripts) {
     return true;
 }
 
+var cropToolCSS = ":host {\n\tposition: absolute;\n\ttop: 0;\n\tleft: 0;\n\tz-index: 100000;\n\tpointer-events: all;\n\t--i-color: var(--color, white);\n\tcolor: var(--i-color);\n\t--i-button-size: var(--button-size, 3rem);\n}\n\n.selector {\n\tposition: absolute;\n\ttop: 0;\n\tleft: 0;\n\topacity: 0.5;\n\tborder: 5px dashed var(--i-color);\n\tbox-sizing: border-box;\n}\n\n.toolbar {\n\tposition: absolute;\n\tdisplay: flex;\n\tpadding: 1rem;\n}\n\n.toolbar .button {\n\tposition: relative;\n\tcursor: pointer;\n\twidth: var(--i-button-size);\n\theight: var(--i-button-size);\n}\n\n.toolbar .button * {\n\twidth: 100%;\n\theight: 100%;\n}\n";
+
 var MoveHandle;
 (function (MoveHandle) {
     MoveHandle[MoveHandle["Top"] = 1] = "Top";
@@ -17100,17 +17103,25 @@ class CropTool {
             return;
         }
         this.#htmlElement = createShadowRoot('div', {
+            adoptStyle: cropToolCSS,
             parent: document.body,
             hidden: true,
-            child: this.#htmlCrop = createElement('div', {
-                style: 'position:absolute;top:0;left:0;opacity:0.5;border: 5px dashed;box-sizing: border-box;',
-            }),
+            childs: [
+                this.#htmlCrop = createElement('div', {
+                    class: 'selector',
+                }),
+                this.#htmlToolbar = createElement('div', {
+                    class: 'toolbar',
+                }),
+            ],
             draggable: true,
-            style: 'position:absolute;top:0;left:0;z-index: 100000;pointer-events:all;',
             $dragstart: (event) => {
                 // Hide the dragged copy
                 hide(this.#htmlCrop);
+                // Show the selection again after a short while
                 requestAnimationFrame(() => show(this.#htmlCrop));
+                // Hide the toolbar while dragging
+                hide(this.#htmlToolbar);
                 this.#dragging = true;
                 this.#setStartDragPos(event.clientX, event.clientY);
                 this.#htmlCrop.style.left = `${event.clientX}px`;
@@ -17122,10 +17133,19 @@ class CropTool {
             $dragend: event => {
                 this.#handleDrag(event);
                 this.#dragging = false;
+                show(this.#htmlToolbar);
                 this.#dispatchSizeEvent('cropend');
-                /*
-                this.#dispatchEvent('cropend', {
+            },
+            $mousemove: event => this.#handleMouseMove(event),
+        }).host;
+        this.#params.buttons?.forEach(button => {
+            createElement('div', {
+                parent: this.#htmlToolbar,
+                class: 'button',
+                child: button.content,
+                $click: () => this.#dispatchEvent('toolbarclick', {
                     detail: {
+                        action: button.action,
                         left: this.#left,
                         right: this.#left + this.#width,
                         width: this.#width,
@@ -17133,11 +17153,9 @@ class CropTool {
                         bottom: this.#top + this.#height,
                         height: this.#height,
                     }
-                });
-                */
-            },
-            $mousemove: event => this.#handleMouseMove(event),
-        }).host;
+                }),
+            });
+        });
     }
     #dispatchSizeEvent(type) {
         this.#dispatchEvent(type, {
@@ -17252,6 +17270,8 @@ class CropTool {
         this.#htmlCrop.style.top = `${this.#top - this.#borderSize}px`;
         this.#htmlCrop.style.width = `${this.#width + 2 * this.#borderSize}px`;
         this.#htmlCrop.style.height = `${this.#height + 2 * this.#borderSize}px`;
+        this.#htmlToolbar.style.right = `${this.#canvasRect.width - (this.#left + this.#width)}px`;
+        this.#htmlToolbar.style.top = `${this.#top}px`;
     }
     addEventListener(type, callback, options) {
         this.#eventTarget.addEventListener(type, callback, options);

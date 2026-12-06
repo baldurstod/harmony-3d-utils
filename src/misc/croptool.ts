@@ -1,5 +1,6 @@
-import { ShortcutHandler } from "harmony-browser-utils";
-import { createElement, createShadowRoot, hide, show } from "harmony-ui";
+import { ShortcutHandler } from 'harmony-browser-utils';
+import { createElement, createShadowRoot, hide, show } from 'harmony-ui';
+import cropToolCSS from '../css/croptool.css';
 
 export enum MoveHandle {
 	Top = 1,
@@ -9,7 +10,7 @@ export enum MoveHandle {
 }
 
 export type CropToolButton = {
-	content: HTMLElement;
+	content: HTMLOrSVGImageElement;
 	action: string;
 }
 
@@ -139,17 +140,26 @@ export class CropTool {
 		}
 
 		this.#htmlElement = createShadowRoot('div', {
+			adoptStyle: cropToolCSS,
 			parent: document.body,
 			hidden: true,
-			child: this.#htmlCrop = createElement('div', {
-				style: 'position:absolute;top:0;left:0;opacity:0.5;border: 5px dashed;box-sizing: border-box;',
-			}),
+			childs: [
+				this.#htmlCrop = createElement('div', {
+					class: 'selector',
+				}),
+				this.#htmlToolbar = createElement('div', {
+					class: 'toolbar',
+				}),
+			],
 			draggable: true,
-			style: 'position:absolute;top:0;left:0;z-index: 100000;pointer-events:all;',
 			$dragstart: (event) => {
 				// Hide the dragged copy
 				hide(this.#htmlCrop);
+				// Show the selection again after a short while
 				requestAnimationFrame(() => show(this.#htmlCrop));
+
+				// Hide the toolbar while dragging
+				hide(this.#htmlToolbar);
 
 				this.#dragging = true;
 				this.#setStartDragPos(event.clientX, event.clientY);
@@ -163,10 +173,20 @@ export class CropTool {
 			$dragend: event => {
 				this.#handleDrag(event);
 				this.#dragging = false;
+				show(this.#htmlToolbar);
 				this.#dispatchSizeEvent('cropend');
-				/*
-				this.#dispatchEvent('cropend', {
+			},
+			$mousemove: event => this.#handleMouseMove(event),
+		}).host as HTMLElement;
+
+		this.#params.buttons?.forEach(button => {
+			createElement('div', {
+				parent: this.#htmlToolbar,
+				class: 'button',
+				child: button.content,
+				$click: () => this.#dispatchEvent('toolbarclick', {
 					detail: {
+						action: button.action,
 						left: this.#left,
 						right: this.#left + this.#width,
 						width: this.#width,
@@ -174,11 +194,9 @@ export class CropTool {
 						bottom: this.#top + this.#height,
 						height: this.#height,
 					}
-				});
-				*/
-			},
-			$mousemove: event => this.#handleMouseMove(event),
-		}).host as HTMLElement;
+				}),
+			});
+		});
 	}
 
 	#dispatchSizeEvent(type: 'cropend' | 'cancel' | 'enter'): void {
@@ -315,6 +333,9 @@ export class CropTool {
 
 		this.#htmlCrop!.style.width = `${this.#width + 2 * this.#borderSize}px`;
 		this.#htmlCrop!.style.height = `${this.#height + 2 * this.#borderSize}px`;
+
+		this.#htmlToolbar!.style.right = `${this.#canvasRect.width - (this.#left + this.#width)}px`;
+		this.#htmlToolbar!.style.top = `${this.#top}px`;
 	}
 
 	addEventListener(type: 'toolbarclick', callback: (evt: CustomEvent<CropToolToolbarEvent>) => void, options?: AddEventListenerOptions | boolean): void;
