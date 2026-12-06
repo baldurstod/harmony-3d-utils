@@ -1,3 +1,47 @@
+const checkOutlineSVG = '<svg xmlns="http://www.w3.org/2000/svg"  height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="m 381,-240 424,-424 -57,-56 -368,367 -169,-170 -57,57 z m 0,113 -339,-339 169,-170 170,170 366,-367 172,168 z"/><path fill="#ffffff" d="m 381,-240 424,-424 -57,-56 -368,367 -169,-170 -57,57 z m 366,-593 c -498,-84.66667 -249,-42.33333 0,0 z"/></svg>';
+
+const closeSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>';
+
+const contentCopySVG = '<svg height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"/></svg>';
+
+const dragPanSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M480-80 310-250l57-57 73 73v-206H235l73 72-58 58L80-480l169-169 57 57-72 72h206v-206l-73 73-57-57 170-170 170 170-57 57-73-73v206h205l-73-72 58-58 170 170-170 170-57-57 73-73H520v205l72-73 58 58L480-80Z"/></svg>';
+
+const folderOpenSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h240l80 80h320q33 0 56.5 23.5T880-640H447l-80-80H160v480l96-320h684L837-217q-8 26-29.5 41.5T760-160H160Zm84-80h516l72-240H316l-72 240Zm0 0 72-240-72 240Zm-84-400v-80 80Z"/></svg>';
+
+const infoSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>';
+
+const lockSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"/></svg>';
+
+const lockOpenRightSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M240-160h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM240-160v-400 400Zm0 80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h280v-80q0-83 58.5-141.5T720-920q83 0 141.5 58.5T920-720h-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80h120q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Z"/></svg>';
+
+const panZoomSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M120-120v-240h80v104l124-124 56 56-124 124h104v80H120Zm516-460-56-56 124-124H600v-80h240v240h-80v-104L636-580Z"/></svg>';
+
+const pauseSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M560-200v-560h160v560H560Zm-320 0v-560h160v560H240Z"/></svg>';
+
+const playSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M320-200v-560l440 280-440 280Z"/></svg>';
+
+const repeatSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentcolor"><path d="M280-80 120-240l160-160 56 58-62 62h406v-160h80v240H274l62 62-56 58Zm-80-440v-240h486l-62-62 56-58 160 160-160 160-56-58 62-62H280v160h-80Z"/></svg>';
+
+const repeatOnSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentcolor"><path d="M120-40q-33 0-56.5-23.5T40-120v-720q0-33 23.5-56.5T120-920h720q33 0 56.5 23.5T920-840v720q0 33-23.5 56.5T840-40H120Zm160-40 56-58-62-62h486v-240h-80v160H274l62-62-56-58-160 160L280-80Zm-80-440h80v-160h406l-62 62 56 58 160-160-160-160-56 58 62 62H200v240Z"/></svg>';
+
+const resetWrenchSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentcolor"><path d="m653-208-88 88-85-85 88-88q-4-11-6-23t-2-24q0-58 41-99t99-41q18 0 35 4.5t32 12.5l-95 95 56 56 95-94q8 15 12.5 31.5T840-340q0 58-41 99t-99 41q-13 0-24.5-2t-22.5-6Zm178-352h-83q-26-88-99-144t-169-56q-117 0-198.5 81.5T200-480q0 72 32.5 132t87.5 98v-110h80v240H160v-80h94q-62-50-98-122.5T120-480q0-75 28.5-140.5t77-114q48.5-48.5 114-77T480-840q129 0 226.5 79.5T831-560Z"/></svg>';
+
+const restartSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M440-122q-121-15-200.5-105.5T160-440q0-66 26-126.5T260-672l57 57q-38 34-57.5 79T240-440q0 88 56 155.5T440-202v80Zm80 0v-80q87-16 143.5-83T720-440q0-100-70-170t-170-70h-3l44 44-56 56-140-140 140-140 56 56-44 44h3q134 0 227 93t93 227q0 121-79.5 211.5T520-122Z"/></svg>';
+
+const rotateSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M482-160q-134 0-228-93t-94-227v-7l-64 64-56-56 160-160 160 160-56 56-64-64v7q0 100 70.5 170T482-240q26 0 51-6t49-18l60 60q-38 22-78 33t-82 11Zm278-161L600-481l56-56 64 64v-7q0-100-70.5-170T478-720q-26 0-51 6t-49 18l-60-60q38-22 78-33t82-11q134 0 228 93t94 227v7l64-64 56 56-160 160Z"/></svg>';
+
+const runSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"  fill="currentColor"><path d="M520-40v-240l-84-80-40 176-276-56 16-80 192 40 64-324-72 28v136h-80v-188l158-68q35-15 51.5-19.5T480-720q21 0 39 11t29 29l40 64q26 42 70.5 69T760-520v80q-66 0-123.5-27.5T540-540l-24 120 84 80v300h-80Zm20-700q-33 0-56.5-23.5T460-820q0-33 23.5-56.5T540-900q33 0 56.5 23.5T620-820q0 33-23.5 56.5T540-740Z"/></svg>';
+
+const visibilityOffSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="currentColor"><path d="M0 0h24v24H0zm0 0h24v24H0zm0 0h24v24H0zm0 0h24v24H0z" fill="none"/><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>';
+
+const visibilityOnSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"/><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>';
+
+const walkSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="m280-40 112-564-72 28v136h-80v-188l202-86q14-6 29.5-7t29.5 4q14 5 26.5 14t20.5 23l40 64q26 42 70.5 69T760-520v80q-70 0-125-29t-94-74l-25 123 84 80v300h-80v-260l-84-64-72 324h-84Zm260-700q-33 0-56.5-23.5T460-820q0-33 23.5-56.5T540-900q33 0 56.5 23.5T620-820q0 33-23.5 56.5T540-740Z"/></svg>';
+
+const zoomInSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Zm-40-60v-80h-80v-80h80v-80h80v80h80v80h-80v80h-80Z"/></svg>';
+
+const zoomOutSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400ZM280-540v-80h200v80H280Z"/></svg>';
+
 function rgbToHsl(r, g, b) {
     const max = Math.max(r, g, b), min = Math.min(r, g, b);
     let h = 0, s;
@@ -144,6 +188,13 @@ let Color$1 = class Color {
  */
 class Map2 {
     #map = new Map();
+    constructor(source) {
+        if (source) {
+            for (const [k, v] of source.#map) {
+                this.#map.set(k, new Map(v));
+            }
+        }
+    }
     clear() {
         this.#map.clear();
     }
@@ -182,6 +233,9 @@ class Map2 {
         return size;
     }
     [Symbol.iterator] = () => {
+        return this.entries();
+    };
+    entries() {
         const iterator1 = this.#map.entries();
         let iterator2 = null;
         let current1;
@@ -201,12 +255,12 @@ class Map2 {
             return { value: [current1.value[0], current2.value[0], current2.value[1]], done: false };
         };
         return {
-            next: next,
+            next,
             [Symbol.iterator]() {
                 return this;
             },
         };
-    };
+    }
 }
 
 let messages$1;
@@ -595,50 +649,6 @@ function setTimeoutPromise$1(timeout, signal) {
         }
     });
 }
-
-const checkOutlineSVG = '<svg xmlns="http://www.w3.org/2000/svg"  height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="m 381,-240 424,-424 -57,-56 -368,367 -169,-170 -57,57 z m 0,113 -339,-339 169,-170 170,170 366,-367 172,168 z"/><path fill="#ffffff" d="m 381,-240 424,-424 -57,-56 -368,367 -169,-170 -57,57 z m 366,-593 c -498,-84.66667 -249,-42.33333 0,0 z"/></svg>';
-
-const closeSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>';
-
-const contentCopySVG = '<svg height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-560h80v560h440v80H200Zm160-240v-480 480Z"/></svg>';
-
-const dragPanSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M480-80 310-250l57-57 73 73v-206H235l73 72-58 58L80-480l169-169 57 57-72 72h206v-206l-73 73-57-57 170-170 170 170-57 57-73-73v206h205l-73-72 58-58 170 170-170 170-57-57 73-73H520v205l72-73 58 58L480-80Z"/></svg>';
-
-const folderOpenSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h240l80 80h320q33 0 56.5 23.5T880-640H447l-80-80H160v480l96-320h684L837-217q-8 26-29.5 41.5T760-160H160Zm84-80h516l72-240H316l-72 240Zm0 0 72-240-72 240Zm-84-400v-80 80Z"/></svg>';
-
-const infoSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M440-280h80v-240h-80v240Zm40-320q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Zm0 520q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>';
-
-const lockSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"/></svg>';
-
-const lockOpenRightSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M240-160h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM240-160v-400 400Zm0 80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h280v-80q0-83 58.5-141.5T720-920q83 0 141.5 58.5T920-720h-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80h120q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Z"/></svg>';
-
-const panZoomSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M120-120v-240h80v104l124-124 56 56-124 124h104v80H120Zm516-460-56-56 124-124H600v-80h240v240h-80v-104L636-580Z"/></svg>';
-
-const pauseSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M560-200v-560h160v560H560Zm-320 0v-560h160v560H240Z"/></svg>';
-
-const playSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M320-200v-560l440 280-440 280Z"/></svg>';
-
-const repeatSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentcolor"><path d="M280-80 120-240l160-160 56 58-62 62h406v-160h80v240H274l62 62-56 58Zm-80-440v-240h486l-62-62 56-58 160 160-160 160-56-58 62-62H280v160h-80Z"/></svg>';
-
-const repeatOnSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentcolor"><path d="M120-40q-33 0-56.5-23.5T40-120v-720q0-33 23.5-56.5T120-920h720q33 0 56.5 23.5T920-840v720q0 33-23.5 56.5T840-40H120Zm160-40 56-58-62-62h486v-240h-80v160H274l62-62-56-58-160 160L280-80Zm-80-440h80v-160h406l-62 62 56 58 160-160-160-160-56 58 62 62H200v240Z"/></svg>';
-
-const resetWrenchSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentcolor"><path d="m653-208-88 88-85-85 88-88q-4-11-6-23t-2-24q0-58 41-99t99-41q18 0 35 4.5t32 12.5l-95 95 56 56 95-94q8 15 12.5 31.5T840-340q0 58-41 99t-99 41q-13 0-24.5-2t-22.5-6Zm178-352h-83q-26-88-99-144t-169-56q-117 0-198.5 81.5T200-480q0 72 32.5 132t87.5 98v-110h80v240H160v-80h94q-62-50-98-122.5T120-480q0-75 28.5-140.5t77-114q48.5-48.5 114-77T480-840q129 0 226.5 79.5T831-560Z"/></svg>';
-
-const restartSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M440-122q-121-15-200.5-105.5T160-440q0-66 26-126.5T260-672l57 57q-38 34-57.5 79T240-440q0 88 56 155.5T440-202v80Zm80 0v-80q87-16 143.5-83T720-440q0-100-70-170t-170-70h-3l44 44-56 56-140-140 140-140 56 56-44 44h3q134 0 227 93t93 227q0 121-79.5 211.5T520-122Z"/></svg>';
-
-const rotateSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="M482-160q-134 0-228-93t-94-227v-7l-64 64-56-56 160-160 160 160-56 56-64-64v7q0 100 70.5 170T482-240q26 0 51-6t49-18l60 60q-38 22-78 33t-82 11Zm278-161L600-481l56-56 64 64v-7q0-100-70.5-170T478-720q-26 0-51 6t-49 18l-60-60q38-22 78-33t82-11q134 0 228 93t94 227v7l64-64 56 56-160 160Z"/></svg>';
-
-const runSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"  fill="currentColor"><path d="M520-40v-240l-84-80-40 176-276-56 16-80 192 40 64-324-72 28v136h-80v-188l158-68q35-15 51.5-19.5T480-720q21 0 39 11t29 29l40 64q26 42 70.5 69T760-520v80q-66 0-123.5-27.5T540-540l-24 120 84 80v300h-80Zm20-700q-33 0-56.5-23.5T460-820q0-33 23.5-56.5T540-900q33 0 56.5 23.5T620-820q0 33-23.5 56.5T540-740Z"/></svg>';
-
-const visibilityOffSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="currentColor"><path d="M0 0h24v24H0zm0 0h24v24H0zm0 0h24v24H0zm0 0h24v24H0z" fill="none"/><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/></svg>';
-
-const visibilityOnSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="currentColor"><path d="M0 0h24v24H0z" fill="none"/><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>';
-
-const walkSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor"><path d="m280-40 112-564-72 28v136h-80v-188l202-86q14-6 29.5-7t29.5 4q14 5 26.5 14t20.5 23l40 64q26 42 70.5 69T760-520v80q-70 0-125-29t-94-74l-25 123 84 80v300h-80v-260l-84-64-72 324h-84Zm260-700q-33 0-56.5-23.5T460-820q0-33 23.5-56.5T540-900q33 0 56.5 23.5T620-820q0 33-23.5 56.5T540-740Z"/></svg>';
-
-const zoomInSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Zm-40-60v-80h-80v-80h80v-80h80v80h80v80h-80v80h-80Z"/></svg>';
-
-const zoomOutSVG = '<svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24" fill="currentColor"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400ZM280-540v-80h200v80H280Z"/></svg>';
 
 var inputCSS = ":host {\n\tdisplay: flex;\n\tflex-direction: column;\n\tgap: 0.2rem;\n\tpadding: 0.2rem;\n\t--fs: var(--font-size, 1.5rem);\n\tfont-size: var(--fs);\n}\n\nlabel {\n\tdisplay: flex;\n\tgap: 0.2rem;\n\tjustify-content: space-between;\n\talign-items: center;\n}\n\n.info-box {\n\tborder: 0.1rem solid;\n\tpadding: 0.5rem;\n\tcolor: rgb(var(--r), var(--g), var(--b));\n\tbackground-color: rgb(var(--r), var(--g), var(--b), 0.25);\n}\n\n.info-box.info {\n\t--r: 0;\n\t--g: 133;\n\t--b: 250;\n}\n\n.info-box.warning {\n\t--r: 250;\n\t--g: 165;\n\t--b: 0;\n}\n\n.info-box.error {\n\t--r: 255;\n\t--g: 0;\n\t--b: 0;\n}\n\ninput {\n\tflex: 1;\n\tfont-size: var(--fs);\n}\n";
 
@@ -1104,6 +1114,7 @@ function append$1(element, child) {
 }
 function createElementOptions(element, options, shadowRoot) {
     if (options) {
+        let mustHide = false;
         for (const optionName in options) {
             const optionValue = options[optionName];
             if (optionName.startsWith('$')) {
@@ -1158,7 +1169,8 @@ function createElementOptions(element, options, shadowRoot) {
                     break;
                 case 'hidden':
                     if (optionValue) {
-                        hide(element);
+                        //hide(element);
+                        mustHide = true;
                     }
                     break;
                 case 'innerHTML':
@@ -1213,6 +1225,9 @@ function createElementOptions(element, options, shadowRoot) {
                     element.setAttribute(optionName, optionValue);
                     break;
             }
+        }
+        if (mustHide) {
+            hide(element);
         }
         options.elementCreated?.(element, shadowRoot);
     }
@@ -7965,188 +7980,6 @@ var index$3 = /*#__PURE__*/Object.freeze({
     updateShadowRoot: updateShadowRoot,
     visible: visible$1
 });
-
-var MoveHandle;
-(function (MoveHandle) {
-    MoveHandle[MoveHandle["Top"] = 1] = "Top";
-    MoveHandle[MoveHandle["Right"] = 2] = "Right";
-    MoveHandle[MoveHandle["Bottom"] = 4] = "Bottom";
-    MoveHandle[MoveHandle["Left"] = 8] = "Left";
-})(MoveHandle || (MoveHandle = {}));
-class CropTool {
-    #htmlElement;
-    #htmlCrop;
-    #canvas;
-    #resizeObserver;
-    #left = 0;
-    #top = 0;
-    #width = 0;
-    #height = 0;
-    #dragging = false;
-    #startDragPos = [0, 0];
-    #endDragPos = [0, 0];
-    #borderSize = 5;
-    #moveHandle = 0;
-    constructor() {
-        const callback = (entries) => {
-            entries.forEach((entry) => {
-                if (!this.#canvas || !this.#htmlElement) {
-                    return;
-                }
-                const rect = this.#canvas.getBoundingClientRect();
-                (rect.left + rect.right) / 2;
-                (rect.top + rect.bottom) / 2;
-                this.#htmlElement.style.left = `${rect.left}px`;
-                this.#htmlElement.style.top = `${rect.top}px`;
-                this.#htmlElement.style.width = `${rect.width}px`;
-                this.#htmlElement.style.height = `${rect.height}px`;
-                this.#updatePos();
-            });
-        };
-        this.#resizeObserver = new ResizeObserver(callback);
-    }
-    setCanvas(canvas) {
-        if (this.#canvas) {
-            this.#resizeObserver.unobserve(this.#canvas);
-        }
-        this.#canvas = canvas;
-        this.#resizeObserver.observe(this.#canvas);
-    }
-    #initHTML() {
-        if (this.#htmlElement) {
-            return;
-        }
-        this.#htmlElement = createShadowRoot('div', {
-            parent: document.body,
-            child: this.#htmlCrop = createElement('div', {
-                style: 'position:absolute;top:0;left:0;opacity:0.5;border: 5px dashed;box-sizing: border-box;',
-            }),
-            draggable: true,
-            style: 'position:absolute;top:0;left:0;z-index: 100000;pointer-events:all;',
-            $dragstart: (event) => {
-                /*
-                if (this.#moveHandle !== 0) {
-                    event.preventDefault();
-                    return;
-                }
-                */
-                // Hide the dragged copy
-                hide(this.#htmlCrop);
-                requestAnimationFrame(() => show(this.#htmlCrop));
-                this.#dragging = true;
-                this.#setStartDragPos(event.clientX, event.clientY);
-                this.#htmlCrop.style.left = `${event.clientX}px`;
-                this.#htmlCrop.style.top = `${event.clientY}px`;
-                this.#htmlCrop.style.width = '0px';
-                this.#htmlCrop.style.height = '0px';
-            },
-            $dragover: (event) => {
-                event.preventDefault();
-                if (!this.#dragging) {
-                    return;
-                }
-                this.#setEndDragPos(event.clientX, event.clientY);
-                const minX = Math.min(this.#startDragPos[0], this.#endDragPos[0]);
-                const minY = Math.min(this.#startDragPos[1], this.#endDragPos[1]);
-                const maxX = Math.max(this.#startDragPos[0], this.#endDragPos[0]);
-                const maxY = Math.max(this.#startDragPos[1], this.#endDragPos[1]);
-                this.#left = minX;
-                this.#top = minY;
-                this.#width = maxX - minX;
-                this.#height = maxY - minY;
-                this.#updatePos();
-            },
-            $dragend: () => {
-                this.#dragging = false;
-            },
-            $mousemove: event => this.#handleMouseMove(event),
-        }).host;
-    }
-    display() {
-        this.#initHTML();
-        show(this.#htmlElement);
-    }
-    hide() {
-        hide(this.#htmlElement);
-    }
-    #setStartDragPos(x, y) {
-        if (this.#moveHandle === 0) {
-            // No handle selected
-            this.#startDragPos[0] = x;
-            this.#startDragPos[1] = y;
-        }
-        else {
-            // Handle selected: drag accordingly
-            const startX = this.#startDragPos[0];
-            const endX = this.#endDragPos[0];
-            const startY = this.#startDragPos[1];
-            const endY = this.#endDragPos[1];
-            if ((this.#moveHandle & MoveHandle.Top) === MoveHandle.Top) {
-                this.#startDragPos[1] = Math.max(startY, endY);
-                this.#endDragPos[1] = Math.min(startY, endY);
-            }
-            if ((this.#moveHandle & MoveHandle.Bottom) === MoveHandle.Bottom) {
-                this.#startDragPos[1] = Math.min(startY, endY);
-                this.#endDragPos[1] = Math.max(startY, endY);
-            }
-            if ((this.#moveHandle & MoveHandle.Left) === MoveHandle.Left) {
-                this.#startDragPos[0] = Math.max(startX, endX);
-                this.#endDragPos[0] = Math.min(startX, endX);
-            }
-            if ((this.#moveHandle & MoveHandle.Right) === MoveHandle.Right) {
-                this.#startDragPos[0] = Math.min(startX, endX);
-                this.#endDragPos[0] = Math.max(startX, endX);
-            }
-        }
-    }
-    #setEndDragPos(x, y) {
-        if (this.#moveHandle === 0) {
-            this.#endDragPos[0] = x;
-            this.#endDragPos[1] = y;
-        }
-        else {
-            // Move the tool depending on the selected handle
-            if (((this.#moveHandle & MoveHandle.Top) === MoveHandle.Top)
-                || ((this.#moveHandle & MoveHandle.Bottom) === MoveHandle.Bottom)) {
-                this.#endDragPos[1] = y;
-            }
-            if (((this.#moveHandle & MoveHandle.Right) === MoveHandle.Right)
-                || ((this.#moveHandle & MoveHandle.Left) === MoveHandle.Left)) {
-                this.#endDragPos[0] = x;
-            }
-        }
-    }
-    #handleMouseMove(event) {
-        if (this.#dragging) {
-            return;
-        }
-        this.#htmlElement.style.cursor = '';
-        let handle = 0;
-        if (Math.abs(event.clientX - this.#left) < 10) {
-            this.#htmlElement.style.cursor = 'col-resize';
-            handle += MoveHandle.Left;
-        }
-        if (Math.abs(event.clientX - (this.#left + this.#width)) < 10) {
-            this.#htmlElement.style.cursor = 'col-resize';
-            handle += MoveHandle.Right;
-        }
-        if (Math.abs(event.clientY - this.#top) < 10) {
-            this.#htmlElement.style.cursor = 'row-resize';
-            handle += MoveHandle.Top;
-        }
-        if (Math.abs(event.clientY - (this.#top + this.#height)) < 10) {
-            this.#htmlElement.style.cursor = 'row-resize';
-            handle += MoveHandle.Bottom;
-        }
-        this.#moveHandle = handle;
-    }
-    #updatePos() {
-        this.#htmlCrop.style.left = `${this.#left - this.#borderSize}px`;
-        this.#htmlCrop.style.top = `${this.#top - this.#borderSize}px`;
-        this.#htmlCrop.style.width = `${this.#width + 2 * this.#borderSize}px`;
-        this.#htmlCrop.style.height = `${this.#height + 2 * this.#borderSize}px`;
-    }
-}
 
 /**
  * Common utilities
@@ -16085,7 +15918,18 @@ function setTimeoutPromise(timeout, signal) {
 
 var optionsManagerCSS = ":host {\r\n\tposition: absolute;\r\n\twidth: 100%;\r\n\theight: 100%;\r\n\toverflow: auto;\r\n\tz-index: 10000;\r\n\tdisplay: flex;\r\n\talign-items: center;\r\n\tjustify-content: center;\r\n\ttop: 0px;\r\n\tleft: 0px;\r\n}\r\n\r\n#options-manager-inner {\r\n\tposition: relative;\r\n\t/*background-color: rgba(255, 255, 255, 1.0);*/\r\n\tbackground-color: var(--theme-popup-bg-color);\r\n\tcolor: var(--main-text-color-dark2);\r\n\tpadding: 10px;\r\n\toverflow: hidden;\r\n\tmax-height: 70%;\r\n\tmax-width: 75%;\r\n\tdisplay: flex;\r\n\tflex-direction: column;\r\n\topacity: 0.9;\r\n}\r\n\r\n#options-manager-inner h1 {\r\n\ttext-transform: capitalize;\r\n\ttext-align: center;\r\n}\r\n\r\n#options-manager-inner-filter {\r\n\twidth: 100%;\r\n}\r\n\r\n.options-manager-button {\r\n\tcursor: pointer;\r\n\twhite-space: nowrap;\r\n\ttext-transform: capitalize;\r\n}\r\n\r\n#options-manager-inner table {\r\n\ttext-align: left;\r\n\toverflow: hidden auto;\r\n\tdisplay: block;\r\n\theight: 100%;\r\n}\r\n\r\n#options-manager-inner thead {\r\n\tposition: sticky;\r\n\t/*display: block;*/\r\n\ttop: 0px;\r\n\tbackground-color: var(--theme-popup-bg-color);\r\n}\r\n\r\n#options-manager-inner thead th {\r\n\tposition: sticky;\r\n\ttop: 0px;\r\n\tbackground-color: var(--theme-popup-bg-color);\r\n}\r\n\r\n#options-manager-inner th {\r\n\ttext-transform: capitalize;\r\n}\r\n\r\n#options-manager-inner th button,\r\n#options-manager-inner td button {\r\n\twidth: 100%;\r\n}\r\n\r\n#options-manager-title {\r\n\tcursor: move;\r\n}\r\n\r\n[draggable=true] {\r\n\tcursor: move;\r\n}\r\n\r\n[draggable=true] * {\r\n\tcursor: initial;\r\n}\r\n\r\n#options-manager-outer kbd {\r\n\tbackground-color: #eee;\r\n\tborder-radius: 0.25rem;\r\n\tborder: 0.1rem solid #b4b4b4;\r\n\tbox-shadow: 0 0.06rem 0.06rem rgba(0, 0, 0, .2), 0 0.1rem 0 0 rgba(255, 255, 255, .7) inset;\r\n\tcolor: #333;\r\n\tdisplay: inline-block;\r\n\tline-height: 1;\r\n\tpadding: 0.15rem;\r\n\twhite-space: nowrap;\r\n\tfont-weight: 1000;\r\n\tfont-size: 1.3rem;\r\n}\r\n\r\n.copy-button * {\r\n\tcursor: pointer;\r\n}\r\n\r\n.flash-ok {\r\n\tanimation-name: flashOk;\r\n\tanimation-duration: 1.5s;\r\n}\r\n\r\n.flash-error {\r\n\tanimation-name: flashError;\r\n\tanimation-duration: 1.5s;\r\n}\r\n\r\n@keyframes flashOk {\r\n\t0% {\r\n\t\tcolor: #189c1e;\r\n\t}\r\n\r\n\t100% {\r\n\t\tcolor: unset;\r\n\t}\r\n}\r\n\r\n@keyframes flashError {\r\n\t0% {\r\n\t\tcolor: #a32a15;\r\n\t}\r\n\r\n\t100% {\r\n\t\tcolor: unset;\r\n\t}\r\n}\r\n";
 
-const OptionsManagerEvents = new EventTarget();
+class OptionsManagerEvents {
+    static #eventTarget = new EventTarget();
+    static addEventListener(type, callback, options) {
+        this.#eventTarget.addEventListener(type, callback, options);
+    }
+    static dispatchEvent(type, options) {
+        return this.#eventTarget.dispatchEvent(new CustomEvent(type, options));
+    }
+    static removeEventListener(type, callback, options) {
+        this.#eventTarget.removeEventListener(type, callback, options);
+    }
+}
 class OptionsManager {
     static #defaultValues = new Map();
     static #currentValues = new Map();
@@ -16283,14 +16127,14 @@ class OptionsManager {
             return;
         }
         const context = option.context;
-        OptionsManagerEvents.dispatchEvent(new CustomEvent(name, { detail: { name: name, value: value, context: context } }));
+        OptionsManagerEvents.dispatchEvent(name, { detail: { name, value, context } });
         let lastIndex = name.lastIndexOf('.');
         while (lastIndex != -1) {
             const wildCardName = name.slice(0, lastIndex);
-            OptionsManagerEvents.dispatchEvent(new CustomEvent(wildCardName + '.*', { detail: { name: name, value: value, context: context } }));
+            OptionsManagerEvents.dispatchEvent(wildCardName + '.*', { detail: { name, value, context, wildcard: name.slice(lastIndex + 1) } });
             lastIndex = name.lastIndexOf('.', lastIndex - 1);
         }
-        OptionsManagerEvents.dispatchEvent(new CustomEvent('*', { detail: { name: name, value: value, context: context } }));
+        OptionsManagerEvents.dispatchEvent('*', { detail: { name, value, context } });
     }
     static getItem(name) {
         try {
@@ -16441,12 +16285,14 @@ class OptionsManager {
                 createElement('span', {
                     class: 'copy-button',
                     innerHTML: contentCopySVG,
+                    // eslint-disable-next-line @typescript-eslint/no-misused-promises
                     $click: async () => {
                         try {
                             await navigator.clipboard.writeText(option.name);
                             htmlOptionNameCell.classList.add('flash-ok');
                             await setTimeoutPromise(1500);
                             htmlOptionNameCell.classList.remove('flash-ok');
+                            // eslint-disable-next-line @typescript-eslint/no-unused-vars
                         }
                         catch (e) {
                             htmlOptionNameCell.classList.add('flash-error');
@@ -16488,7 +16334,7 @@ class OptionsManager {
                 const htmlSubNameCell = createElement('td', { innerHTML: key });
                 const htmlSubValueCell = createElement('td');
                 htmlSubRow.append(htmlRemoveButtonCell, htmlSubNameCell, htmlSubValueCell);
-                createElement('input', { value: String(value), parent: htmlSubValueCell });
+                createElement('input', { value: JSON.stringify(value), parent: htmlSubValueCell });
             }
         }
         return htmlRow;
@@ -16586,7 +16432,7 @@ class OptionsManager {
             case 'number':
             case 'integer':
                 htmlElement = createElement('input', {
-                    value: String(value),
+                    value: JSON.stringify(value),
                     events: {
                         change: (event) => {
                             const value = event.target.value.trim();
@@ -16651,7 +16497,7 @@ class OptionsManager {
             case 'list':
                 this.#getUniqueId();
                 htmlElement = createElement('select', {
-                    value: String(value),
+                    value: JSON.stringify(value),
                     events: {
                         change: (event) => { this.setItem(optionName, event.target.value); showHideResetButton(); }
                     }
@@ -16894,6 +16740,16 @@ class ShortcutHandler {
     static addEventListener(type, callback, options) {
         this.#eventTarget.addEventListener(type, callback, options);
     }
+    static removeEventListener(type, callback, options) {
+        this.#eventTarget.removeEventListener(type, callback, options);
+    }
+}
+
+class Page {
+    path;
+    constructor(path) {
+        this.path = path;
+    }
 }
 
 var storageCSS = ":host{\n\tdisplay: block;\n\twidth: 100%;\n\theight: 100%;\n\tbackground-color: black;\n\tposition: absolute;\n\ttop: 0px;\n}\n";
@@ -16940,9 +16796,7 @@ class PersistentStorage {
                     delete: {
                         i18n: '#delete', f: () => {
                             if (event.detail.item) {
-                                this.deleteFile((event.detail.item.getPath(SEPARATOR)));
-                                this.#dirty = true;
-                                void this.#refresh();
+                                void this.#deleteItem(event.detail.item);
                             }
                         }
                     },
@@ -16950,6 +16804,11 @@ class PersistentStorage {
             }
         });
         this.#panel.append(this.#htmlFilter, this.#htmlTree);
+    }
+    static async #deleteItem(item) {
+        await this.deleteFile((item.getPath(SEPARATOR)));
+        this.#dirty = true;
+        await this.#refresh();
     }
     static async createFile(path) {
         return this.#getHandle(path, 'file', true);
@@ -17069,6 +16928,7 @@ class PersistentStorage {
         const content = await file.text();
         try {
             return JSON.parse(content);
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
         }
         catch (e) {
             return null;
@@ -17155,6 +17015,253 @@ async function loadScripts(scripts) {
     }
     await Promise.all(promises);
     return true;
+}
+
+var MoveHandle;
+(function (MoveHandle) {
+    MoveHandle[MoveHandle["Top"] = 1] = "Top";
+    MoveHandle[MoveHandle["Right"] = 2] = "Right";
+    MoveHandle[MoveHandle["Bottom"] = 4] = "Bottom";
+    MoveHandle[MoveHandle["Left"] = 8] = "Left";
+})(MoveHandle || (MoveHandle = {}));
+class CropTool {
+    #eventTarget = new EventTarget();
+    #htmlElement;
+    #htmlCrop;
+    #htmlToolbar;
+    #canvas;
+    #resizeObserver;
+    #left = 0;
+    #top = 0;
+    #width = 0;
+    #height = 0;
+    #dragging = false;
+    #startDragPos = [0, 0];
+    #endDragPos = [0, 0];
+    #borderSize = 5;
+    #moveHandle = 0;
+    #params;
+    #canvasRect = new DOMRect();
+    #escapeHandler = () => {
+        if (this.#params.enableEscape === false) {
+            return;
+        }
+        this.hide();
+        this.#dispatchSizeEvent('cancel');
+    };
+    #enterHandler = () => {
+        if (this.#params.enableEnter === false) {
+            return;
+        }
+        this.hide();
+        this.#dispatchSizeEvent('enter');
+    };
+    static {
+        ShortcutHandler.addShortcut('window', 'croptool.escape', 'Escape');
+        ShortcutHandler.addShortcut('window', 'croptool.enter', 'Enter');
+    }
+    constructor(params = {}) {
+        this.#params = params;
+        const callback = () => {
+            this.#updateCanvasSize();
+        };
+        this.#resizeObserver = new ResizeObserver(callback);
+        ShortcutHandler.addEventListener('croptool.escape', this.#escapeHandler);
+        ShortcutHandler.addEventListener('croptool.enter', this.#enterHandler);
+    }
+    delete() {
+        ShortcutHandler.removeEventListener('croptool.escape', this.#escapeHandler);
+        ShortcutHandler.removeEventListener('croptool.enter', this.#enterHandler);
+        if (this.#canvas) {
+            this.#resizeObserver.unobserve(this.#canvas);
+        }
+    }
+    #updateCanvasSize() {
+        if (!this.#canvas || !this.#htmlElement) {
+            return;
+        }
+        this.#canvasRect = this.#canvas.getBoundingClientRect();
+        this.#htmlElement.style.left = `${this.#canvasRect.left}px`;
+        this.#htmlElement.style.top = `${this.#canvasRect.top}px`;
+        this.#htmlElement.style.width = `${this.#canvasRect.width}px`;
+        this.#htmlElement.style.height = `${this.#canvasRect.height}px`;
+        this.#updatePos();
+    }
+    setCanvas(canvas) {
+        if (this.#canvas) {
+            this.#resizeObserver.unobserve(this.#canvas);
+        }
+        this.#canvas = canvas;
+        this.#resizeObserver.observe(this.#canvas);
+        this.#updateCanvasSize();
+    }
+    #initHTML() {
+        if (this.#htmlElement) {
+            return;
+        }
+        this.#htmlElement = createShadowRoot('div', {
+            parent: document.body,
+            hidden: true,
+            child: this.#htmlCrop = createElement('div', {
+                style: 'position:absolute;top:0;left:0;opacity:0.5;border: 5px dashed;box-sizing: border-box;',
+            }),
+            draggable: true,
+            style: 'position:absolute;top:0;left:0;z-index: 100000;pointer-events:all;',
+            $dragstart: (event) => {
+                // Hide the dragged copy
+                hide(this.#htmlCrop);
+                requestAnimationFrame(() => show(this.#htmlCrop));
+                this.#dragging = true;
+                this.#setStartDragPos(event.clientX, event.clientY);
+                this.#htmlCrop.style.left = `${event.clientX}px`;
+                this.#htmlCrop.style.top = `${event.clientY}px`;
+                this.#htmlCrop.style.width = '0px';
+                this.#htmlCrop.style.height = '0px';
+            },
+            $dragover: event => this.#handleDrag(event),
+            $dragend: event => {
+                this.#handleDrag(event);
+                this.#dragging = false;
+                this.#dispatchSizeEvent('cropend');
+                /*
+                this.#dispatchEvent('cropend', {
+                    detail: {
+                        left: this.#left,
+                        right: this.#left + this.#width,
+                        width: this.#width,
+                        top: this.#top,
+                        bottom: this.#top + this.#height,
+                        height: this.#height,
+                    }
+                });
+                */
+            },
+            $mousemove: event => this.#handleMouseMove(event),
+        }).host;
+    }
+    #dispatchSizeEvent(type) {
+        this.#dispatchEvent(type, {
+            detail: {
+                left: this.#left,
+                right: this.#left + this.#width,
+                width: this.#width,
+                top: this.#top,
+                bottom: this.#top + this.#height,
+                height: this.#height,
+            },
+        });
+    }
+    display() {
+        this.#initHTML();
+        show(this.#htmlElement);
+        this.#updateCanvasSize();
+    }
+    hide() {
+        hide(this.#htmlElement);
+    }
+    #setStartDragPos(x, y) {
+        if (this.#moveHandle === 0) {
+            // No handle selected
+            this.#startDragPos[0] = x;
+            this.#startDragPos[1] = y;
+        }
+        else {
+            // Handle selected: drag accordingly
+            const startX = this.#startDragPos[0];
+            const endX = this.#endDragPos[0];
+            const startY = this.#startDragPos[1];
+            const endY = this.#endDragPos[1];
+            if ((this.#moveHandle & MoveHandle.Top) === MoveHandle.Top) {
+                this.#startDragPos[1] = Math.max(startY, endY);
+                this.#endDragPos[1] = Math.min(startY, endY);
+            }
+            if ((this.#moveHandle & MoveHandle.Bottom) === MoveHandle.Bottom) {
+                this.#startDragPos[1] = Math.min(startY, endY);
+                this.#endDragPos[1] = Math.max(startY, endY);
+            }
+            if ((this.#moveHandle & MoveHandle.Left) === MoveHandle.Left) {
+                this.#startDragPos[0] = Math.max(startX, endX);
+                this.#endDragPos[0] = Math.min(startX, endX);
+            }
+            if ((this.#moveHandle & MoveHandle.Right) === MoveHandle.Right) {
+                this.#startDragPos[0] = Math.min(startX, endX);
+                this.#endDragPos[0] = Math.max(startX, endX);
+            }
+        }
+    }
+    #setEndDragPos(x, y) {
+        if (this.#moveHandle === 0) {
+            this.#endDragPos[0] = x;
+            this.#endDragPos[1] = y;
+        }
+        else {
+            // Move the tool depending on the selected handle
+            if (((this.#moveHandle & MoveHandle.Top) === MoveHandle.Top)
+                || ((this.#moveHandle & MoveHandle.Bottom) === MoveHandle.Bottom)) {
+                this.#endDragPos[1] = y;
+            }
+            if (((this.#moveHandle & MoveHandle.Right) === MoveHandle.Right)
+                || ((this.#moveHandle & MoveHandle.Left) === MoveHandle.Left)) {
+                this.#endDragPos[0] = x;
+            }
+        }
+    }
+    #handleMouseMove(event) {
+        if (this.#dragging) {
+            return;
+        }
+        this.#htmlElement.style.cursor = '';
+        let handle = 0;
+        this.#canvasRect.left;
+        if (Math.abs(event.clientX - this.#left - this.#canvasRect.left) < 10) {
+            this.#htmlElement.style.cursor = 'col-resize';
+            handle += MoveHandle.Left;
+        }
+        if (Math.abs(event.clientX - (this.#left + this.#width) - this.#canvasRect.left) < 10) {
+            this.#htmlElement.style.cursor = 'col-resize';
+            handle += MoveHandle.Right;
+        }
+        if (Math.abs(event.clientY - this.#top - this.#canvasRect.top) < 10) {
+            this.#htmlElement.style.cursor = 'row-resize';
+            handle += MoveHandle.Top;
+        }
+        if (Math.abs(event.clientY - (this.#top + this.#height) - this.#canvasRect.top) < 10) {
+            this.#htmlElement.style.cursor = 'row-resize';
+            handle += MoveHandle.Bottom;
+        }
+        this.#moveHandle = handle;
+    }
+    #handleDrag(event) {
+        event.preventDefault();
+        if (!this.#dragging) {
+            return;
+        }
+        this.#setEndDragPos(event.clientX, event.clientY);
+        const minX = Math.min(this.#startDragPos[0], this.#endDragPos[0]);
+        const minY = Math.min(this.#startDragPos[1], this.#endDragPos[1]);
+        const maxX = Math.max(this.#startDragPos[0], this.#endDragPos[0]);
+        const maxY = Math.max(this.#startDragPos[1], this.#endDragPos[1]);
+        this.#left = minX - (this.#canvasRect.left ?? 0);
+        this.#top = minY - (this.#canvasRect.top ?? 0);
+        this.#width = maxX - minX;
+        this.#height = maxY - minY;
+        this.#updatePos();
+    }
+    #updatePos() {
+        this.#htmlCrop.style.left = `${this.#left - this.#borderSize}px`;
+        this.#htmlCrop.style.top = `${this.#top - this.#borderSize}px`;
+        this.#htmlCrop.style.width = `${this.#width + 2 * this.#borderSize}px`;
+        this.#htmlCrop.style.height = `${this.#height + 2 * this.#borderSize}px`;
+    }
+    addEventListener(type, callback, options) {
+        this.#eventTarget.addEventListener(type, callback, options);
+    }
+    #dispatchEvent(type, options) {
+        return this.#eventTarget.dispatchEvent(new CustomEvent(type, options));
+    }
+    removeEventListener(type, callback, options) {
+        this.#eventTarget.removeEventListener(type, callback, options);
+    }
 }
 
 let initialized$1 = false;

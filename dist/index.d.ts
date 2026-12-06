@@ -30,11 +30,56 @@ export declare type CombinePaintResult = {
 
 export declare class CropTool {
     #private;
-    constructor();
+    constructor(params?: CropToolParams);
+    delete(): void;
     setCanvas(canvas: HTMLCanvasElement): void;
     display(): void;
     hide(): void;
+    addEventListener(type: 'toolbarclick', callback: (evt: CustomEvent<CropToolToolbarEvent>) => void, options?: AddEventListenerOptions | boolean): void;
+    addEventListener(type: 'cropend', callback: (evt: CustomEvent<CropToolSizeEvent>) => void, options?: AddEventListenerOptions | boolean): void;
+    addEventListener(type: 'cancel', callback: (evt: CustomEvent<CropToolSizeEvent>) => void, options?: AddEventListenerOptions | boolean): void;
+    addEventListener(type: 'enter', callback: (evt: CustomEvent<CropToolSizeEvent>) => void, options?: AddEventListenerOptions | boolean): void;
+    removeEventListener(type: CropToolEvents, callback: EventListenerOrEventListenerObject | null, options?: EventListenerOptions | boolean): void;
 }
+
+export declare type CropToolButton = {
+    content: HTMLElement;
+    action: string;
+};
+
+export declare interface CropToolEventInit<T = any> extends EventInit {
+    detail: T;
+}
+
+export declare type CropToolEvents = 'toolbarclick' | 'cropend' | 'cancel' | 'enter';
+
+export declare type CropToolParams = {
+    buttons?: CropToolButton[];
+    /**
+     * Enable default action when the escape button is pressed. Default to true.
+     */
+    enableEscape?: boolean;
+    /**
+     * Enable default action when the enter button is pressed. Default to true.
+     */
+    enableEnter?: boolean;
+};
+
+export declare type CropToolSizeEvent = {
+    left: number;
+    right: number;
+    width: number;
+    top: number;
+    bottom: number;
+    height: number;
+};
+
+export declare type CropToolToolbarEvent = {
+    /**
+     * The action of the clicked button.
+     */
+    action: string;
+} & CropToolSizeEvent;
 
 export declare function defineRepository(): void;
 
