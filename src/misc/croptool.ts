@@ -212,7 +212,28 @@ export class CropTool {
 		});
 	}
 
-	display(): void {
+	display(params?: { left?: number, top?: number, width?: number, height?: number, }): void {
+		const left = params?.left;
+		const top = params?.top;
+		const width = params?.width;
+		const height = params?.height;
+		if (left !== undefined) {
+			this.#left = left;
+			this.#startDragPos[0] = left;
+		}
+		if (top !== undefined) {
+			this.#top = top;
+			this.#startDragPos[1] = top;
+		}
+		if (width !== undefined) {
+			this.#width = width;
+			this.#endDragPos[0] = this.#startDragPos[0] + width;
+		}
+		if (height !== undefined) {
+			this.#height = height;
+			this.#endDragPos[1] = this.#startDragPos[1] + height;
+		}
+
 		this.#initHTML();
 		show(this.#htmlElement);
 		this.#updateCanvasSize();
