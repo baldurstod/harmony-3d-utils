@@ -33,7 +33,12 @@ export declare class CropTool {
     constructor(params?: CropToolParams);
     delete(): void;
     setCanvas(canvas: HTMLCanvasElement): void;
-    display(): void;
+    display(params?: {
+        left?: number;
+        top?: number;
+        width?: number;
+        height?: number;
+    }): void;
     hide(): void;
     addEventListener(type: 'toolbarclick', callback: (evt: CustomEvent<CropToolToolbarEvent>) => void, options?: AddEventListenerOptions | boolean): void;
     addEventListener(type: 'cropend', callback: (evt: CustomEvent<CropToolSizeEvent>) => void, options?: AddEventListenerOptions | boolean): void;
