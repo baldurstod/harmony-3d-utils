@@ -79,17 +79,17 @@ export class CropTool {
 	readonly #startDragPos: [number, number] = [0, 0];
 	readonly #endDragPos: [number, number] = [0, 0];
 	#borderSize = 5;
-	#moveHandle: number = 0;
+	#moveHandle = 0;
 	#params: CropToolParams;
 	#canvasRect = new DOMRect();
-	readonly #escapeHandler = () => {
+	readonly #escapeHandler = (): void => {
 		if (this.#params.enableEscape === false) {
 			return;
 		}
 		this.hide();
 		this.#dispatchSizeEvent('cancel');
 	};
-	readonly #enterHandler = () => {
+	readonly #enterHandler = (): void => {
 		if (this.#params.enableEnter === false) {
 			return;
 		}
@@ -114,7 +114,7 @@ export class CropTool {
 		ShortcutHandler.addEventListener('croptool.enter', this.#enterHandler);
 	}
 
-	delete() {
+	delete(): void {
 		ShortcutHandler.removeEventListener('croptool.escape', this.#escapeHandler);
 		ShortcutHandler.removeEventListener('croptool.enter', this.#enterHandler);
 		if (this.#canvas) {
@@ -126,7 +126,7 @@ export class CropTool {
 		if (!this.#canvas || !this.#htmlElement) {
 			return;
 		}
-		this.#canvasRect = this.#canvas!.getBoundingClientRect();
+		this.#canvasRect = this.#canvas.getBoundingClientRect();
 
 		this.#htmlElement.style.left = `${this.#canvasRect.left}px`;
 		this.#htmlElement.style.top = `${this.#canvasRect.top}px`;
@@ -366,19 +366,19 @@ export class CropTool {
 			const startY = this.#startDragPos[1];
 			const endY = this.#endDragPos[1];
 
-			if ((this.#moveHandle & MoveHandle.Top) === MoveHandle.Top) {
+			if ((this.#moveHandle & (MoveHandle.Top as number)) === (MoveHandle.Top as number)) {
 				this.#startDragPos[1] = Math.max(startY, endY);
 				this.#endDragPos[1] = Math.min(startY, endY);
 			}
-			if ((this.#moveHandle & MoveHandle.Bottom) === MoveHandle.Bottom) {
+			if ((this.#moveHandle & (MoveHandle.Bottom as number)) === (MoveHandle.Bottom as number)) {
 				this.#startDragPos[1] = Math.min(startY, endY);
 				this.#endDragPos[1] = Math.max(startY, endY);
 			}
-			if ((this.#moveHandle & MoveHandle.Left) === MoveHandle.Left) {
+			if ((this.#moveHandle & (MoveHandle.Left as number)) === (MoveHandle.Left as number)) {
 				this.#startDragPos[0] = Math.max(startX, endX);
 				this.#endDragPos[0] = Math.min(startX, endX);
 			}
-			if ((this.#moveHandle & MoveHandle.Right) === MoveHandle.Right) {
+			if ((this.#moveHandle & (MoveHandle.Right as number)) === (MoveHandle.Right as number)) {
 				this.#startDragPos[0] = Math.min(startX, endX);
 				this.#endDragPos[0] = Math.max(startX, endX);
 			}
@@ -391,13 +391,13 @@ export class CropTool {
 			this.#endDragPos[1] = y;
 		} else {
 			// Move the tool depending on the selected handle
-			if (((this.#moveHandle & MoveHandle.Top) === MoveHandle.Top)
-				|| ((this.#moveHandle & MoveHandle.Bottom) === MoveHandle.Bottom)
+			if (((this.#moveHandle & (MoveHandle.Top as number)) === (MoveHandle.Top as number))
+				|| ((this.#moveHandle & (MoveHandle.Bottom as number)) === (MoveHandle.Bottom as number))
 			) {
 				this.#endDragPos[1] = y;
 			}
-			if (((this.#moveHandle & MoveHandle.Right) === MoveHandle.Right)
-				|| ((this.#moveHandle & MoveHandle.Left) === MoveHandle.Left)
+			if (((this.#moveHandle & (MoveHandle.Right as number)) === (MoveHandle.Right as number))
+				|| ((this.#moveHandle & (MoveHandle.Left as number)) === (MoveHandle.Left as number))
 			) {
 				this.#endDragPos[0] = x;
 			}
@@ -411,9 +411,6 @@ export class CropTool {
 		this.#htmlElement!.style.cursor = '';
 
 		let handle = 0;
-
-
-		this.#canvasRect.left
 
 		if (Math.abs(event.clientX - this.#left - this.#canvasRect.left) < 10) {
 			this.#htmlElement!.style.cursor = 'col-resize';

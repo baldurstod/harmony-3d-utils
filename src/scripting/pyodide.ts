@@ -26,6 +26,7 @@ export async function initPyodide(): Promise<boolean> {
 		return false;
 	}
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	pyodide = await (globalThis as any).loadPyodide({ jsglobals: {} });
 	pyodide.setDebug(true);
 	pyodide.setStderr({ batched: (msg) => console.log(msg) });
@@ -38,8 +39,10 @@ export async function initPyodide(): Promise<boolean> {
 	return true;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const modules = new Map<string, any>();
-export async function registerPyodideModule(name: string, module: any) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function registerPyodideModule(name: string, module: any): void {
 	if (pyodide) {
 		// If pyodide is already initialized, register the module
 		pyodide.registerJsModule(name, module);

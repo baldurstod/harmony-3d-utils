@@ -14,7 +14,7 @@ export class Stage {
 	constructor(node: Node) {
 		this.node = node;
 		if (!blackTexture) {
-			Graphics.ready.then(() => {
+			void Graphics.ready.then(() => {
 				blackTexture = TextureManager.createFlatTexture({
 					webgpuDescriptor: {
 						size: {
@@ -143,7 +143,7 @@ export class Stage {
 	static async getTexture(texturePath: string, def?: Texture): Promise<Texture | null> {
 		if (!Stage.#textures.has(texturePath)) {
 			const promise = Source1TextureManager.getTextureAsync('tf2', texturePath, 0, false, def, false);
-			promise.then(texture => {
+			await promise.then(texture => {
 				if (!texture) {
 					Stage.#textures.delete(texturePath);
 				}

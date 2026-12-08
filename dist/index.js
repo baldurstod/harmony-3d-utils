@@ -325,7 +325,6 @@ class CropTool {
         }
         this.#htmlElement.style.cursor = '';
         let handle = 0;
-        this.#canvasRect.left;
         if (Math.abs(event.clientX - this.#left - this.#canvasRect.left) < 10) {
             this.#htmlElement.style.cursor = 'col-resize';
             handle += MoveHandle.Left;
@@ -408,6 +407,7 @@ async function initPyodide() {
     if (!await loadScript('./assets/js/pyodide/pyodide.js')) {
         return false;
     }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     pyodide = await globalThis.loadPyodide({ jsglobals: {} });
     pyodide.setDebug(true);
     pyodide.setStderr({ batched: (msg) => console.log(msg) });
@@ -417,8 +417,10 @@ async function initPyodide() {
     readyPromiseResolve(true);
     return true;
 }
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const modules = new Map();
-async function registerPyodideModule(name, module) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function registerPyodideModule(name, module) {
     if (pyodide) {
         // If pyodide is already initialized, register the module
         pyodide.registerJsModule(name, module);
@@ -490,12 +492,12 @@ class ScriptEditor extends MyEventTarget {
                 }
             },
             disabled: true,
-            $click: () => { this.#saveScript(); },
+            $click: () => { void this.#saveScript(); },
         });
         createElement('button', {
             parent: this.#shadowRoot,
             i18n: '#run',
-            $click: () => { this.#run(); },
+            $click: () => { void this.#run(); },
         });
         /*
         createElement('button', {
@@ -541,12 +543,12 @@ class ScriptEditor extends MyEventTarget {
             this.#initEditor2(container);
         }
         else {
-            loadScripts([aceScript]).then(() => {
-                loadScripts(['./assets/js/ace-builds/src-min/ext-language_tools.js', './assets/js/ace-builds/src-min/ext-code_lens.js']).then(() => this.#initEditor2(container));
+            void loadScripts([aceScript]).then(() => {
+                void loadScripts(['./assets/js/ace-builds/src-min/ext-language_tools.js', './assets/js/ace-builds/src-min/ext-code_lens.js']).then(() => this.#initEditor2(container));
                 //loadScripts([aceScript]).then(() => this.#initEditor2(container));
             });
         }
-        this.#initTabs();
+        void this.#initTabs();
     }
     addInfo(type, children) {
         if (!this.#initialized) {
@@ -572,7 +574,7 @@ class ScriptEditor extends MyEventTarget {
                         const script = { filename: scriptJSON.filename, isOpen: scriptJSON.is_open, content: content, modified: false, persistent: true };
                         this.#knownScripts.set(script.filename, script);
                         if (scriptJSON.is_open) {
-                            this.#addTab(script);
+                            await this.#addTab(script);
                         }
                     }
                 }
@@ -584,17 +586,17 @@ class ScriptEditor extends MyEventTarget {
             this.#newScript();
         }
     }
-    #addTab(script) {
+    async #addTab(script) {
         script.tab = createElement('harmony-tab', {
-            $activated: () => this.#setActive(script),
+            $activated: () => void this.#setActive(script),
             parent: this.#htmlFileTabs,
             'data-text': script.filename,
         });
         script.tab.activate();
-        this.#addSession(script.filename, script.content);
+        await this.#addSession(script.filename, script.content);
     }
-    #setActive(script) {
-        this.#setSession(script.filename);
+    async #setActive(script) {
+        await this.#setSession(script.filename);
         this.#refreshSaveButton(script);
         this.#activeScript = script;
         updateElement(this.#htmlSaveButton, {
@@ -640,7 +642,7 @@ class ScriptEditor extends MyEventTarget {
         }
         const script = { filename: `script${index}.py`, isOpen: true, content: `#script${index}.py`, modified: false, persistent: false };
         this.#knownScripts.set(script.filename, script);
-        this.#addTab(script);
+        void this.#addTab(script);
     }
     async #saveScript() {
         const script = this.#activeScript;
@@ -703,6 +705,7 @@ class ScriptEditor extends MyEventTarget {
         //this.#pyodideWorker.postMessage({ cmd: "runCode", scriptText });
     }
     #initEditor2(id) {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         this.#aceEditor = globalThis.ace.edit(id);
         this.#aceEditor.setOptions({
             enableBasicAutocompletion: true,
@@ -737,6 +740,7 @@ class ScriptEditor extends MyEventTarget {
     }
     async #addSession(name, content) {
         await this.#aceEditorReady;
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const ace = globalThis.ace;
         const session = new ace.EditSession(content, 'ace/mode/python');
         session.setUndoManager(new ace.UndoManager());
@@ -816,7 +820,7 @@ class Stage {
     constructor(node) {
         this.node = node;
         if (!blackTexture) {
-            Graphics.ready.then(() => {
+            void Graphics.ready.then(() => {
                 blackTexture = TextureManager.createFlatTexture({
                     webgpuDescriptor: {
                         size: {
@@ -928,7 +932,7 @@ class Stage {
     static async getTexture(texturePath, def) {
         if (!Stage.#textures.has(texturePath)) {
             const promise = Source1TextureManager.getTextureAsync('tf2', texturePath, 0, false, def, false);
-            promise.then(texture => {
+            await promise.then(texture => {
                 if (!texture) {
                     Stage.#textures.delete(texturePath);
                 }
@@ -1069,13 +1073,13 @@ class SelectStage extends Stage {
             //(lookupNode as any).texturePath = texturePath;
             lookupNode.invalidate();
             lookupNode.addEventListener(NodeEventType.ParamChanged, (event) => {
-                (async () => {
+                void (async () => {
                     const detail = event.detail;
                     if (detail.paramName === 'path' && detail.origin === NodeParamOrigin.Gui) {
                         const texture = await Stage.getTexture(detail.newValue);
                         if (texture) {
                             lookupNode.setInputTexture(texture);
-                            lookupNode.revalidate({ updatePreview: true });
+                            await lookupNode.revalidate({ updatePreview: true });
                         }
                     }
                 })();
@@ -1135,11 +1139,13 @@ class TextureCombiner {
     static #textureApplyStickerNode = 'apply_sticker';
     static #lookupNodes = new Map();
     static nodeImageEditor = new NodeImageEditor();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static variables = {};
     static setTextureSize(textureSize) {
         this.#textureSize = textureSize;
         this.nodeImageEditor.textureSize = textureSize;
     }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static async _getDefindex(CMsgProtoDefID) {
         return WarpaintDefinitions.getDefinition(CMsgProtoDefID);
     }
@@ -1252,9 +1258,10 @@ class TextureCombiner {
                 resolve(false);
             }*/
         };
-        const combinePaintPromise = new Promise(resolve => { combinePaintFunction(resolve); });
+        const combinePaintPromise = new Promise(resolve => { void combinePaintFunction(resolve); });
         return combinePaintPromise;
     }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static async #setupVariables(warpaintDefinition, wearLevel, item) {
         this.variables = {};
         let materialOverride = '';
@@ -1280,6 +1287,7 @@ class TextureCombiner {
         }
         return materialOverride;
     }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static #addVariables(variableArray) {
         if (variableArray) {
             for (const v of variableArray) {
@@ -1288,6 +1296,7 @@ class TextureCombiner {
             }
         }
     }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static #addVariables2(variableArray) {
         if (variableArray) {
             for (const v of variableArray) {
@@ -1298,6 +1307,7 @@ class TextureCombiner {
             }
         }
     }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static async #processOperationNodeArray(operationNodeArray, context /*, parentStage: Stage*/) {
         const chidren = [];
         for (const operationNode of operationNodeArray) {
@@ -1313,6 +1323,7 @@ class TextureCombiner {
         }
         return chidren;
     }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static #getStageName(stage) {
         switch (true) {
             case stage.textureLookup != undefined:
@@ -1336,6 +1347,7 @@ class TextureCombiner {
                 throw new Error('Unsuported stage');
         }
     }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static async #processOperationNode(operationNode, context /*, parentStage: Stage/*, parentStage*/ /*, inputs*/) {
         let subStage = null;
         if (operationNode.stage) {
@@ -1404,6 +1416,7 @@ console.error('node or subnode is null', node, subNode);
 }*/
         return subStage;
     }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static #processCombineStage(stage, combineMode, context) {
         const node = this.nodeImageEditor.addNode(combineMode, { textureSize: context.textureSize });
         if (node) {
@@ -1447,6 +1460,7 @@ console.error('node or subnode is null', node, subNode);
             }* /
             return node;
         }*/
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static #processTextureStage(stage, context) {
         let node = null;
         let texture;
@@ -1469,13 +1483,13 @@ console.error('node or subnode is null', node, subNode);
             return null;
         }
         node.addEventListener(NodeEventType.ParamChanged, (event) => {
-            (async () => {
+            void (async () => {
                 const detail = event.detail;
                 if (detail.paramName === 'path' && detail.origin === NodeParamOrigin.Gui) {
                     const texture = await Stage.getTexture(detail.newValue);
                     if (texture) {
                         node.setInputTexture(texture);
-                        node.revalidate({ updatePreview: true });
+                        await node.revalidate({ updatePreview: true });
                     }
                 }
             })();
@@ -1511,6 +1525,7 @@ console.error('node or subnode is null', node, subNode);
         }
         return textureStage;
     }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static #processSelectStage(stage, context) {
         const selectParametersNode = this.nodeImageEditor.addNode('int array', { length: 16, textureSize: context.textureSize });
         if (!selectParametersNode) {
@@ -1537,19 +1552,20 @@ console.error('node or subnode is null', node, subNode);
         selectNode.invalidate();
         return selectStage;
     }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static #processApplyStickerStage(stage, context) {
         const applyStickerNode = this.nodeImageEditor.addNode(this.#textureApplyStickerNode, { textureSize: context.textureSize });
         if (!applyStickerNode) {
             return null;
         }
         applyStickerNode.addEventListener(NodeEventType.ParamChanged, (event) => {
-            (async () => {
+            void (async () => {
                 const detail = event.detail;
                 if (detail.paramName === 'path' && detail.origin === NodeParamOrigin.Gui) {
                     const texture = await Stage.getTexture(detail.newValue);
                     if (texture) {
                         applyStickerNode.setInputTexture(texture);
-                        applyStickerNode.revalidate({ updatePreview: true });
+                        void applyStickerNode.revalidate({ updatePreview: true });
                     }
                 }
             })();
@@ -1686,6 +1702,7 @@ class WeaponManager extends StaticEventTarget {
     static weaponName = '';
     static warpaintName = '';
     static asyncRequestId = 0;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static #protoElements = {};
     static protoDefs = null;
     static shouldRequestItems = true;
@@ -1723,6 +1740,7 @@ class WeaponManager extends StaticEventTarget {
             container.appendChild(this.#htmlPaintsDiv);
         }
     }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static #addWarpaint(warpaint, descToken) {
         const cMsgWarpaintDefinition = this.#protoElements[9][warpaint.header.defindex];
         const warpaintItemDefinitions = this.#protoElements[8];
@@ -1737,6 +1755,7 @@ class WeaponManager extends StaticEventTarget {
         }
         return;
     }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static #addWeapon(warpaint, weaponPaint, weapon, defindex, itemDefinitionIndex, descToken) {
         //let wep = this.itemsDef?.[itemDefinitionIndex] || this.itemsDef?.[itemDefinitionIndex + '~0'] ;
         const wep = { name: weapon };
@@ -1758,6 +1777,7 @@ class WeaponManager extends StaticEventTarget {
                 label.innerText = wep.name;
                 const subContainer = document.createElement('div');
                 subContainer.className = 'paintsDiv';
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 weaponDiv /*TODO: create a map*/.subContainer = subContainer;
                 weaponDiv.appendChild(input);
                 weaponDiv.appendChild(label);
@@ -1766,7 +1786,9 @@ class WeaponManager extends StaticEventTarget {
             }
             //const subContainer = weaponDiv.subContainer;
             //weaponDiv.weaponPaint = weaponPaint;
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             weaponDiv /*TODO: create a map*/.weapon = weapon;
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             weaponDiv /*TODO: create a map*/.itemDefinitionIndex = itemDefinitionIndex;
             this.#htmlWeaponsDiv?.appendChild(weaponDiv);
             this.dispatchEvent(new CustomEvent(WeaponManagerEvents.AddWarpaint, {
@@ -1779,7 +1801,9 @@ class WeaponManager extends StaticEventTarget {
             }));
         }
     }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static getItemList(cMsgWarpaintDefinition) {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const itemList = {};
         for (const propertyName in cMsgWarpaintDefinition) {
             const warpaintDefinitionItem = cMsgWarpaintDefinition[propertyName];
@@ -1810,7 +1834,7 @@ class WeaponManager extends StaticEventTarget {
     }
     static #processNextItemInQueue() {
         const mc = new MessageChannel();
-        mc.port1.onmessage = () => { this.#processNextItemInQueue2(); };
+        mc.port1.onmessage = () => { void this.#processNextItemInQueue2(); };
         mc.port2.postMessage(null);
     }
     static async #processNextItemInQueue2() {
@@ -1822,7 +1846,7 @@ class WeaponManager extends StaticEventTarget {
             if (existingTexture) {
                 ci.model?.setMaterialParam('WeaponSkin', textureName);
                 const materialOverride = this.#materialOverride.get(textureName) ?? null;
-                ci.model?.setMaterialOverride(materialOverride);
+                await ci.model?.setMaterialOverride(materialOverride);
                 this.currentItem = undefined;
                 this.#processNextItemInQueue();
                 return;
@@ -1832,7 +1856,7 @@ class WeaponManager extends StaticEventTarget {
                 this.dispatchEvent(new CustomEvent(WeaponManagerEvents.Started, { detail: ci }));
                 const promise = TextureCombiner.combinePaint(ci.warpaintId, ci.warpaintWear, ci.id.replace(/\~\d+/, ''), /*textureName, texture.getFrame(0)!, */ ci.team, ci.warpaintSeed, ci.updatePreview, ci.textureSize);
                 //this._textureCombiner.nodeImageEditor.setOutputTextureName(textureName);
-                promise.then(async (result) => {
+                await promise.then(async (result) => {
                     const texture = result?.texture;
                     const materialOverride = result?.materialOverride;
                     if (texture) {
@@ -1840,11 +1864,11 @@ class WeaponManager extends StaticEventTarget {
                         texture.setAlphaBits(8);
                         if (materialOverride) {
                             const material = await Source1MaterialManager.getMaterial(ci.model?.sourceModel.repository ?? '', materialOverride);
-                            ci.model?.setMaterialOverride(material);
+                            await ci.model?.setMaterialOverride(material);
                             this.#materialOverride.set(textureName, material);
                         }
                         else {
-                            ci.model?.setMaterialOverride(null);
+                            await ci.model?.setMaterialOverride(null);
                             this.#materialOverride.set(textureName, null);
                         }
                         ci.model?.setMaterialParam('WeaponSkin', textureName);
@@ -1951,7 +1975,7 @@ class HTMLTimelineElement extends HTMLElement {
     constructor() {
         super();
         this.#shadowRoot = this.attachShadow({ mode: 'closed' });
-        shadowRootStyle(this.#shadowRoot, timelineCSS);
+        void shadowRootStyle(this.#shadowRoot, timelineCSS);
         this.#htmlContainer = createElement('div', {
             class: 'timeline',
             parent: this.#shadowRoot,
@@ -2095,6 +2119,7 @@ class HTMLTimelineElement extends HTMLElement {
         */
     }
     #getChild(element) {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         let html /*TODO: fix type*/ = this.#childs.get(element);
         if (!html) {
             //html = createElement('div') as HTMLTimelineElement;
@@ -2202,7 +2227,7 @@ class HTMLRepositoryEntryElement extends HTMLElement {
     constructor() {
         super();
         this.#shadowRoot = this.attachShadow({ mode: 'closed' });
-        shadowRootStyle(this.#shadowRoot, repositoryEntryCSS);
+        void shadowRootStyle(this.#shadowRoot, repositoryEntryCSS);
         createElement('div', {
             class: 'header',
             parent: this.#shadowRoot,
@@ -2299,7 +2324,7 @@ class HTMLRepositoryElement extends HTMLElement {
     constructor() {
         super();
         this.#shadowRoot = this.attachShadow({ mode: 'closed' });
-        shadowRootStyle(this.#shadowRoot, repositoryCSS);
+        void shadowRootStyle(this.#shadowRoot, repositoryCSS);
         createElement('div', {
             parent: this.#shadowRoot,
             class: 'header',
@@ -2343,15 +2368,15 @@ class HTMLRepositoryElement extends HTMLElement {
             show(this.#htmlStatus);
             repository.active = this.#htmlActive.state;
         }
-        this.#updateHTML();
+        void this.#updateHTML();
     }
     setFilter(filter) {
         this.#filter = filter;
-        this.#updateHTML();
+        void this.#updateHTML();
     }
     setDisplayMode(mode) {
         this.#displayMode = mode;
-        this.#updateHTML();
+        void this.#updateHTML();
     }
     adoptStyleSheet(styleSheet) {
         this.#shadowRoot.adoptedStyleSheets.push(styleSheet);

@@ -33,13 +33,13 @@ export class SelectStage extends Stage {
 			lookupNode.invalidate();
 
 			lookupNode.addEventListener(NodeEventType.ParamChanged, (event) => {
-				(async () => {
+				void (async (): Promise<void> => {
 					const detail = (event as CustomEvent<NodeParamChangedEvent>).detail;
 					if (detail.paramName === 'path' && detail.origin === NodeParamOrigin.Gui) {
 						const texture = await Stage.getTexture(detail.newValue as string);
 						if (texture) {
 							lookupNode.setInputTexture(texture);
-							lookupNode.revalidate({ updatePreview: true });
+							await lookupNode.revalidate({ updatePreview: true });
 						}
 					}
 				})()

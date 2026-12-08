@@ -12,7 +12,7 @@ export class HTMLRepositoryEntryElement extends HTMLElement {
 	constructor() {
 		super();
 		this.#shadowRoot = this.attachShadow({ mode: 'closed' });
-		shadowRootStyle(this.#shadowRoot, repositoryEntryCSS);
+		void shadowRootStyle(this.#shadowRoot, repositoryEntryCSS);
 
 		createElement('div', {
 			class: 'header',

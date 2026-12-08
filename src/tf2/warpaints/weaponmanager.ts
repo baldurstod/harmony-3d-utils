@@ -20,6 +20,7 @@ export interface WeaponManagerItem {
 	warpaintWear: number;
 	warpaintSeed: bigint;
 	model: Source1ModelInstance | null;
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	userData?: any;
 	team: number;
 	textureSize?: number;
@@ -48,6 +49,7 @@ export class WeaponManager extends StaticEventTarget {
 	static weaponName = '';
 	static warpaintName = '';
 	static asyncRequestId = 0;
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	static #protoElements: any = {};
 	static protoDefs = null;
 	static shouldRequestItems = true;
@@ -91,6 +93,7 @@ export class WeaponManager extends StaticEventTarget {
 		}
 	}
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	static #addWarpaint(warpaint: any, descToken: string): void {
 		const cMsgWarpaintDefinition = this.#protoElements[9][warpaint.header.defindex];
 		const warpaintItemDefinitions = this.#protoElements[8];
@@ -106,6 +109,7 @@ export class WeaponManager extends StaticEventTarget {
 		return;
 	}
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	static #addWeapon(warpaint: any, weaponPaint: number, weapon: string, defindex: number, itemDefinitionIndex: number, descToken: string): void {
 		//let wep = this.itemsDef?.[itemDefinitionIndex] || this.itemsDef?.[itemDefinitionIndex + '~0'] ;
 		const wep = { name: weapon };
@@ -130,6 +134,7 @@ export class WeaponManager extends StaticEventTarget {
 
 				const subContainer = document.createElement('div');
 				subContainer.className = 'paintsDiv';
+				// eslint-disable-next-line @typescript-eslint/no-explicit-any
 				(weaponDiv as any/*TODO: create a map*/).subContainer = subContainer;
 				weaponDiv.appendChild(input);
 				weaponDiv.appendChild(label);
@@ -139,7 +144,9 @@ export class WeaponManager extends StaticEventTarget {
 			//const subContainer = weaponDiv.subContainer;
 
 			//weaponDiv.weaponPaint = weaponPaint;
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			(weaponDiv as any/*TODO: create a map*/).weapon = weapon;
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
 			(weaponDiv as any/*TODO: create a map*/).itemDefinitionIndex = itemDefinitionIndex;
 			this.#htmlWeaponsDiv?.appendChild(weaponDiv);
 			this.dispatchEvent(new CustomEvent<AddWarpaintEvent>(WeaponManagerEvents.AddWarpaint, {
@@ -155,7 +162,9 @@ export class WeaponManager extends StaticEventTarget {
 		}
 	}
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	static getItemList(cMsgWarpaintDefinition: any): any {//TODOv3: rename parameter
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		const itemList: any = {};
 		for (const propertyName in cMsgWarpaintDefinition) {
 			const warpaintDefinitionItem = cMsgWarpaintDefinition[propertyName];
@@ -187,7 +196,7 @@ export class WeaponManager extends StaticEventTarget {
 
 	static #processNextItemInQueue(): void {
 		const mc = new MessageChannel();
-		mc.port1.onmessage = (): void => { this.#processNextItemInQueue2() };
+		mc.port1.onmessage = (): void => { void this.#processNextItemInQueue2() };
 		mc.port2.postMessage(null);
 	}
 
@@ -202,7 +211,7 @@ export class WeaponManager extends StaticEventTarget {
 			if (existingTexture) {
 				ci.model?.setMaterialParam('WeaponSkin', textureName);
 				const materialOverride = this.#materialOverride.get(textureName) ?? null;
-				ci.model?.setMaterialOverride(materialOverride);
+				await ci.model?.setMaterialOverride(materialOverride);
 
 				this.currentItem = undefined;
 				this.#processNextItemInQueue();
@@ -214,7 +223,7 @@ export class WeaponManager extends StaticEventTarget {
 				this.dispatchEvent(new CustomEvent<WeaponManagerItem>(WeaponManagerEvents.Started, { detail: ci }));
 				const promise = TextureCombiner.combinePaint(ci.warpaintId, ci.warpaintWear, ci.id.replace(/\~\d+/, ''), /*textureName, texture.getFrame(0)!, */ci.team, ci.warpaintSeed, ci.updatePreview, ci.textureSize);
 				//this._textureCombiner.nodeImageEditor.setOutputTextureName(textureName);
-				promise.then(async (result: CombinePaintResult | null) => {
+				await promise.then(async (result: CombinePaintResult | null) => {
 					const texture = result?.texture;
 					const materialOverride = result?.materialOverride;
 					if (texture) {
@@ -222,10 +231,10 @@ export class WeaponManager extends StaticEventTarget {
 						texture.setAlphaBits(8);
 						if (materialOverride) {
 							const material = await Source1MaterialManager.getMaterial(ci.model?.sourceModel.repository ?? '', materialOverride);
-							ci.model?.setMaterialOverride(material);
+							await ci.model?.setMaterialOverride(material);
 							this.#materialOverride.set(textureName, material);
 						} else {
-							ci.model?.setMaterialOverride(null);
+							await ci.model?.setMaterialOverride(null);
 							this.#materialOverride.set(textureName, null);
 						}
 						ci.model?.setMaterialParam('WeaponSkin', textureName);

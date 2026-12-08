@@ -44,6 +44,7 @@ export class TextureCombiner {
 	static #textureApplyStickerNode = 'apply_sticker';
 	static #lookupNodes = new Map();
 	static nodeImageEditor = new NodeImageEditor();
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	static variables: any = {};
 
 	static setTextureSize(textureSize: number): void {
@@ -51,6 +52,7 @@ export class TextureCombiner {
 		this.nodeImageEditor.textureSize = textureSize;
 	}
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	static async _getDefindex(CMsgProtoDefID: any): Promise<any> {
 		return WarpaintDefinitions.getDefinition(CMsgProtoDefID);
 	}
@@ -176,10 +178,11 @@ export class TextureCombiner {
 			}*/
 		};
 
-		const combinePaintPromise = new Promise<CombinePaintResult | null>(resolve => { combinePaintFunction(resolve) });
+		const combinePaintPromise = new Promise<CombinePaintResult | null>(resolve => { void combinePaintFunction(resolve) });
 		return combinePaintPromise;
 	}
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	static async #setupVariables(warpaintDefinition: any, wearLevel: number, item: any): Promise<string> {
 		this.variables = {};
 		let materialOverride = '';
@@ -209,6 +212,7 @@ export class TextureCombiner {
 		return materialOverride;
 	}
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	static #addVariables(variableArray: any[]): void {
 		if (variableArray) {
 			for (const v of variableArray) {
@@ -218,6 +222,7 @@ export class TextureCombiner {
 		}
 	}
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	static #addVariables2(variableArray: any[]): void {
 		if (variableArray) {
 			for (const v of variableArray) {
@@ -229,6 +234,7 @@ export class TextureCombiner {
 		}
 	}
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	static async #processOperationNodeArray(operationNodeArray: any[], context: Context/*, parentStage: Stage*/): Promise<Stage[]> {
 		const chidren: Stage[] = [];
 		for (const operationNode of operationNodeArray) {
@@ -244,7 +250,7 @@ export class TextureCombiner {
 		return chidren;
 	}
 
-
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	static #getStageName(stage: any): 'textureLookup' | 'combine_add' | 'combine_lerp' | 'multiply' | 'select' | 'applySticker' {
 		switch (true) {
 			case stage.textureLookup != undefined:
@@ -276,6 +282,7 @@ export class TextureCombiner {
 
 	}
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	static async #processOperationNode(operationNode: any, context: Context/*, parentStage: Stage/*, parentStage*//*, inputs*/): Promise<Stage | null | Stage[]> {
 		let subStage: Stage | null = null;
 		if (operationNode.stage) {
@@ -343,6 +350,7 @@ console.error('node or subnode is null', node, subNode);
 		return subStage;
 	}
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	static #processCombineStage(stage: any, combineMode: string, context: Context): CombineStage | null {
 		const node = this.nodeImageEditor.addNode(combineMode, { textureSize: context.textureSize });
 
@@ -389,6 +397,7 @@ console.error('node or subnode is null', node, subNode);
 			return node;
 		}*/
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	static #processTextureStage(stage: any, context: Context): TextureStage | null {
 		let node = null;
 
@@ -413,13 +422,13 @@ console.error('node or subnode is null', node, subNode);
 		}
 
 		node.addEventListener(NodeEventType.ParamChanged, (event) => {
-			(async () => {
+			void (async (): Promise<void> => {
 				const detail = (event as CustomEvent<NodeParamChangedEvent>).detail;
 				if (detail.paramName === 'path' && detail.origin === NodeParamOrigin.Gui) {
 					const texture = await Stage.getTexture(detail.newValue as string);
 					if (texture) {
 						(node as TextureLookup).setInputTexture(texture);
-						node.revalidate({ updatePreview: true });
+						await node.revalidate({ updatePreview: true });
 					}
 				}
 			})()
@@ -456,10 +465,10 @@ console.error('node or subnode is null', node, subNode);
 			textureStage.parameters.allowFlipV = Number(this.#getVarField(stage.flipV ?? stage.flip_v) ?? 0) != 0;
 		}
 
-
 		return textureStage;
 	}
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	static #processSelectStage(stage: any, context: Context): SelectStage | null {
 		const selectParametersNode = this.nodeImageEditor.addNode('int array', { length: 16, textureSize: context.textureSize });
 		if (!selectParametersNode) {
@@ -492,6 +501,7 @@ console.error('node or subnode is null', node, subNode);
 		return selectStage;
 	}
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	static #processApplyStickerStage(stage: any, context: Context): ApplyStickerStage | null {
 		const applyStickerNode = this.nodeImageEditor.addNode(this.#textureApplyStickerNode, { textureSize: context.textureSize });
 		if (!applyStickerNode) {
@@ -499,14 +509,14 @@ console.error('node or subnode is null', node, subNode);
 		}
 
 		applyStickerNode.addEventListener(NodeEventType.ParamChanged, (event) => {
-			(async () => {
+			void (async (): Promise<void> => {
 				const detail = (event as CustomEvent<NodeParamChangedEvent>).detail;
 				if (detail.paramName === 'path' && detail.origin === NodeParamOrigin.Gui) {
 
 					const texture = await Stage.getTexture(detail.newValue as string);
 					if (texture) {
 						(applyStickerNode as TextureLookup).setInputTexture(texture);
-						applyStickerNode.revalidate({ updatePreview: true });
+						void applyStickerNode.revalidate({ updatePreview: true });
 					}
 				}
 			})()

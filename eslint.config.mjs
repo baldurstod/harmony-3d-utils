@@ -14,7 +14,6 @@ export default tseslint.config(
         "allowedNames": ["self"]
       }],
 
-      "@typescript-eslint/no-explicit-any": "off",// Disable that for now
       "@typescript-eslint/no-unsafe-member-access": "off",// Disable that for now
       "@typescript-eslint/no-unsafe-assignment": "off",// Disable that for now
       "@typescript-eslint/no-unsafe-argument": "off",// Disable that for now

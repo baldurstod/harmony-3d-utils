@@ -27,7 +27,7 @@ export class HTMLTimelineElement extends HTMLElement {
 		super();
 
 		this.#shadowRoot = this.attachShadow({ mode: 'closed' });
-		shadowRootStyle(this.#shadowRoot, timelineCSS);
+		void shadowRootStyle(this.#shadowRoot, timelineCSS);
 
 		this.#htmlContainer = createElement('div', {
 			class: 'timeline',
@@ -54,7 +54,7 @@ export class HTMLTimelineElement extends HTMLElement {
 		this.#updateHTML();
 	}
 
-	#updateElement(element: TimelineElement): void  {
+	#updateElement(element: TimelineElement): void {
 		if (element == this.#timeline) {
 			this.#updateHTML();
 		} else {
@@ -193,6 +193,7 @@ export class HTMLTimelineElement extends HTMLElement {
 	}
 
 	#getChild(element: TimelineElement): TimelineChild | undefined {
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		let html: any/*TODO: fix type*/ = this.#childs.get(element);
 		if (!html) {
 			//html = createElement('div') as HTMLTimelineElement;
@@ -292,7 +293,7 @@ export class HTMLTimelineElement extends HTMLElement {
 		this.#dragRuler = false;
 	}
 
-	#moveRuler(offsetX: number): void  {
+	#moveRuler(offsetX: number): void {
 		this.setTimeOffset(this.#startTimeOffset + offsetX - this.#dragRulerStartOffsetX);
 	}
 }

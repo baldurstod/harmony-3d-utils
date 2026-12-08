@@ -180,7 +180,7 @@ export declare enum MoveHandle {
     Left = 8
 }
 
-export declare function registerPyodideModule(name: string, module: any): Promise<void>;
+export declare function registerPyodideModule(name: string, module: any): void;
 
 export declare enum RepositoryDisplayMode {
     Flat = "flat",

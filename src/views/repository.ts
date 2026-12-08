@@ -28,7 +28,7 @@ export class HTMLRepositoryElement extends HTMLElement {
 		super();
 
 		this.#shadowRoot = this.attachShadow({ mode: 'closed' });
-		shadowRootStyle(this.#shadowRoot, repositoryCSS);
+		void shadowRootStyle(this.#shadowRoot, repositoryCSS);
 
 		createElement('div', {
 			parent: this.#shadowRoot,
@@ -43,7 +43,7 @@ export class HTMLRepositoryElement extends HTMLElement {
 							this.#repository.active = (event.target as HTMLHarmonySwitchElement).state as boolean;
 						}
 					},
-				}) as HTMLHarmonySwitchElement,
+				}),
 				createElement('div', {
 					class: 'close',
 					parent: this.#shadowRoot,
@@ -75,17 +75,17 @@ export class HTMLRepositoryElement extends HTMLElement {
 			show(this.#htmlStatus);
 			repository.active = this.#htmlActive.state as boolean;
 		}
-		this.#updateHTML();
+		void this.#updateHTML();
 	}
 
 	setFilter(filter?: RepositoryFilter): void {
 		this.#filter = filter;
-		this.#updateHTML();
+		void this.#updateHTML();
 	}
 
 	setDisplayMode(mode: RepositoryDisplayMode): void {
 		this.#displayMode = mode;
-		this.#updateHTML();
+		void this.#updateHTML();
 	}
 
 	adoptStyleSheet(styleSheet: CSSStyleSheet): void {

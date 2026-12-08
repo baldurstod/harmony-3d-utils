@@ -91,7 +91,7 @@ export class ScriptEditor extends MyEventTarget {
 			parent: this.#shadowRoot,
 			i18n: '#new_script',
 			$click: () => { this.#newScript() },
-		}) as HTMLButtonElement;
+		});
 
 		this.#htmlSaveButton = createElement('button', {
 			parent: this.#shadowRoot,
@@ -102,14 +102,14 @@ export class ScriptEditor extends MyEventTarget {
 				}
 			},
 			disabled: true,
-			$click: () => { this.#saveScript() },
-		}) as HTMLButtonElement;
+			$click: () => { void this.#saveScript() },
+		});
 
 		createElement('button', {
 			parent: this.#shadowRoot,
 			i18n: '#run',
-			$click: () => { this.#run() },
-		}) as HTMLButtonElement;
+			$click: () => { void this.#run() },
+		});
 
 		/*
 		createElement('button', {
@@ -152,7 +152,7 @@ export class ScriptEditor extends MyEventTarget {
 		this.#htmlFileTabs = createElement('harmony-tab-group', {
 			class: 'tabs',
 			parent: this.#shadowRoot,
-		}) as HTMLHarmonyTabGroupElement;
+		});
 
 		const container = createElement('div', { style: 'flex:1;', parent: this.#shadowRoot });
 		//this.#htmlErrors = createElement('textarea', { style: 'flex:1;', parent: this.#shadowRoot }) as HTMLTextAreaElement;
@@ -160,13 +160,13 @@ export class ScriptEditor extends MyEventTarget {
 		if (aceScript == '') {
 			this.#initEditor2(container);
 		} else {
-			loadScripts([aceScript]).then(() => {
-				loadScripts(['./assets/js/ace-builds/src-min/ext-language_tools.js', './assets/js/ace-builds/src-min/ext-code_lens.js']).then(() => this.#initEditor2(container));
+			void loadScripts([aceScript]).then(() => {
+				void loadScripts(['./assets/js/ace-builds/src-min/ext-language_tools.js', './assets/js/ace-builds/src-min/ext-code_lens.js']).then(() => this.#initEditor2(container));
 				//loadScripts([aceScript]).then(() => this.#initEditor2(container));
 			})
 		}
 
-		this.#initTabs();
+		void this.#initTabs();
 	}
 
 	addInfo(type: HTMLHarmonyInfoBoxElementType, children: CreateElementChildOption[]): void {
@@ -195,7 +195,7 @@ export class ScriptEditor extends MyEventTarget {
 						const script: Script = { filename: scriptJSON.filename, isOpen: scriptJSON.is_open, content: content, modified: false, persistent: true };
 						this.#knownScripts.set(script.filename, script);
 						if (scriptJSON.is_open) {
-							this.#addTab(script);
+							await this.#addTab(script);
 						}
 					}
 				}
@@ -207,19 +207,19 @@ export class ScriptEditor extends MyEventTarget {
 		}
 	}
 
-	#addTab(script: Script): void {
+	async #addTab(script: Script): Promise<void> {
 		script.tab = createElement('harmony-tab', {
-			$activated: () => this.#setActive(script),
+			$activated: (): void => void this.#setActive(script),
 			parent: this.#htmlFileTabs,
 			'data-text': script.filename,
-		}) as HTMLHarmonyTabElement;
+		});
 		script.tab.activate();
 
-		this.#addSession(script.filename, script.content);
+		await this.#addSession(script.filename, script.content);
 	}
 
-	#setActive(script: Script): void {
-		this.#setSession(script.filename);
+	async #setActive(script: Script): Promise<void> {
+		await this.#setSession(script.filename);
 
 		this.#refreshSaveButton(script);
 		this.#activeScript = script;
@@ -272,7 +272,7 @@ export class ScriptEditor extends MyEventTarget {
 
 		const script: Script = { filename: `script${index}.py`, isOpen: true, content: `#script${index}.py`, modified: false, persistent: false };
 		this.#knownScripts.set(script.filename, script);
-		this.#addTab(script);
+		void this.#addTab(script);
 	}
 
 	async #saveScript(): Promise<void> {
@@ -343,6 +343,7 @@ export class ScriptEditor extends MyEventTarget {
 	}
 
 	#initEditor2(id: HTMLElement): void {
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		this.#aceEditor = (globalThis as any).ace.edit(id) as Editor;
 		this.#aceEditor.setOptions({
 			enableBasicAutocompletion: true,
@@ -380,6 +381,7 @@ export class ScriptEditor extends MyEventTarget {
 
 	async #addSession(name: string, content: string): Promise<void> {
 		await this.#aceEditorReady;
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		const ace = (globalThis as any).ace;
 		const session = new ace.EditSession(content, 'ace/mode/python') as EditSession;
 		session.setUndoManager(new ace.UndoManager());
