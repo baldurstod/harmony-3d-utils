@@ -1,5 +1,5 @@
 import { ShortcutHandler } from 'harmony-browser-utils';
-import { createElement, createShadowRoot, hide, show } from 'harmony-ui';
+import { createElement, createShadowRoot, display, hide, show } from 'harmony-ui';
 import cropToolCSS from '../css/croptool.css';
 
 export enum MoveHandle {
@@ -10,8 +10,14 @@ export enum MoveHandle {
 }
 
 export type CropToolButton = {
-	content: HTMLOrSVGImageElement;
-	action: string;
+	/** Button name. */
+	name: string;
+	/** Button image. */
+	img: HTMLOrSVGImageElement;
+	/** Action associated with this button. This will be used in the toolbarclick event. */
+	//action: string;
+	/** Hide the button. Default to false. */
+	hidden?: boolean;
 }
 
 export type CropToolParams = {
@@ -24,6 +30,8 @@ export type CropToolParams = {
 	 * Enable default action when the enter button is pressed. Default to true.
 	 */
 	enableEnter?: boolean;
+	adoptStyle?: string,
+	adoptStyleSheet?: CSSStyleSheet,
 }
 
 export type CropToolEvents =
@@ -35,9 +43,9 @@ export type CropToolEvents =
 
 export type CropToolToolbarEvent = {
 	/**
-	 * The action of the clicked button.
+	 * The name of the clicked button.
 	 */
-	action: string;
+	name: string;
 } & CropToolSizeEvent;
 
 export type CropToolSizeEvent = {
@@ -57,36 +65,39 @@ export interface CropToolEventInit<T = any> extends EventInit {
 
 export class CropTool {
 	readonly #eventTarget = new EventTarget();
+	#shadowRoot?: ShadowRoot;
 	#htmlElement?: HTMLElement;
 	#htmlCrop?: HTMLElement;
 	#htmlToolbar?: HTMLElement;
 	#canvas?: HTMLCanvasElement;
-	#resizeObserver: ResizeObserver;
+	readonly #resizeObserver: ResizeObserver;
 	#left = 0;
 	#top = 0;
 	#width = 0;
 	#height = 0;
 	#dragging = false;
-	#startDragPos: [number, number] = [0, 0];
-	#endDragPos: [number, number] = [0, 0];
+	readonly #startDragPos: [number, number] = [0, 0];
+	readonly #endDragPos: [number, number] = [0, 0];
 	#borderSize = 5;
 	#moveHandle: number = 0;
 	#params: CropToolParams;
 	#canvasRect = new DOMRect();
-	#escapeHandler = () => {
+	readonly #escapeHandler = () => {
 		if (this.#params.enableEscape === false) {
 			return;
 		}
 		this.hide();
 		this.#dispatchSizeEvent('cancel');
 	};
-	#enterHandler = () => {
+	readonly #enterHandler = () => {
 		if (this.#params.enableEnter === false) {
 			return;
 		}
 		this.hide();
 		this.#dispatchSizeEvent('enter');
 	};
+	#inputDisabled = true;
+	readonly #buttons = new Map<string, HTMLElement>();
 
 	static {
 		ShortcutHandler.addShortcut('window', 'croptool.escape', 'Escape');
@@ -135,12 +146,12 @@ export class CropTool {
 	}
 
 	#initHTML(): void {
-		if (this.#htmlElement) {
+		if (this.#shadowRoot) {
 			return;
 		}
 
-		this.#htmlElement = createShadowRoot('div', {
-			adoptStyle: cropToolCSS,
+		this.#shadowRoot = createShadowRoot('div', {
+			adoptStyles: [cropToolCSS],
 			parent: document.body,
 			hidden: true,
 			childs: [
@@ -153,6 +164,9 @@ export class CropTool {
 			],
 			draggable: true,
 			$dragstart: (event) => {
+				if (this.#inputDisabled) {
+					return;
+				}
 				// Hide the dragged copy
 				hide(this.#htmlCrop);
 				// Show the selection again after a short while
@@ -169,24 +183,41 @@ export class CropTool {
 				this.#htmlCrop!.style.width = '0px';
 				this.#htmlCrop!.style.height = '0px';
 			},
-			$dragover: event => this.#handleDrag(event),
+			$dragover: event => {
+				if (this.#inputDisabled) {
+					return;
+				}
+				this.#handleDrag(event)
+			},
 			$dragend: event => {
+				if (this.#inputDisabled) {
+					return;
+				}
 				this.#handleDrag(event);
 				this.#dragging = false;
 				show(this.#htmlToolbar);
 				this.#dispatchSizeEvent('cropend');
 			},
-			$mousemove: event => this.#handleMouseMove(event),
-		}).host as HTMLElement;
+			$mousemove: event => {
+				if (this.#inputDisabled) {
+					return;
+				}
+				this.#handleMouseMove(event)
+			},
+			adoptStyle: this.#params.adoptStyle,
+			adoptStyleSheet: this.#params.adoptStyleSheet,
+		});
+		this.#htmlElement = this.#shadowRoot.host as HTMLElement;
 
 		this.#params.buttons?.forEach(button => {
-			createElement('div', {
+			const html = createElement('div', {
 				parent: this.#htmlToolbar,
 				class: 'button',
-				child: button.content,
+				child: button.img,
+				...(button.hidden) && { hidden: true },
 				$click: () => this.#dispatchEvent('toolbarclick', {
 					detail: {
-						action: button.action,
+						name: button.name,
 						left: this.#left,
 						right: this.#left + this.#width,
 						width: this.#width,
@@ -196,6 +227,8 @@ export class CropTool {
 					}
 				}),
 			});
+
+			this.#buttons.set(button.name, html);
 		});
 	}
 
@@ -212,7 +245,20 @@ export class CropTool {
 		});
 	}
 
-	display(params?: { left?: number, top?: number, width?: number, height?: number, }): void {
+	/**
+	 * Display the crop tool.
+	 * @param params An optional object containing the left, top, width and height of the tool.
+	 */
+	display(params?: {
+		left?: number,
+		top?: number,
+		width?: number,
+		height?: number,
+		/** Reset the buttons to their initial state. Default to false. */
+		resetButtons?: boolean
+	}): void {
+		// Enable input, in case it was previously disabled
+		this.enableInput();
 		const left = params?.left;
 		const top = params?.top;
 		const width = params?.width;
@@ -233,14 +279,79 @@ export class CropTool {
 			this.#height = height;
 			this.#endDragPos[1] = this.#startDragPos[1] + height;
 		}
+		if (params?.resetButtons !== undefined) {
+			this.resetAllButtons();
+		}
 
 		this.#initHTML();
 		show(this.#htmlElement);
 		this.#updateCanvasSize();
 	}
 
+	/**
+	 * Hide the corp tool.
+	 */
 	hide(): void {
 		hide(this.#htmlElement);
+	}
+
+	/**
+	 * Display a single button.
+	 * @param name The name of the button to display, as defined in the buttons option.
+	 */
+	displayButton(name: string): void {
+		show(this.#buttons.get(name));
+	}
+
+	/**
+	 * Hide a single button.
+	 * @param name The name of the button to hide, as defined in the buttons option.
+	 */
+	hideButton(name: string): void {
+		hide(this.#buttons.get(name));
+	}
+
+	/**
+	 * Display several buttons.
+	 * @param names An array containing the names of the button to display, as defined in the buttons option.
+	 */
+	displayButtons(names: string[]): void {
+		names.forEach(name => show(this.#buttons.get(name)));
+	}
+
+	/**
+	 * Hide several buttons.
+	 * @param names An array containing the names of the button to hide, as defined in the buttons option.
+	 */
+	hideButtons(names: string[]): void {
+		names.forEach(name => hide(this.#buttons.get(name)));
+	}
+
+	/**
+	 * Display all buttons.
+	 */
+	displayAllButtons(): void {
+		this.#buttons.forEach(button => show(button));
+	}
+
+	/**
+	 * Hide all buttons.
+	 */
+	hideAllButtons(): void {
+		this.#buttons.forEach(button => hide(button));
+	}
+
+	/**
+	 * Reset buttons to their initial state.
+	 */
+	resetAllButtons(): void {
+		this.#params.buttons?.forEach(button => {
+			display(this.#buttons.get(button.name), !button.hidden);
+		});
+	}
+
+	getButton(name: string): HTMLElement | undefined {
+		return this.#buttons.get(name);
 	}
 
 	#setStartDragPos(x: number, y: number): void {
@@ -357,6 +468,19 @@ export class CropTool {
 
 		this.#htmlToolbar!.style.right = `${this.#canvasRect.width - (this.#left + this.#width)}px`;
 		this.#htmlToolbar!.style.top = `${this.#top}px`;
+	}
+
+	disableInput(): void {
+		this.#inputDisabled = true;
+	}
+
+	enableInput(): void {
+		this.#inputDisabled = false;
+	}
+
+	adoptStyleSheet(styleSheet: CSSStyleSheet): void {
+		this.#initHTML();
+		this.#shadowRoot!.adoptedStyleSheets.push(styleSheet);
 	}
 
 	addEventListener(type: 'toolbarclick', callback: (evt: CustomEvent<CropToolToolbarEvent>) => void, options?: AddEventListenerOptions | boolean): void;

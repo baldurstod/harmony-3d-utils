@@ -1,5 +1,5 @@
 import { ShortcutHandler, loadScript, loadScripts, PersistentStorage } from 'harmony-browser-utils';
-import { createShadowRoot, createElement, hide, show, I18n, defineHarmonyInfoBox, defineHarmonyTab, defineHarmonyTabGroup, updateElement, shadowRootStyle, cloneEvent } from 'harmony-ui';
+import { createShadowRoot, createElement, hide, show, display, I18n, defineHarmonyInfoBox, defineHarmonyTab, defineHarmonyTabGroup, updateElement, shadowRootStyle, cloneEvent } from 'harmony-ui';
 import { MyEventTarget, StaticEventTarget } from 'harmony-utils';
 import { Graphics, TextureManager, Color, NodeParamOrigin, Source1TextureManager, NodeEventType, DEG_TO_RAD, DEFAULT_TEXTURE_SIZE, NodeImageEditor, AnimatedTexture, NodeImageEditorGui, Source1MaterialManager, TimelineElementType } from 'harmony-3d';
 import { WarpaintDefinitions, getLegacyWarpaint, UniformRandomStream } from 'harmony-tf2-utils';
@@ -17,6 +17,7 @@ var MoveHandle;
 })(MoveHandle || (MoveHandle = {}));
 class CropTool {
     #eventTarget = new EventTarget();
+    #shadowRoot;
     #htmlElement;
     #htmlCrop;
     #htmlToolbar;
@@ -47,6 +48,8 @@ class CropTool {
         this.hide();
         this.#dispatchSizeEvent('enter');
     };
+    #inputDisabled = true;
+    #buttons = new Map();
     static {
         ShortcutHandler.addShortcut('window', 'croptool.escape', 'Escape');
         ShortcutHandler.addShortcut('window', 'croptool.enter', 'Enter');
@@ -87,11 +90,11 @@ class CropTool {
         this.#updateCanvasSize();
     }
     #initHTML() {
-        if (this.#htmlElement) {
+        if (this.#shadowRoot) {
             return;
         }
-        this.#htmlElement = createShadowRoot('div', {
-            adoptStyle: cropToolCSS,
+        this.#shadowRoot = createShadowRoot('div', {
+            adoptStyles: [cropToolCSS],
             parent: document.body,
             hidden: true,
             childs: [
@@ -104,6 +107,9 @@ class CropTool {
             ],
             draggable: true,
             $dragstart: (event) => {
+                if (this.#inputDisabled) {
+                    return;
+                }
                 // Hide the dragged copy
                 hide(this.#htmlCrop);
                 // Show the selection again after a short while
@@ -117,23 +123,40 @@ class CropTool {
                 this.#htmlCrop.style.width = '0px';
                 this.#htmlCrop.style.height = '0px';
             },
-            $dragover: event => this.#handleDrag(event),
+            $dragover: event => {
+                if (this.#inputDisabled) {
+                    return;
+                }
+                this.#handleDrag(event);
+            },
             $dragend: event => {
+                if (this.#inputDisabled) {
+                    return;
+                }
                 this.#handleDrag(event);
                 this.#dragging = false;
                 show(this.#htmlToolbar);
                 this.#dispatchSizeEvent('cropend');
             },
-            $mousemove: event => this.#handleMouseMove(event),
-        }).host;
+            $mousemove: event => {
+                if (this.#inputDisabled) {
+                    return;
+                }
+                this.#handleMouseMove(event);
+            },
+            adoptStyle: this.#params.adoptStyle,
+            adoptStyleSheet: this.#params.adoptStyleSheet,
+        });
+        this.#htmlElement = this.#shadowRoot.host;
         this.#params.buttons?.forEach(button => {
-            createElement('div', {
+            const html = createElement('div', {
                 parent: this.#htmlToolbar,
                 class: 'button',
-                child: button.content,
+                child: button.img,
+                ...(button.hidden) && { hidden: true },
                 $click: () => this.#dispatchEvent('toolbarclick', {
                     detail: {
-                        action: button.action,
+                        name: button.name,
                         left: this.#left,
                         right: this.#left + this.#width,
                         width: this.#width,
@@ -143,6 +166,7 @@ class CropTool {
                     }
                 }),
             });
+            this.#buttons.set(button.name, html);
         });
     }
     #dispatchSizeEvent(type) {
@@ -157,7 +181,13 @@ class CropTool {
             },
         });
     }
+    /**
+     * Display the crop tool.
+     * @param params An optional object containing the left, top, width and height of the tool.
+     */
     display(params) {
+        // Enable input, in case it was previously disabled
+        this.enableInput();
         const left = params?.left;
         const top = params?.top;
         const width = params?.width;
@@ -178,12 +208,69 @@ class CropTool {
             this.#height = height;
             this.#endDragPos[1] = this.#startDragPos[1] + height;
         }
+        if (params?.resetButtons !== undefined) {
+            this.resetAllButtons();
+        }
         this.#initHTML();
         show(this.#htmlElement);
         this.#updateCanvasSize();
     }
+    /**
+     * Hide the corp tool.
+     */
     hide() {
         hide(this.#htmlElement);
+    }
+    /**
+     * Display a single button.
+     * @param name The name of the button to display, as defined in the buttons option.
+     */
+    displayButton(name) {
+        show(this.#buttons.get(name));
+    }
+    /**
+     * Hide a single button.
+     * @param name The name of the button to hide, as defined in the buttons option.
+     */
+    hideButton(name) {
+        hide(this.#buttons.get(name));
+    }
+    /**
+     * Display several buttons.
+     * @param names An array containing the names of the button to display, as defined in the buttons option.
+     */
+    displayButtons(names) {
+        names.forEach(name => show(this.#buttons.get(name)));
+    }
+    /**
+     * Hide several buttons.
+     * @param names An array containing the names of the button to hide, as defined in the buttons option.
+     */
+    hideButtons(names) {
+        names.forEach(name => hide(this.#buttons.get(name)));
+    }
+    /**
+     * Display all buttons.
+     */
+    displayAllButtons() {
+        this.#buttons.forEach(button => show(button));
+    }
+    /**
+     * Hide all buttons.
+     */
+    hideAllButtons() {
+        this.#buttons.forEach(button => hide(button));
+    }
+    /**
+     * Reset buttons to their initial state.
+     */
+    resetAllButtons() {
+        this.#params.buttons?.forEach(button => {
+            display(this.#buttons.get(button.name), !button.hidden);
+        });
+    }
+    getButton(name) {
+        return this.#buttons.get(name);
     }
     #setStartDragPos(x, y) {
         if (this.#moveHandle === 0) {
@@ -280,6 +367,16 @@ class CropTool {
         this.#htmlCrop.style.height = `${this.#height + 2 * this.#borderSize}px`;
         this.#htmlToolbar.style.right = `${this.#canvasRect.width - (this.#left + this.#width)}px`;
         this.#htmlToolbar.style.top = `${this.#top}px`;
+    }
+    disableInput() {
+        this.#inputDisabled = true;
+    }
+    enableInput() {
+        this.#inputDisabled = false;
+    }
+    adoptStyleSheet(styleSheet) {
+        this.#initHTML();
+        this.#shadowRoot.adoptedStyleSheets.push(styleSheet);
     }
     addEventListener(type, callback, options) {
         this.#eventTarget.addEventListener(type, callback, options);

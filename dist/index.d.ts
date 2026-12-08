@@ -33,13 +33,58 @@ export declare class CropTool {
     constructor(params?: CropToolParams);
     delete(): void;
     setCanvas(canvas: HTMLCanvasElement): void;
+    /**
+     * Display the crop tool.
+     * @param params An optional object containing the left, top, width and height of the tool.
+     */
     display(params?: {
         left?: number;
         top?: number;
         width?: number;
         height?: number;
+        /** Reset the buttons to their initial state. Default to false. */
+        resetButtons?: boolean;
     }): void;
+    /**
+     * Hide the corp tool.
+     */
     hide(): void;
+    /**
+     * Display a single button.
+     * @param name The name of the button to display, as defined in the buttons option.
+     */
+    displayButton(name: string): void;
+    /**
+     * Hide a single button.
+     * @param name The name of the button to hide, as defined in the buttons option.
+     */
+    hideButton(name: string): void;
+    /**
+     * Display several buttons.
+     * @param names An array containing the names of the button to display, as defined in the buttons option.
+     */
+    displayButtons(names: string[]): void;
+    /**
+     * Hide several buttons.
+     * @param names An array containing the names of the button to hide, as defined in the buttons option.
+     */
+    hideButtons(names: string[]): void;
+    /**
+     * Display all buttons.
+     */
+    displayAllButtons(): void;
+    /**
+     * Hide all buttons.
+     */
+    hideAllButtons(): void;
+    /**
+     * Reset buttons to their initial state.
+     */
+    resetAllButtons(): void;
+    getButton(name: string): HTMLElement | undefined;
+    disableInput(): void;
+    enableInput(): void;
+    adoptStyleSheet(styleSheet: CSSStyleSheet): void;
     addEventListener(type: 'toolbarclick', callback: (evt: CustomEvent<CropToolToolbarEvent>) => void, options?: AddEventListenerOptions | boolean): void;
     addEventListener(type: 'cropend', callback: (evt: CustomEvent<CropToolSizeEvent>) => void, options?: AddEventListenerOptions | boolean): void;
     addEventListener(type: 'cancel', callback: (evt: CustomEvent<CropToolSizeEvent>) => void, options?: AddEventListenerOptions | boolean): void;
@@ -48,8 +93,13 @@ export declare class CropTool {
 }
 
 export declare type CropToolButton = {
-    content: HTMLOrSVGImageElement;
-    action: string;
+    /** Button name. */
+    name: string;
+    /** Button image. */
+    img: HTMLOrSVGImageElement;
+    /** Action associated with this button. This will be used in the toolbarclick event. */
+    /** Hide the button. Default to false. */
+    hidden?: boolean;
 };
 
 export declare interface CropToolEventInit<T = any> extends EventInit {
@@ -68,6 +118,8 @@ export declare type CropToolParams = {
      * Enable default action when the enter button is pressed. Default to true.
      */
     enableEnter?: boolean;
+    adoptStyle?: string;
+    adoptStyleSheet?: CSSStyleSheet;
 };
 
 export declare type CropToolSizeEvent = {
@@ -81,9 +133,9 @@ export declare type CropToolSizeEvent = {
 
 export declare type CropToolToolbarEvent = {
     /**
-     * The action of the clicked button.
+     * The name of the clicked button.
      */
-    action: string;
+    name: string;
 } & CropToolSizeEvent;
 
 export declare function defineRepository(): void;
