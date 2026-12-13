@@ -82,22 +82,31 @@ export class CropTool {
 	#moveHandle = 0;
 	#params: CropToolParams;
 	#canvasRect = new DOMRect();
-	readonly #escapeHandler = (): void => {
+	readonly #escapeHandler = (event: Event): void => {
+		if (this.#hidden) {
+			return;
+		}
 		if (this.#params.enableEscape === false) {
 			return;
 		}
 		this.hide();
 		this.#dispatchSizeEvent('cancel');
+		event.preventDefault();
 	};
-	readonly #enterHandler = (): void => {
+	readonly #enterHandler = (event: Event): void => {
+		if (this.#hidden) {
+			return;
+		}
 		if (this.#params.enableEnter === false) {
 			return;
 		}
 		this.hide();
 		this.#dispatchSizeEvent('enter');
+		event.preventDefault();
 	};
 	#inputDisabled = true;
 	readonly #buttons = new Map<string, HTMLElement>();
+	#hidden = true;
 
 	static {
 		ShortcutHandler.addShortcut('window', 'croptool.escape', 'Escape');
@@ -285,13 +294,15 @@ export class CropTool {
 
 		this.#initHTML();
 		show(this.#htmlElement);
+		this.#hidden = false;
 		this.#updateCanvasSize();
 	}
 
 	/**
-	 * Hide the corp tool.
-	 */
+	 * Hide the crop tool.
+	*/
 	hide(): void {
+		this.#hidden = true;
 		hide(this.#htmlElement);
 	}
 

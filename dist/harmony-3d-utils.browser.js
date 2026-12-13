@@ -266,7 +266,7 @@ class Map2 {
 let messages$1;
 let messagesSet;
 let messagesMap;
-function messageOnce(level, message, max) {
+function messageOnce(level, message, payload, max) {
     if (!messages$1) {
         messages$1 = new Map2();
     }
@@ -276,11 +276,16 @@ function messageOnce(level, message, max) {
     const newCount = messages$1.get(level, message) + 1;
     messages$1.set(level, message, newCount);
     if (newCount <= max) {
-        console[level](message);
+        if (payload !== undefined) {
+            console[level](message, payload);
+        }
+        else {
+            console[level](message);
+        }
     }
 }
-function errorOnce(message, max = 1) {
-    messageOnce('error', message, max);
+function errorOnce(message, payload = {}, max = 1) {
+    messageOnce('error', message, payload, max);
 }
 function messageSet(level, message, value) {
     if (!messagesSet) {
@@ -5468,7 +5473,7 @@ class HTMLHarmonyFilterElement extends HTMLHarmonyElement {
                             ternary: 1,
                         },
                         state: option.value,
-                        $change: (event) => handleChange(),
+                        $change: () => handleChange(),
                     }));
                 }
                 return createElement('button', {
@@ -16669,9 +16674,13 @@ class ShortcutHandler {
             for (const [name, shortcuts] of this.#shortcuts) {
                 for (const shortcut of shortcuts) {
                     if (shortcut.match(context, event)) {
-                        this.#eventTarget.dispatchEvent(new CustomEvent(name, { detail: event }));
-                        event.preventDefault();
-                        event.stopPropagation();
+                        const evt = new CustomEvent(name, { detail: event, cancelable: true });
+                        this.#eventTarget.dispatchEvent(evt);
+                        // If the custom event was prevented, stop propagation of the keydown event and prevent it's default
+                        if (evt.defaultPrevented) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                        }
                     }
                 }
             }
@@ -17046,22 +17055,31 @@ class CropTool {
     #moveHandle = 0;
     #params;
     #canvasRect = new DOMRect();
-    #escapeHandler = () => {
+    #escapeHandler = (event) => {
+        if (this.#hidden) {
+            return;
+        }
         if (this.#params.enableEscape === false) {
             return;
         }
         this.hide();
         this.#dispatchSizeEvent('cancel');
+        event.preventDefault();
     };
-    #enterHandler = () => {
+    #enterHandler = (event) => {
+        if (this.#hidden) {
+            return;
+        }
         if (this.#params.enableEnter === false) {
             return;
         }
         this.hide();
         this.#dispatchSizeEvent('enter');
+        event.preventDefault();
     };
     #inputDisabled = true;
     #buttons = new Map();
+    #hidden = true;
     static {
         ShortcutHandler.addShortcut('window', 'croptool.escape', 'Escape');
         ShortcutHandler.addShortcut('window', 'croptool.enter', 'Enter');
@@ -17225,12 +17243,14 @@ class CropTool {
         }
         this.#initHTML();
         show(this.#htmlElement);
+        this.#hidden = false;
         this.#updateCanvasSize();
     }
     /**
-     * Hide the corp tool.
-     */
+     * Hide the crop tool.
+    */
     hide() {
+        this.#hidden = true;
         hide(this.#htmlElement);
     }
     /**

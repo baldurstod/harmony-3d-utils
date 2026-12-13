@@ -34,22 +34,31 @@ class CropTool {
     #moveHandle = 0;
     #params;
     #canvasRect = new DOMRect();
-    #escapeHandler = () => {
+    #escapeHandler = (event) => {
+        if (this.#hidden) {
+            return;
+        }
         if (this.#params.enableEscape === false) {
             return;
         }
         this.hide();
         this.#dispatchSizeEvent('cancel');
+        event.preventDefault();
     };
-    #enterHandler = () => {
+    #enterHandler = (event) => {
+        if (this.#hidden) {
+            return;
+        }
         if (this.#params.enableEnter === false) {
             return;
         }
         this.hide();
         this.#dispatchSizeEvent('enter');
+        event.preventDefault();
     };
     #inputDisabled = true;
     #buttons = new Map();
+    #hidden = true;
     static {
         ShortcutHandler.addShortcut('window', 'croptool.escape', 'Escape');
         ShortcutHandler.addShortcut('window', 'croptool.enter', 'Enter');
@@ -213,12 +222,14 @@ class CropTool {
         }
         this.#initHTML();
         show(this.#htmlElement);
+        this.#hidden = false;
         this.#updateCanvasSize();
     }
     /**
-     * Hide the corp tool.
-     */
+     * Hide the crop tool.
+    */
     hide() {
+        this.#hidden = true;
         hide(this.#htmlElement);
     }
     /**

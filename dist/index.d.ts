@@ -46,7 +46,7 @@ export declare class CropTool {
         resetButtons?: boolean;
     }): void;
     /**
-     * Hide the corp tool.
+     * Hide the crop tool.
      */
     hide(): void;
     /**
