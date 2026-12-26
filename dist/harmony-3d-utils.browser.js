@@ -124049,12 +124049,12 @@ class Stage {
     static async getTexture(texturePath, def) {
         if (!Stage.#textures.has(texturePath)) {
             const promise = Source1TextureManager.getTextureAsync('tf2', texturePath, 0, false, def, false);
+            Stage.#textures.set(texturePath, promise);
             await promise.then(texture => {
                 if (!texture) {
                     Stage.#textures.delete(texturePath);
                 }
             });
-            Stage.#textures.set(texturePath, promise);
         }
         return await Stage.#textures.get(texturePath) ?? null;
     }
@@ -124329,6 +124329,9 @@ class SelectStage extends Stage {
             const texture = await Stage.getTexture(texturePath);
             if (texture) {
                 lookupNode.setInputTexture(texture);
+            }
+            else {
+                BugReporter$1.reportBug('error', 'Select stage doesn\'t have an input texture ' + texturePath);
             }
             //(lookupNode as any).texturePath = texturePath;
             lookupNode.invalidate();

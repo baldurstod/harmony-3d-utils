@@ -143,12 +143,12 @@ export class Stage {
 	static async getTexture(texturePath: string, def?: Texture): Promise<Texture | null> {
 		if (!Stage.#textures.has(texturePath)) {
 			const promise = Source1TextureManager.getTextureAsync('tf2', texturePath, 0, false, def, false);
+			Stage.#textures.set(texturePath, promise);
 			await promise.then(texture => {
 				if (!texture) {
 					Stage.#textures.delete(texturePath);
 				}
 			});
-			Stage.#textures.set(texturePath, promise);
 		}
 		return await Stage.#textures.get(texturePath) ?? null;
 	}

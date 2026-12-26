@@ -1,4 +1,5 @@
 import { Node, NodeEventType, NodeImageEditor, NodeParamChangedEvent, NodeParamOrigin, TextureLookup } from 'harmony-3d';
+import { BugReporter } from 'harmony-utils';
 import { Stage } from './stage';
 
 export const TEXTURE_LOOKUP_NODE = 'texture lookup';
@@ -28,6 +29,8 @@ export class SelectStage extends Stage {
 			const texture = await Stage.getTexture(texturePath);
 			if (texture) {
 				lookupNode.setInputTexture(texture);
+			} else {
+				BugReporter.reportBug('error', 'Select stage doesn\'t have an input texture ' + texturePath);
 			}
 			//(lookupNode as any).texturePath = texturePath;
 			lookupNode.invalidate();

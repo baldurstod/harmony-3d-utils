@@ -1,6 +1,6 @@
 import { ShortcutHandler, loadScript, loadScripts, PersistentStorage } from 'harmony-browser-utils';
 import { createShadowRoot, createElement, hide, show, display, I18n, defineHarmonyInfoBox, defineHarmonyTab, defineHarmonyTabGroup, updateElement, shadowRootStyle, cloneEvent } from 'harmony-ui';
-import { MyEventTarget, StaticEventTarget } from 'harmony-utils';
+import { MyEventTarget, BugReporter, StaticEventTarget } from 'harmony-utils';
 import { Graphics, TextureManager, Color, NodeParamOrigin, Source1TextureManager, NodeEventType, DEG_TO_RAD, DEFAULT_TEXTURE_SIZE, NodeImageEditor, AnimatedTexture, NodeImageEditorGui, Source1MaterialManager, TimelineElementType } from 'harmony-3d';
 import { WarpaintDefinitions, getLegacyWarpaint, UniformRandomStream } from 'harmony-tf2-utils';
 import { vec2 } from 'gl-matrix';
@@ -943,12 +943,12 @@ class Stage {
     static async getTexture(texturePath, def) {
         if (!Stage.#textures.has(texturePath)) {
             const promise = Source1TextureManager.getTextureAsync('tf2', texturePath, 0, false, def, false);
+            Stage.#textures.set(texturePath, promise);
             await promise.then(texture => {
                 if (!texture) {
                     Stage.#textures.delete(texturePath);
                 }
             });
-            Stage.#textures.set(texturePath, promise);
         }
         return await Stage.#textures.get(texturePath) ?? null;
     }
@@ -1080,6 +1080,9 @@ class SelectStage extends Stage {
             const texture = await Stage.getTexture(texturePath);
             if (texture) {
                 lookupNode.setInputTexture(texture);
+            }
+            else {
+                BugReporter.reportBug('error', 'Select stage doesn\'t have an input texture ' + texturePath);
             }
             //(lookupNode as any).texturePath = texturePath;
             lookupNode.invalidate();
