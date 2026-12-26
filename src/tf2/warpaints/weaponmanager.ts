@@ -1,5 +1,6 @@
 import { Material, Source1MaterialManager, Source1ModelInstance, Source1TextureManager } from 'harmony-3d';
-import { WarpaintDefinitions } from 'harmony-tf2-utils';
+import { Tf2ItemId, WarpaintDefinitions } from 'harmony-tf2-utils';
+import { JSONObject } from 'harmony-types';
 import { createElement } from 'harmony-ui';
 import { StaticEventTarget } from 'harmony-utils';
 import { CombinePaintResult, TextureCombiner } from './texturecombiner';
@@ -15,7 +16,7 @@ const definitionsPerType = {
 */
 
 export interface WeaponManagerItem {
-	id: string;
+	id: Tf2ItemId;
 	warpaintId: number;
 	warpaintWear: number;
 	warpaintSeed: bigint;
@@ -71,12 +72,12 @@ export class WeaponManager extends StaticEventTarget {
 		const definitions = await WarpaintDefinitions.getWarpaintDefinitions();
 		if (definitions) {
 			this.#protoElements = definitions;
-			const warpaintDefinitions = definitions[9];
+			const warpaintDefinitions = definitions[9] as JSONObject;
 			for (const warpaintDefId in warpaintDefinitions) {
-				const definition = warpaintDefinitions[warpaintDefId];
-				const token = this.protoDefs ? this.protoDefs[(definition.locDesctoken ?? definition.loc_desctoken)] || (definition.locDesctoken ?? definition.loc_desctoken) : (definition.locDesctoken ?? definition.loc_desctoken);
+				const definition = warpaintDefinitions[warpaintDefId] as JSONObject;
+				const token = this.protoDefs ? this.protoDefs[(definition.locDesctoken as string ?? definition.loc_desctoken as string)] || (definition.locDesctoken ?? definition.loc_desctoken) : (definition.locDesctoken ?? definition.loc_desctoken);
 
-				this.#addWarpaint(definition, token);
+				this.#addWarpaint(definition, token as string);
 			}
 		}
 	}
@@ -205,7 +206,7 @@ export class WeaponManager extends StaticEventTarget {
 			this.currentItem = this.#itemQueue.shift();
 			const ci = this.currentItem!;
 
-			const textureName = `#warpaint_${ci.id.replace(/\~\d+/, '')}_${ci.warpaintId}_${ci.warpaintWear}_${ci.warpaintSeed}_${ci.team}_${ci.textureSize ?? ''}`;
+			const textureName = `#warpaint_${String(ci.id).replace(/\~\d+/, '')}_${ci.warpaintId}_${ci.warpaintWear}_${ci.warpaintSeed}_${ci.team}_${ci.textureSize ?? ''}`;
 
 			const existingTexture = Source1TextureManager.getInternalTexture(ci.model?.sourceModel.repository ?? '', textureName, 0/*, false*/);
 			if (existingTexture) {
@@ -221,7 +222,7 @@ export class WeaponManager extends StaticEventTarget {
 			//const { /*name: textureName,*/ texture } = Source1TextureManager.addInternalTexture(ci.model?.sourceModel.repository ?? '', textureName);
 			if (ci.warpaintId !== undefined) {
 				this.dispatchEvent(new CustomEvent<WeaponManagerItem>(WeaponManagerEvents.Started, { detail: ci }));
-				const promise = TextureCombiner.combinePaint(ci.warpaintId, ci.warpaintWear, ci.id.replace(/\~\d+/, ''), /*textureName, texture.getFrame(0)!, */ci.team, ci.warpaintSeed, ci.updatePreview, ci.textureSize);
+				const promise = TextureCombiner.combinePaint(ci.warpaintId, ci.warpaintWear, String(ci.id).replace(/\~\d+/, ''), /*textureName, texture.getFrame(0)!, */ci.team, ci.warpaintSeed, ci.updatePreview, ci.textureSize);
 				//this._textureCombiner.nodeImageEditor.setOutputTextureName(textureName);
 				await promise.then(async (result: CombinePaintResult | null) => {
 					const texture = result?.texture;

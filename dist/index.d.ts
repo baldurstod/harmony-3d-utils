@@ -11,6 +11,7 @@ import { RepositoryFilter } from 'harmony-3d';
 import { Source1ModelInstance } from 'harmony-3d';
 import { StaticEventTarget } from 'harmony-utils';
 import { Texture } from 'harmony-3d';
+import { Tf2ItemId } from 'harmony-tf2-utils';
 import { Timeline } from 'harmony-3d';
 import { UniformRandomStream } from 'harmony-tf2-utils';
 
@@ -279,7 +280,7 @@ export declare enum WeaponManagerEvents {
 }
 
 export declare interface WeaponManagerItem {
-    id: string;
+    id: Tf2ItemId;
     warpaintId: number;
     warpaintWear: number;
     warpaintSeed: bigint;

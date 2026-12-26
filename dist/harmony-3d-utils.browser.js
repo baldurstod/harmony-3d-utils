@@ -124065,10 +124065,12 @@ class Stage {
 
 var Tf2Team;
 (function (Tf2Team) {
-    Tf2Team[Tf2Team["RED"] = 0] = "RED";
-    Tf2Team[Tf2Team["BLU"] = 1] = "BLU";
+    Tf2Team[Tf2Team["None"] = -1] = "None";
+    Tf2Team[Tf2Team["Red"] = 0] = "Red";
+    Tf2Team[Tf2Team["Blu"] = 1] = "Blu";
 })(Tf2Team || (Tf2Team = {}));
 
+// TODO: move this to https://github.com/baldurstod/loadout
 const legacyWarpaints = new Map();
 function getLegacyWarpaint(id) {
     return legacyWarpaints.get(id) ?? id;
@@ -124183,9 +124185,14 @@ class WarpaintDefinitions {
         return this.warpaintDefinitionsPromise;
     }
     static setWarpaintDefinitions(warpaintDefinitions) {
-        this.warpaintDefinitionsPromise = new Promise(async (resolve) => {
-            resolve(warpaintDefinitions);
-        });
+        if (warpaintDefinitions) {
+            this.warpaintDefinitionsPromise = new Promise(async (resolve) => {
+                resolve(warpaintDefinitions);
+            });
+        }
+        else {
+            this.warpaintDefinitionsPromise = null;
+        }
     }
     static async getDefinition(cMsgProtoDefID) {
         let warpaintDefinitions = await this.getWarpaintDefinitions();
@@ -125094,7 +125101,7 @@ class WeaponManager extends StaticEventTarget$1 {
         if (!this.currentItem && this.#itemQueue.length) {
             this.currentItem = this.#itemQueue.shift();
             const ci = this.currentItem;
-            const textureName = `#warpaint_${ci.id.replace(/\~\d+/, '')}_${ci.warpaintId}_${ci.warpaintWear}_${ci.warpaintSeed}_${ci.team}_${ci.textureSize ?? ''}`;
+            const textureName = `#warpaint_${String(ci.id).replace(/\~\d+/, '')}_${ci.warpaintId}_${ci.warpaintWear}_${ci.warpaintSeed}_${ci.team}_${ci.textureSize ?? ''}`;
             const existingTexture = Source1TextureManager.getInternalTexture(ci.model?.sourceModel.repository ?? '', textureName, 0 /*, false*/);
             if (existingTexture) {
                 ci.model?.setMaterialParam('WeaponSkin', textureName);
@@ -125107,7 +125114,7 @@ class WeaponManager extends StaticEventTarget$1 {
             //const { /*name: textureName,*/ texture } = Source1TextureManager.addInternalTexture(ci.model?.sourceModel.repository ?? '', textureName);
             if (ci.warpaintId !== undefined) {
                 this.dispatchEvent(new CustomEvent(WeaponManagerEvents.Started, { detail: ci }));
-                const promise = TextureCombiner.combinePaint(ci.warpaintId, ci.warpaintWear, ci.id.replace(/\~\d+/, ''), /*textureName, texture.getFrame(0)!, */ ci.team, ci.warpaintSeed, ci.updatePreview, ci.textureSize);
+                const promise = TextureCombiner.combinePaint(ci.warpaintId, ci.warpaintWear, String(ci.id).replace(/\~\d+/, ''), /*textureName, texture.getFrame(0)!, */ ci.team, ci.warpaintSeed, ci.updatePreview, ci.textureSize);
                 //this._textureCombiner.nodeImageEditor.setOutputTextureName(textureName);
                 await promise.then(async (result) => {
                     const texture = result?.texture;
