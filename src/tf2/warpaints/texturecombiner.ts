@@ -1,6 +1,6 @@
 import { vec2 } from 'gl-matrix';
 import { AnimatedTexture, DEFAULT_TEXTURE_SIZE, IntArrayNode, Node, NodeEventType, NodeImageEditor, NodeParamChangedEvent, NodeParamOrigin, Texture, TextureLookup } from 'harmony-3d';
-import { getLegacyWarpaint, UniformRandomStream, WarpaintDefinitions } from 'harmony-tf2-utils';
+import { getLegacyWarpaint, Tf2ItemId, UniformRandomStream, WarpaintDefinitions } from 'harmony-tf2-utils';
 import { ApplyStickerStage, Sticker } from './stages/applysticker';
 import { CombineStage } from './stages/combine';
 import { Range } from './stages/parameters';
@@ -15,7 +15,7 @@ export const TextureCombinerEventTarget = new EventTarget();
 export type WarpaintDoneEvent = {
 	warpaintDefId: number,
 	wearLevel: number,
-	weaponDefIndex: string,
+	weaponDefIndex: Tf2ItemId,
 	//outputTextureName: string,
 	//outputTexture: Texture,
 	seed: bigint,
@@ -57,7 +57,7 @@ export class TextureCombiner {
 		return WarpaintDefinitions.getDefinition(CMsgProtoDefID);
 	}
 
-	static async combinePaint(warpaintDefId: number, wearLevel: number, weaponDefIndex: string/*, outputTextureName: string, outputTexture: Texture*/, team: number, seed = 0n, updatePreview: boolean, textureSize = this.#textureSize): Promise<CombinePaintResult | null> {
+	static async combinePaint(warpaintDefId: number, wearLevel: number, weaponDefIndex: Tf2ItemId/*, outputTextureName: string, outputTexture: Texture*/, team: number, seed = 0n, updatePreview: boolean, textureSize = this.#textureSize): Promise<CombinePaintResult | null> {
 		this.#lookupNodes = new Map();
 
 		const combinePaintFunction = async (resolve: (value: CombinePaintResult | null) => void): Promise<void> => {

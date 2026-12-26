@@ -232,7 +232,7 @@ export declare class TextureCombiner {
     static variables: any;
     static setTextureSize(textureSize: number): void;
     static _getDefindex(CMsgProtoDefID: any): Promise<any>;
-    static combinePaint(warpaintDefId: number, wearLevel: number, weaponDefIndex: string, team: number, seed: bigint | undefined, updatePreview: boolean, textureSize?: number): Promise<CombinePaintResult | null>;
+    static combinePaint(warpaintDefId: number, wearLevel: number, weaponDefIndex: Tf2ItemId, team: number, seed: bigint | undefined, updatePreview: boolean, textureSize?: number): Promise<CombinePaintResult | null>;
 }
 
 export declare const TextureCombinerEventTarget: EventTarget;
@@ -240,7 +240,7 @@ export declare const TextureCombinerEventTarget: EventTarget;
 export declare type WarpaintDoneEvent = {
     warpaintDefId: number;
     wearLevel: number;
-    weaponDefIndex: string;
+    weaponDefIndex: Tf2ItemId;
     seed: bigint;
     node: Node_2;
 };
