@@ -1771,7 +1771,6 @@ class WeaponManager extends StaticEventTarget {
     }
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static #addWeapon(warpaint, weaponPaint, weapon, defindex, itemDefinitionIndex, descToken) {
-        //let wep = this.itemsDef?.[itemDefinitionIndex] || this.itemsDef?.[itemDefinitionIndex + '~0'] ;
         const wep = { name: weapon };
         if (wep) {
             let weaponDiv = this.containerPerWeapon[wep.name];
@@ -1855,7 +1854,7 @@ class WeaponManager extends StaticEventTarget {
         if (!this.currentItem && this.#itemQueue.length) {
             this.currentItem = this.#itemQueue.shift();
             const ci = this.currentItem;
-            const textureName = `#warpaint_${String(ci.id).replace(/\~\d+/, '')}_${ci.warpaintId}_${ci.warpaintWear}_${ci.warpaintSeed}_${ci.team}_${ci.textureSize ?? ''}`;
+            const textureName = `#warpaint_${ci.id}_${ci.warpaintId}_${ci.warpaintWear}_${ci.warpaintSeed}_${ci.team}_${ci.textureSize ?? ''}`;
             const existingTexture = Source1TextureManager.getInternalTexture(ci.model?.sourceModel.repository ?? '', textureName, 0 /*, false*/);
             if (existingTexture) {
                 ci.model?.setMaterialParam('WeaponSkin', textureName);

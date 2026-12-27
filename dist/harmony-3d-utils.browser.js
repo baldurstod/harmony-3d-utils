@@ -186,7 +186,7 @@ let Color$1 = class Color {
  * Map2 holds a key-key-value triplet using an underlying Map
  * Any value can be used as either keys or value
  */
-class Map2 {
+let Map2$1 = class Map2 {
     #map = new Map();
     constructor(source) {
         if (source) {
@@ -261,20 +261,20 @@ class Map2 {
             },
         };
     }
-}
+};
 
-let messages$1;
+let messages$2;
 let messagesSet;
 let messagesMap;
-function messageOnce(level, message, payload, max) {
-    if (!messages$1) {
-        messages$1 = new Map2();
+function messageOnce$1(level, message, payload, max) {
+    if (!messages$2) {
+        messages$2 = new Map2$1();
     }
-    if (!messages$1.has(level, message)) {
-        messages$1.set(level, message, 0);
+    if (!messages$2.has(level, message)) {
+        messages$2.set(level, message, 0);
     }
-    const newCount = messages$1.get(level, message) + 1;
-    messages$1.set(level, message, newCount);
+    const newCount = messages$2.get(level, message) + 1;
+    messages$2.set(level, message, newCount);
     if (newCount <= max) {
         if (payload !== undefined) {
             console[level](message, payload);
@@ -284,12 +284,12 @@ function messageOnce(level, message, payload, max) {
         }
     }
 }
-function errorOnce(message, payload = {}, max = 1) {
-    messageOnce('error', message, payload, max);
+function errorOnce$1(message, payload = {}, max = 1) {
+    messageOnce$1('error', message, payload, max);
 }
 function messageSet(level, message, value) {
     if (!messagesSet) {
-        messagesSet = new Map2();
+        messagesSet = new Map2$1();
     }
     let s = messagesSet.get(level, message);
     if (!s) {
@@ -310,7 +310,7 @@ function infoSet(message, value) {
 }
 function messageMap(level, message, key, value) {
     if (!messagesMap) {
-        messagesMap = new Map2();
+        messagesMap = new Map2$1();
     }
     let s = messagesMap.get(level, message);
     if (!s) {
@@ -1388,7 +1388,7 @@ class HarmonyInput extends MyEventTarget {
             });
         }
         else {
-            errorOnce('unhandled type ' + typeof i18n + i18n);
+            errorOnce$1('unhandled type ' + typeof i18n + i18n);
         }
     }
     setDisabled(disabled) {
@@ -1519,7 +1519,7 @@ class HarmonyTab extends MyEventTarget {
             });
         }
         else {
-            errorOnce('unhandled type ' + typeof i18n + i18n);
+            errorOnce$1('unhandled type ' + typeof i18n + i18n);
         }
         show(this.#htmlTitle);
     }
@@ -2269,7 +2269,7 @@ class HarmonyPanel {
             });
         }
         else {
-            errorOnce('unhandled type ' + typeof i18n + i18n);
+            errorOnce$1('unhandled type ' + typeof i18n + i18n);
         }
         show(this.#htmlHeader);
     }
@@ -6272,7 +6272,7 @@ class HTMLHarmonyPanelElement extends HTMLElement {
             this.#setTitleI18n(i18n);
         }
         else {
-            errorOnce('unhandled type ' + typeof i18n + i18n);
+            errorOnce$1('unhandled type ' + typeof i18n + i18n);
         }
         show(this.#htmlHeader);
     }
@@ -15790,6 +15790,95 @@ NotificationsPlacement.TopRight;
 new EventTarget();
 
 /**
+ * Map2 holds a key-key-value triplet using an underlying Map
+ * Any value can be used as either keys or value
+ */
+class Map2 {
+    #map = new Map();
+    clear() {
+        this.#map.clear();
+    }
+    delete(key1, key2) {
+        return this.#map.get(key1)?.delete(key2) ?? false;
+    }
+    forEach(callbackfn, thisArg) {
+        this.#map.forEach((value, key1) => {
+            value.forEach((value, key2) => callbackfn.call(thisArg, value, key1, key2, this));
+        });
+    }
+    get(key1, key2) {
+        return this.#map.get(key1)?.get(key2);
+    }
+    getMap() {
+        return this.#map;
+    }
+    getSubMap(key1) {
+        return this.#map.get(key1);
+    }
+    has(key1, key2) {
+        return this.#map.get(key1)?.has(key2) ?? false;
+    }
+    set(key1, key2, value) {
+        if (!this.#map.has(key1)) {
+            this.#map.set(key1, new Map());
+        }
+        this.#map.get(key1).set(key2, value);
+        return this;
+    }
+    get size() {
+        let size = 0;
+        for (const [, m] of this.#map) {
+            size += m.size;
+        }
+        return size;
+    }
+    [Symbol.iterator] = () => {
+        const iterator1 = this.#map.entries();
+        let iterator2 = null;
+        let current1;
+        const next = () => {
+            if (iterator2 == null) {
+                current1 = iterator1.next();
+                if (current1.done) {
+                    return { done: true };
+                }
+                iterator2 = current1.value[1].entries();
+            }
+            const current2 = iterator2.next();
+            if (current2.done) {
+                iterator2 = null;
+                return next();
+            }
+            return { value: [current1.value[0], current2.value[0], current2.value[1]], done: false };
+        };
+        return {
+            next: next,
+            [Symbol.iterator]() {
+                return this;
+            },
+        };
+    };
+}
+
+let messages$1;
+function messageOnce(level, message, max) {
+    if (!messages$1) {
+        messages$1 = new Map2();
+    }
+    if (!messages$1.has(level, message)) {
+        messages$1.set(level, message, 0);
+    }
+    const newCount = messages$1.get(level, message) + 1;
+    messages$1.set(level, message, newCount);
+    if (newCount <= max) {
+        console[level](message);
+    }
+}
+function errorOnce(message, max = 1) {
+    messageOnce('error', message, max);
+}
+
+/**
  * Set2 holds a key-key pair using an underlying Set
  * Any value can be used as either keys
  */
@@ -16013,13 +16102,13 @@ class OptionsManager {
             return;
         }
         const name = option.name.toLowerCase();
-        const type = option.type;
+        const type = option.type /*TODO; check value*/;
         const defaultValue = option.default;
         const datalist = option.datalist;
         const editable = option.editable;
         const context = option.context;
         const protec = option.protected;
-        const dv = this.#defaultValues.get(name) || { name: '', editable: true, type: '' };
+        const dv = this.#defaultValues.get(name) || { name: '', editable: true, type: 'string' };
         this.#defaultValues.set(name, dv);
         dv.name = name;
         if (type !== undefined) {
@@ -16330,7 +16419,7 @@ class OptionsManager {
         return htmlRow;
     }
     static #populateMapOptionRow(option) {
-        const htmlRow = createElement('tbody', { innerHTML: `<td></td><td colspan="3">${option.name}</td>` });
+        const htmlRow = createElement('tbody', { innerHTML: `<td></td><td colspan='3'>${option.name}</td>` });
         const userValue = this.getItem(option.name);
         if (userValue && typeof userValue === 'object') {
             for (const key in userValue) {
@@ -16448,14 +16537,16 @@ class OptionsManager {
                     }
                 });
                 break;
-            case 'object':
-                htmlElement = createElement('input', {
-                    value: JSON.stringify(value),
-                    events: {
-                        change: (event) => { this.setItem(optionName, JSON.parse(event.target.value)); showHideResetButton(); }
-                    }
-                });
-                break;
+            /*
+        case 'object':
+            htmlElement = createElement('input', {
+                value: JSON.stringify(value),
+                events: {
+                    change: (event: Event) => { this.setItem(optionName, JSON.parse((event.target as HTMLInputElement).value) as OptionValue); showHideResetButton(); }
+                }
+            });
+            break;
+            */
             case 'boolean':
                 htmlElement = createElement('input', {
                     type: 'checkbox',
@@ -16560,6 +16651,7 @@ class OptionsManager {
             case 'string':
             case 'color':
             default:
+                errorOnce('Unsupported option type: ' + option.type);
                 htmlElement = createElement('input', {
                     value: value,
                     events: {
@@ -43008,7 +43100,7 @@ class ShaderManager {
                 this.addSource(type, name, source);
             }
             else {
-                errorOnce('Shader not found: ' + name);
+                errorOnce$1('Shader not found: ' + name);
             }
         }
         const customSource = this.#customShaderList.get(name);
@@ -47232,7 +47324,7 @@ class Mesh extends Entity {
     #pipelineLayout;
     #materialUpdateVersion = -1;
     #materialDefinesVersion = -1;
-    #webGpuGroups = new Map2();
+    #webGpuGroups = new Map2$1();
     #webGpuShaderSource;
     dirty = false;
     #dirtyBuffers = false;
@@ -47636,7 +47728,7 @@ function getBindGroupLayouts(groups, compute) {
 }
 const tempViewProjectionMatrix$2 = create$5();
 let pickedPrimitive;
-const uniformBuffers = new Map2();
+const uniformBuffers = new Map2$1();
 function populateBindGroups(shaderModule, groups, material, object, camera, uniforms, context, isCompute) {
     if (!shaderModule.reflection) {
         return;
@@ -47694,7 +47786,7 @@ function populateBindGroups(shaderModule, groups, material, object, camera, unif
                                     bufferSource = new Float32Array([subUniform]);
                                     break;
                                 default:
-                                    errorOnce(`unknwon type: ${member.type.name} for member: ${member.name} for uniform ${uniform.name}in ${material.getShaderSource() + '.wgsl'}`);
+                                    errorOnce$1(`unknwon type: ${member.type.name} for member: ${member.name} for uniform ${uniform.name}in ${material.getShaderSource() + '.wgsl'}`);
                                     break;
                             }
                         }
@@ -47797,7 +47889,7 @@ function populateBindGroups(shaderModule, groups, material, object, camera, unif
                     device.queue.writeBuffer(uniformBuffer, 0, arrayUniform /*TODO: actually check the value type*/);
                 }
                 else {
-                    errorOnce('unknwon array uniform ' + uniform.name);
+                    errorOnce$1('unknwon array uniform ' + uniform.name);
                 }
             }
         }
@@ -47847,7 +47939,7 @@ function populateBindGroups(shaderModule, groups, material, object, camera, unif
                             }
                             break;
                         default:
-                            errorOnce(`unknwon uniform type: ${uniform.type.name} for uniform ${uniform.name} in ${material.getShaderSource() + '.wgsl'}`);
+                            errorOnce$1(`unknwon uniform type: ${uniform.type.name} for uniform ${uniform.name} in ${material.getShaderSource() + '.wgsl'}`);
                             break;
                     }
                 }
@@ -47870,7 +47962,7 @@ function populateBindGroups(shaderModule, groups, material, object, camera, unif
                                         buffer = new Uint32Array(format.size);
                                         break;
                                     default:
-                                        errorOnce(`unknwon uniform type: ${format.name} for uniform ${uniform.name} in ${material.getShaderSource() + '.wgsl'}`);
+                                        errorOnce$1(`unknwon uniform type: ${format.name} for uniform ${uniform.name} in ${material.getShaderSource() + '.wgsl'}`);
                                         break;
                                 }
                                 if (buffer) {
@@ -47908,7 +48000,7 @@ function populateBindGroups(shaderModule, groups, material, object, camera, unif
                         groups.set(shaderTexture.group, shaderTexture.binding, { texture, viewDimension: getViewDimension(shaderTexture) });
                     }
                     else {
-                        errorOnce(`unknwon texture ${shaderTexture.name} in ${material.getShaderSource() + '.wgsl'}`);
+                        errorOnce$1(`unknwon texture ${shaderTexture.name} in ${material.getShaderSource() + '.wgsl'}`);
                     }
                 }
                 break;
@@ -47939,7 +48031,7 @@ function populateBindGroups(shaderModule, groups, material, object, camera, unif
                         groups.set(shaderSampler.group, shaderSampler.binding, { sampler });
                     }
                     else {
-                        errorOnce(`unknwon sampler ${shaderSampler.name} in ${material.getShaderSource() + '.wgsl'}`);
+                        errorOnce$1(`unknwon sampler ${shaderSampler.name} in ${material.getShaderSource() + '.wgsl'}`);
                     }
                 }
                 break;
@@ -47971,7 +48063,7 @@ function populateBindGroups(shaderModule, groups, material, object, camera, unif
                 access = 'read-write';
                 break;
             default:
-                errorOnce(`Unknown storage access type ${storage.type.access}`);
+                errorOnce$1(`Unknown storage access type ${storage.type.access}`);
                 break;
         }
         switch (storage.name) {
@@ -48146,7 +48238,7 @@ function populateBindGroups(shaderModule, groups, material, object, camera, unif
                             groups.set(storage.group, storage.binding, { buffer: storageBuffer.buffer, bufferType, access, visibility });
                         }
                         else {
-                            errorOnce(`unknwon storage ${storage.name} in ${material.getShaderSource() + '.wgsl'}`);
+                            errorOnce$1(`unknwon storage ${storage.name} in ${material.getShaderSource() + '.wgsl'}`);
                         }
                     }
                 }
@@ -48199,7 +48291,7 @@ function writeStruct(queue, buffer, members, struct, baseOffset) {
                 writePrimitive(queue, buffer, member.type.name, structValue, baseOffset + member.offset);
             }
             else {
-                errorOnce(`Primitive value is ${structValue} in writeStruct for member ${member.name}`);
+                errorOnce$1(`Primitive value is ${structValue} in writeStruct for member ${member.name}`);
             }
         }
     }
@@ -49631,7 +49723,7 @@ class Texture {
             glContext.bindTexture(target, null);
         }
         else {
-            errorOnce('TODO: Code setParameters for webgpu');
+            errorOnce$1('TODO: Code setParameters for webgpu');
         }
     }
     /**
@@ -49664,7 +49756,7 @@ class Texture {
             glContext.bindTexture(target, null);
         }
         else {
-            errorOnce('TODO: Code generateMipmap for webgpu');
+            errorOnce$1('TODO: Code generateMipmap for webgpu');
         }
     }
     clone() {
@@ -50470,7 +50562,7 @@ class RayTracingPass extends Pass {
     }
     render(readBuffer, writeBuffer, renderToScreen, delta, context) {
         if (Graphics$1.isWebGLAny) {
-            errorOnce('RayTracingPass is unavailable for webgl');
+            errorOnce$1('RayTracingPass is unavailable for webgl');
         }
         else {
             if (this.material) {
@@ -52221,7 +52313,7 @@ class TranslationControl extends Entity {
                 lerp$5(parent._position, this.#startPoint, this.#endPoint, this.#amount);
                 break;
             default:
-                errorOnce(`Code this mode:${this.#mode}`);
+                errorOnce$1(`Code this mode:${this.#mode}`);
         }
     }
     buildContextMenu() {
@@ -55105,7 +55197,7 @@ class ForwardRenderer {
             }
         }
         else {
-            errorOnce(`WebGL program is invalid: ${material.getShaderSource()}`);
+            errorOnce$1(`WebGL program is invalid: ${material.getShaderSource()}`);
         }
     }
     #setupLights(renderList, camera, program, viewMatrix) {
@@ -55298,7 +55390,7 @@ class ForwardRenderer {
         this.#defines.delete(define);
     }
     compute() {
-        errorOnce('compute unavailable for webgl');
+        errorOnce$1('compute unavailable for webgl');
     }
 }
 function getDefinesAsString(meshOrMaterial) {
@@ -55330,7 +55422,7 @@ class WebGPURenderer {
     #renderList = new RenderList();
     #shadowMap = new ShadowMap();
     #frame = 0;
-    #materialsShaderModule = new Map2();
+    #materialsShaderModule = new Map2$1();
     #toneMapping = ToneMapping.None;
     #toneMappingExposure = 1.;
     #defines = new Map();
@@ -55854,7 +55946,7 @@ class WebGPURenderer {
             reflection = new _t(source);
         }
         catch (e) {
-            errorOnce(`failed to reflect wgsl shader ${shaderName} ${e}`);
+            errorOnce$1(`failed to reflect wgsl shader ${shaderName} ${e}`);
         }
         const attributes = new Map();
         if (reflection) {
@@ -62723,7 +62815,7 @@ class ChoreographiesManager {
     static #playing = true;
     static #choreographies = new Set();
     static #sceneImage;
-    static #vcds = new Map2();
+    static #vcds = new Map2$1();
     static async init(repositoryName, fileName) {
         if (!this.#sceneImage) {
             this.#sceneImage = new Promise(resolve => {
@@ -69462,7 +69554,7 @@ function cleanSource1MaterialName(name) {
 }
 class Source1MaterialManager {
     static #fileListPerRepository = new Map(); // TODO: use a Map2
-    static #materialList = new Map2();
+    static #materialList = new Map2$1();
     static #materialList2 = new Set();
     static #materialListPerRepository = {};
     static fallbackRepository = '';
@@ -69595,7 +69687,7 @@ class Source1MaterialManager {
 
 class Source1ModelManager {
     static #modelListPerRepository = new Map();
-    static #modelsPerRepository = new Map2();
+    static #modelsPerRepository = new Map2$1();
     static async #createModel(repositoryName, fileName) {
         let promise = this.#modelsPerRepository.get(repositoryName, fileName);
         if (promise) {
@@ -77315,7 +77407,7 @@ function getWebGPUData(imageFormat, data) {
             break;
         case ImageFormat.RGB565:
             // TODO: handle this case. No test data yet
-            errorOnce('Code getWebGPUData for IMAGE_FORMAT_RGB565');
+            errorOnce$1('Code getWebGPUData for IMAGE_FORMAT_RGB565');
             break;
         case ImageFormat.Bc1:
         case ImageFormat.Bc2:
@@ -77324,7 +77416,7 @@ function getWebGPUData(imageFormat, data) {
             // Do nothing, return the data as is
             return data;
         default:
-            errorOnce(`unsupported image format in getWebGPUData: ${imageFormat}`);
+            errorOnce$1(`unsupported image format in getWebGPUData: ${imageFormat}`);
             return data;
     }
     let rgba;
@@ -77356,7 +77448,7 @@ function getWebGPUFormat(imageFormat, srgb) {
         case ImageFormat.Bc3:
             return srgb ? 'bc3-rgba-unorm-srgb' : 'bc3-rgba-unorm';
         default:
-            errorOnce(`getWebGPUFormat: unknown format: ${imageFormat}`);
+            errorOnce$1(`getWebGPUFormat: unknown format: ${imageFormat}`);
             break;
     }
     return 'rgba8unorm';
@@ -77402,7 +77494,7 @@ function getWebGPUBytesPerRow(imageFormat, width) {
             // TODO: check the result
             return width * 4;
         default:
-            errorOnce(`WebGPU: unknown vtf format: ${imageFormat}`);
+            errorOnce$1(`WebGPU: unknown vtf format: ${imageFormat}`);
             return width * 4;
     }
 }
@@ -77896,7 +77988,7 @@ class Source1Vtf {
                 case IMAGE_FORMAT_DXT5:
                     return srgb ? 'bc3-rgba-unorm-srgb' : 'bc3-rgba-unorm';
                 default:
-                    errorOnce('WebGPU: unknown vtf format ' + this.highResImageFormat);
+                    errorOnce$1('WebGPU: unknown vtf format ' + this.highResImageFormat);
                     return 'bc3-rgba-unorm';
             }
         }
@@ -77947,7 +78039,7 @@ class Source1Vtf {
                 // TODO: check the result
                 return width * 4;
             default:
-                errorOnce('WebGPU: unknown vtf format ' + this.highResImageFormat);
+                errorOnce$1('WebGPU: unknown vtf format ' + this.highResImageFormat);
                 return width * 4;
         }
     }
@@ -78152,7 +78244,7 @@ function vtfToImageFormat(vtfImageFormat) {
         return format;
     }
     else {
-        errorOnce(`missing image format: ${vtfImageFormat} in vtfToImageFormat`);
+        errorOnce$1(`missing image format: ${vtfImageFormat} in vtfToImageFormat`);
         return ImageFormat.Unknown;
     }
 }
@@ -78601,8 +78693,8 @@ function cleanupPath(path) {
     return path.toLowerCase();
 }
 class Source1TextureManagerClass {
-    #texturesList = new Map2();
-    #vtfList = new Map2();
+    #texturesList = new Map2$1();
+    #vtfList = new Map2$1();
     #defaultTexture = new AnimatedTexture();
     #defaultTextureCube = new AnimatedTexture();
     fallbackRepository = '';
@@ -78781,7 +78873,7 @@ class ProxyManager {
         proxyName = proxyName.toLowerCase();
         const proxy = this.#proxyList[proxyName];
         if (!proxy) {
-            errorOnce('Proxy no found: ' + proxyName);
+            errorOnce$1('Proxy no found: ' + proxyName);
             return null;
         }
         return new proxy();
@@ -83060,7 +83152,7 @@ class PositionOnModelRandom extends Source1ParticleOperator {
         const directionBias = this.getParameter('direction bias');
         const hitboxScale = this.getParameter('hitbox scale');
         if (forceInModel > 15) {
-            errorOnce(`forceInModel > 15 ${forceInModel}`);
+            errorOnce$1(`forceInModel > 15 ${forceInModel}`);
             particle.die();
             return;
         }
@@ -94727,7 +94819,7 @@ class Source2Model {
 
 var _a$3;
 class Source2ModelLoader {
-    static #loadPromisesPerRepo = new Map2;
+    static #loadPromisesPerRepo = new Map2$1;
     static defaultMaterial = new MeshBasicMaterial({ user: this });
     load(repository, path) {
         // Cleanup filename
@@ -95408,7 +95500,7 @@ function GetSource2ParticleOperator(operatorName) {
 }
 
 class Source2ParticleManagerClass {
-    #vpcfs = new Map2();
+    #vpcfs = new Map2$1();
     #fileList = {}; //TODO: turn to map and improve type
     speed = 1.0;
     activeSystemList = new Set();
@@ -97769,7 +97861,7 @@ class Source2TextureLoader {
 }
 
 class Source2TextureManager {
-    static #vtexList = new Map2();
+    static #vtexList = new Map2$1();
     static #texturesList = new Map();
     static #loadingTexturesList = new Map();
     static #defaultTexture;
@@ -125020,7 +125112,6 @@ class WeaponManager extends StaticEventTarget$1 {
     }
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     static #addWeapon(warpaint, weaponPaint, weapon, defindex, itemDefinitionIndex, descToken) {
-        //let wep = this.itemsDef?.[itemDefinitionIndex] || this.itemsDef?.[itemDefinitionIndex + '~0'] ;
         const wep = { name: weapon };
         if (wep) {
             let weaponDiv = this.containerPerWeapon[wep.name];
@@ -125104,7 +125195,7 @@ class WeaponManager extends StaticEventTarget$1 {
         if (!this.currentItem && this.#itemQueue.length) {
             this.currentItem = this.#itemQueue.shift();
             const ci = this.currentItem;
-            const textureName = `#warpaint_${String(ci.id).replace(/\~\d+/, '')}_${ci.warpaintId}_${ci.warpaintWear}_${ci.warpaintSeed}_${ci.team}_${ci.textureSize ?? ''}`;
+            const textureName = `#warpaint_${ci.id}_${ci.warpaintId}_${ci.warpaintWear}_${ci.warpaintSeed}_${ci.team}_${ci.textureSize ?? ''}`;
             const existingTexture = Source1TextureManager.getInternalTexture(ci.model?.sourceModel.repository ?? '', textureName, 0 /*, false*/);
             if (existingTexture) {
                 ci.model?.setMaterialParam('WeaponSkin', textureName);
